@@ -188,7 +188,7 @@ export function DocumentViewer() {
           canvas.width = Math.floor(viewport.width);
           canvas.height = Math.floor(viewport.height);
           const ctx = canvas.getContext("2d");
-          if (ctx) await pdfPage.render({ canvasContext: ctx, viewport }).promise;
+          if (ctx) await pdfPage.render({ canvas, canvasContext: ctx, viewport }).promise;
         } catch {
           // Thumbnail failures are non-blocking; main page reporting handles errors.
         }
