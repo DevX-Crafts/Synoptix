@@ -205,6 +205,17 @@ def analyze_image(image_bgr: np.ndarray) -> ImageMetrics:
     mean = float(values.mean())
     std = float(values.std())
 
+    # Contrast: separation between the Otsu foreground (ink) and background
+    # class means. Whole-image percentiles fail on text pages where ink covers
+    # only a few percent of pixels.
+    otsu_threshold, _ = cv2.threshold(sample, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    low_mask = values <= float(otsu_threshold)
+    high_mask = values > float(otsu_threshold)
+    if low_mask.any() and high_mask.any() and low_mask.mean() < 0.9 and high_mask.mean() > 0.05:
+        contrast_range = float(values[high_mask].mean() - values[low_mask].mean())
+    else:
+        contrast_range = float(p95 - p5)
+
     # Blur: variance of the Laplacian on the full-resolution grayscale image.
     if max(height, width) > 2600:
         metric_gray = cv2.resize(gray, (int(width * 0.5), int(height * 0.5)), interpolation=cv2.INTER_AREA)
@@ -218,11 +229,18 @@ def analyze_image(image_bgr: np.ndarray) -> ImageMetrics:
     residual = sample.astype(np.float32) - low
     noise_sigma = float(1.4826 * np.median(np.abs(residual - np.median(residual))))
 
-    # Illumination evenness: range of a heavily blurred background estimate.
-    bg_small = cv2.resize(sample, (max(4, sample.shape[1] // 16), max(4, sample.shape[0] // 16)), interpolation=cv2.INTER_AREA)
+    # Illumination evenness: variation of a heavily blurred background estimate,
+    # measured only on background-like pixels (so dark text does not inflate it).
+    work = values if p50 >= 127.0 else 255.0 - values
+    bg_small = cv2.resize(work.astype(np.uint8), (max(4, sample.shape[1] // 16), max(4, sample.shape[0] // 16)), interpolation=cv2.INTER_AREA)
     bg_blur = cv2.GaussianBlur(bg_small, (0, 0), 4)
-    bg_p5, bg_p95 = np.percentile(bg_blur.astype(np.float32), [5, 95])
-    illumination_range = float(bg_p95 - bg_p5)
+    bg_full = cv2.resize(bg_blur, (sample.shape[1], sample.shape[0]), interpolation=cv2.INTER_LINEAR).astype(np.float32)
+    bg_mask = work >= np.percentile(work, 35)
+    if int(bg_mask.sum()) >= 16:
+        bg_p5, bg_p95 = np.percentile(bg_full[bg_mask], [5, 95])
+        illumination_range = float(bg_p95 - bg_p5)
+    else:
+        illumination_range = 0.0
 
     # Colorfulness / saturation (for chart/table heuristics).
     if channels >= 3:
