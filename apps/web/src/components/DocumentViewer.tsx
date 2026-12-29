@@ -138,9 +138,8 @@ export function DocumentViewer() {
   React.useEffect(() => {
     if (!isPdf || !pdfDocRef.current || !pdfModuleRef.current || !canvasRef.current) return;
     let cancelled = false;
-    let renderTask: { cancel: () => void } | null = null;
+    let renderTask: { cancel: () => void; promise: Promise<unknown> } | null = null;
     const pdf = pdfDocRef.current;
-    const pdfjs = pdfModuleRef.current;
 
     (async () => {
       try {
@@ -157,7 +156,7 @@ export function DocumentViewer() {
         canvas.style.height = `${baseViewport.height * effectiveScale}px`;
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
-        renderTask = pdfPage.render({ canvasContext: ctx, viewport });
+        renderTask = pdfPage.render({ canvas, canvasContext: ctx, viewport });
         await renderTask.promise;
         if (!cancelled) setBaseSize({ width: baseViewport.width, height: baseViewport.height });
       } catch (error) {
