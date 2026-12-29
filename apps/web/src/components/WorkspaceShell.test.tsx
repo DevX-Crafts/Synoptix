@@ -163,7 +163,9 @@ describe("WorkspaceShell", () => {
 
     // Establish real image dimensions so bbox overlays are rendered in the viewer.
     const preview = screen.getByRole("img", { name: "quarterly.png" });
-    fireEvent.load(preview, { target: { naturalWidth: 1000, naturalHeight: 1000 } });
+    Object.defineProperty(preview, "naturalWidth", { configurable: true, value: 1000 });
+    Object.defineProperty(preview, "naturalHeight", { configurable: true, value: 1000 });
+    fireEvent.load(preview);
 
     fireEvent.click(screen.getByRole("tab", { name: /text/i }));
     const textArea = await screen.findByRole("textbox", { name: /edit text element el-1/i });
