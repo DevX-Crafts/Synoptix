@@ -20,7 +20,6 @@ function WorkspaceContent() {
   const splitRef = React.useRef<HTMLDivElement>(null);
 
   // Restore saved split width from browser storage after hydration.
-  // eslint-disable-next-line react-hooks/set-state-in-effect
   React.useEffect(() => {
     try {
       const saved = Number(window.localStorage.getItem(SPLIT_KEY));
