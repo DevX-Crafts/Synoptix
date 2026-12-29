@@ -29,7 +29,14 @@ pnpm install
 pnpm dev
 ```
 
-Start the extraction engine using the instructions in `services/extraction-engine/README.md`. The web app defaults to `http://127.0.0.1:8000`; configure `NEXT_PUBLIC_SYNOPTIX_ENGINE_URL` to use another endpoint.
+In a second terminal, set up and start the extraction engine:
+
+```sh
+uv sync --project services/extraction-engine
+uv run --project services/extraction-engine uvicorn synoptix_engine.api:app --host 127.0.0.1 --port 8000
+```
+
+The web app defaults to `http://127.0.0.1:8000`; configure `NEXT_PUBLIC_SYNOPTIX_ENGINE_URL` to use another endpoint.
 
 Start the documentation site with `pnpm dev:docs` (port 3001).
 

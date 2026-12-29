@@ -1,4 +1,5 @@
 import type { MDXComponents } from "mdx/types";
+import { CodeBlock } from "./src/components/code-block";
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
@@ -7,7 +8,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     h3: (props) => <h3 className="doc-h3" {...props} />,
     a: (props) => <a className="doc-link" {...props} />,
     code: (props) => <code className="doc-code" {...props} />,
-    pre: (props) => <pre className="doc-pre" {...props} />,
+    pre: CodeBlock,
     table: (props) => <div className="doc-table-wrap"><table {...props} /></div>,
     ...components,
   };

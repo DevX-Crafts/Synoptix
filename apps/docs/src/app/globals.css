@@ -213,6 +213,35 @@ input {
   line-height: 1.65;
 }
 
+.doc-code-block {
+  position: relative;
+  margin: 18px 0 26px;
+}
+
+.doc-code-block .doc-pre {
+  margin: 0;
+  padding-top: 42px;
+}
+
+.doc-copy-button {
+  position: absolute;
+  z-index: 1;
+  top: 9px;
+  right: 9px;
+  border: 1px solid var(--syn-border);
+  border-radius: 5px;
+  background: var(--syn-bg);
+  color: var(--syn-text-secondary);
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.doc-copy-button:hover {
+  border-color: var(--syn-accent-border);
+  color: var(--syn-accent-text);
+}
+
 .docs-content .doc-pre code {
   border: 0;
   background: transparent;
