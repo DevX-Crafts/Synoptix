@@ -147,6 +147,14 @@ interface WorkspaceContextValue {
   setActiveTab: (tab: string) => void;
   showControls: boolean;
   setShowControls: (v: boolean) => void;
+  zoom: number;
+  setZoom: (zoom: number) => void;
+  zoomMode: "manual" | "fit-width" | "fit-page";
+  setZoomMode: (mode: "manual" | "fit-width" | "fit-page") => void;
+  page: number;
+  setPage: (page: number) => void;
+  pageCount: number;
+  setPageCount: (count: number) => void;
 }
 
 const WorkspaceContext = React.createContext<WorkspaceContextValue | null>(null);
