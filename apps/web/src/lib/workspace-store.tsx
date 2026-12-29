@@ -633,6 +633,10 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     setZoomMode("manual");
   }, []);
 
+  const setZoomDisplay = React.useCallback((value: number) => {
+    setZoomRaw(Math.max(0.25, Math.min(5, value)));
+  }, []);
+
   const value: WorkspaceContextValue = {
     client,
     settings,
@@ -687,6 +691,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     setShowControls,
     zoom,
     setZoom,
+    setZoomDisplay,
     zoomMode,
     setZoomMode,
     page,
