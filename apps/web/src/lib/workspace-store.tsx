@@ -260,12 +260,16 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   }, [edits, hydrated]);
 
   React.useEffect(() => {
+    const uploads = uploadControllers.current;
+    const extraction = extractionController.current;
+    const engineCheck = engineCheckController.current;
+    const urls = objectUrls.current;
     return () => {
-      for (const c of uploadControllers.current.values()) c.abort();
-      extractionController.current?.abort();
-      engineCheckController.current?.abort();
-      for (const url of objectUrls.current) URL.revokeObjectURL(url);
-      objectUrls.current.clear();
+      for (const c of uploads.values()) c.abort();
+      extraction?.abort();
+      engineCheck?.abort();
+      for (const url of urls) URL.revokeObjectURL(url);
+      urls.clear();
     };
   }, []);
 
