@@ -492,7 +492,23 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     async (request?: CreateExtractionRequest) => {
       const doc = activeDocument?.record;
       if (!doc) return;
-      const advanced = controls.advancedJson.trim() ? JSON.parse(controls.advancedJson) : {};
+      let advanced: Record<string, unknown> = {};
+      if (controls.advancedJson.trim()) {
+        try {
+          const parsed: unknown = JSON.parse(controls.advancedJson);
+          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+            throw new Error("Advanced options must be a JSON object.");
+          }
+          advanced = parsed as Record<string, unknown>;
+        } catch (error) {
+          notify({
+            tone: "error",
+            title: "Invalid advanced options",
+            description: error instanceof Error ? error.message : "Expected a JSON object.",
+          });
+          return;
+        }
+      }
       const payload: CreateExtractionRequest =
         request ??
         {
