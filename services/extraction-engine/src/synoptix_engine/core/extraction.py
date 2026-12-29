@@ -137,10 +137,11 @@ class ExtractionPipeline:
                     source="image",
                     extract_text=extract_text,
                 )
-                text_results.extend(page_lines)
                 page_results.append(page)
                 warnings.extend(page_warnings)
-                evidence.extend(self._evidence_from_lines(page_lines, document_id))
+                if extract_text:
+                    text_results.extend(page_lines)
+                    evidence.extend(self._evidence_from_lines(page_lines, document_id))
                 if extract_tables:
                     raw_tables = self._detect_image_tables(image, page_lines, page_number)
                     built_tables = self._build_tables(
@@ -191,8 +192,9 @@ class ExtractionPipeline:
                             extract_text=extract_text,
                         )
                         page_results.append(page)
-                        text_results.extend(lines)
-                        evidence.extend(self._evidence_from_lines(lines, document_id))
+                        if extract_text:
+                            text_results.extend(lines)
+                            evidence.extend(self._evidence_from_lines(lines, document_id))
                         page.warnings.extend(page_warnings)
                         if extract_tables:
                             raw_tables = self._detect_image_tables(raster, lines, page_number)
@@ -343,11 +345,7 @@ class ExtractionPipeline:
                 )
             )
         lines = group_words_into_lines(page_number, words, id_factory=lambda _page: new_id("txt"))
-        page_lines = (
-            [self._line_result(line, document_id, width, height) for line in sort_lines_reading_order(lines)]
-            if extract_text
-            else []
-        )
+        page_lines = [self._line_result(line, document_id, width, height) for line in sort_lines_reading_order(lines)]
         report = PreprocessingReport(steps=prepared.steps, metrics=prepared.metrics)
         page = PageResult(
             page=page_number,
@@ -358,7 +356,7 @@ class ExtractionPipeline:
             text_source="ocr" if extract_text else "none",
             ocr_word_count=len(words),
             word_count=len(words),
-            line_count=len(page_lines),
+            line_count=len(page_lines) if extract_text else 0,
             preprocessing=report,
             warnings=warnings,
         )
