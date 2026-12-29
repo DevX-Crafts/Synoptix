@@ -99,20 +99,26 @@ def _chart_family(image: np.ndarray, plot: Box | None, pie: Box | None, segments
         mask = cv2.inRange(hsv, np.array([0, 55, 45]), np.array([179, 255, 255]))
     else:
         mask = cv2.threshold(region, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)[1]
-    count, _, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
+    _, _, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
     components = [
         (int(x), int(y), int(w), int(h), int(area))
         for x, y, w, h, area in stats[1:]
         if area >= max(8, region.shape[0] * region.shape[1] * 0.00008)
     ]
     bars = [component for component in components if component[3] >= component[2] * 1.25]
-    if len(bars) >= 2:
+    column_ink = np.where((mask > 0).sum(axis=0) >= max(8, region.shape[0] * 0.15))[0].tolist()
+    column_groups = 0
+    previous = -2
+    for position in column_ink:
+        if position > previous + 1:
+            column_groups += 1
+        previous = position
+    if len(bars) >= 2 or column_groups >= 2:
         return "bar", plot
     compact = [component for component in components if 0.55 <= component[2] / max(component[3], 1) <= 1.8]
     if len(compact) >= 4:
         return "scatter", plot
 
-    x_offset, y_offset = x1, y1
     diagonal = 0
     for x_a, y_a, x_b, y_b in segments:
         if x1 <= x_a <= x2 and y1 <= y_a <= y2 and x1 <= x_b <= x2 and y1 <= y_b <= y2:

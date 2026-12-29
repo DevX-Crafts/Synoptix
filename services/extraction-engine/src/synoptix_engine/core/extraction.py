@@ -171,6 +171,7 @@ class ExtractionPipeline:
                     chart_results.extend(page_charts)
                     page.chart_count = len(page_charts)
                     evidence.extend(self._evidence_from_chart(chart) for chart in page_charts)
+                    warnings.extend(warning for chart in page_charts for warning in chart.warnings)
                 if progress:
                     progress(len(page_results) / total * 100, f"Processed page {page_number}")
         else:
@@ -229,6 +230,7 @@ class ExtractionPipeline:
                             chart_results.extend(page_charts)
                             page.chart_count = len(page_charts)
                             evidence.extend(self._evidence_from_chart(chart) for chart in page_charts)
+                            warnings.extend(warning for chart in page_charts for warning in chart.warnings)
                         warnings.extend(page_warnings)
                         if progress:
                             progress(ordinal / total * 100, f"Processed page {page_number}")
@@ -243,6 +245,7 @@ class ExtractionPipeline:
                         )
                         chart_results.extend(page_charts)
                         evidence.extend(self._evidence_from_chart(chart) for chart in page_charts)
+                        warnings.extend(warning for chart in page_charts for warning in chart.warnings)
                     if extract_text:
                         text_results.extend(page_lines)
                         evidence.extend(self._evidence_from_lines(page_lines, document_id))
