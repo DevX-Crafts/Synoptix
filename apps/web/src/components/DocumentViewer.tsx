@@ -387,7 +387,7 @@ export function DocumentViewer() {
 
           {pdfError ? (
             <ErrorState title="PDF rendering failed" description={pdfError} />
-          ) : loadingDoc ? (
+          ) : isPdf && pageCount === 0 ? (
             <div style={{ fontSize: 12.5, color: "var(--syn-text-muted)" }}>Rendering PDF…</div>
           ) : (
             <div
@@ -403,7 +403,6 @@ export function DocumentViewer() {
               {isPdf ? (
                 <canvas ref={canvasRef} style={{ display: "block" }} />
               ) : (
-                // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={activeDocument.objectUrl ?? activeDocument.record.previewUrl ?? ""}
                   alt={doc?.name ?? "Document preview"}
