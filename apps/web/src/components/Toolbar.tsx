@@ -34,8 +34,6 @@ export function Toolbar({ onExport }: { onExport: () => void }) {
     connection,
   } = useWorkspace();
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
-  React.useEffect(() => setMounted(true), []);
 
   const statusTone =
     job?.status === "completed"
@@ -207,7 +205,7 @@ export function Toolbar({ onExport }: { onExport: () => void }) {
         <label style={{ position: "relative", display: "inline-flex" }}>
           <select
             aria-label="Color theme"
-            value={mounted ? (theme ?? "system") : "system"}
+            value={theme ?? "system"}
             onChange={(e) => setTheme(e.target.value)}
             className="syn-select"
             style={{ width: 34, height: 28, padding: 0, textAlign: "center", cursor: "pointer" }}
