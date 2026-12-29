@@ -271,7 +271,7 @@ export function SettingsView() {
                 id="engine-url"
                 className="syn-mono"
                 value={engineUrl}
-                onChange={(e) => setEngineUrl(e.target.value)}
+                onChange={(e) => setDraftEngineUrl(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && saveEngineUrl()}
               />
               <Button variant="secondary" size="md" onClick={saveEngineUrl}>
