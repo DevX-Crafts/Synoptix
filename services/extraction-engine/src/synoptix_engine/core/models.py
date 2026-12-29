@@ -188,6 +188,10 @@ class ExtractionJobManager:
     def cancel_job(self, job_id: str) -> bool:
         return self.update_job(job_id, "cancelled")
 
+    def jobs_for_document(self, document_id: str) -> list[JobRecord]:
+        with self._lock:
+            return [job for job in self._jobs.values() if job.document_id == document_id]
+
 
 __all__ = [
     "BoundingBox",
