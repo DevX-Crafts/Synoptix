@@ -333,12 +333,13 @@ export class SynoptixClient {
   }
 
   async createExport(payload: CreateExportRequest, signal?: AbortSignal): Promise<ExportResponse> {
-    return this.request<ExportResponse>(
+    return this.postWithQueryFallback<ExportResponse>(
       "/api/v1/exports",
+      payload as unknown as Record<string, unknown>,
       {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        job_id: payload.job_id,
+        document_id: payload.document_id,
+        export_format: payload.format,
       },
       signal,
     );

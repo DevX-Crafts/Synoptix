@@ -108,7 +108,9 @@ export function ExportDialog({ open, onClose }: { open: boolean; onClose: () => 
         include_evidence: includeEvidence,
         data: getCorrectedResult() as unknown as Record<string, unknown>,
       });
-      const filename = response.filename ?? `${baseName}.${format}`;
+      const resolvedFormat = String(response.format ?? response.export_format ?? format).toLowerCase();
+      const ext = ["json", "csv", "xlsx", "markdown"].includes(resolvedFormat) ? resolvedFormat : format;
+      const filename = response.filename ?? `${baseName}.${ext}`;
       if (typeof response.download_url === "string" && response.download_url) {
         const url = new URL(response.download_url, client.baseUrl).toString();
         const link = document.createElement("a");
@@ -119,6 +121,9 @@ export function ExportDialog({ open, onClose }: { open: boolean; onClose: () => 
         link.remove();
       } else if (typeof response.content === "string") {
         triggerDownload(decodeContent(response.content, response.encoding), filename);
+      } else if (response.content !== undefined && response.content !== null) {
+        const text = JSON.stringify(response.content, null, 2);
+        triggerDownload(new Blob([text], { type: response.mime_type ?? response.content_type ?? "application/json" }), filename);
       } else {
         throw new Error("The engine accepted the export request but returned no file content or download URL.");
       }
