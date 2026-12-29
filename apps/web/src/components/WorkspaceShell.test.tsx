@@ -76,7 +76,7 @@ function stubEngine(options: { healthy: boolean }) {
           })
         : jsonResponse({ detail: "unavailable" }, 503);
     }
-    if (url.endsWith("/api/v1/extractions") && String((input as Request).method) === "POST") {
+    if (url.endsWith("/api/v1/extractions")) {
       return jsonResponse({ job_id: "job-real-1", document_id: "doc-real-1", status: "completed", progress: 100 });
     }
     if (url.endsWith("/api/v1/extractions/job-real-1")) {
