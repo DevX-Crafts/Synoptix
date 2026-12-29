@@ -3,9 +3,20 @@
 import { formatDuration } from "@synoptix/api-client";
 import { useWorkspace } from "@/lib/workspace-store";
 
-function Item({ children }: { children: React.ReactNode }) {
+function Item({
+  children,
+  className,
+  style,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  style?: React.CSSProperties;
+}) {
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 5, whiteSpace: "nowrap" }}>
+    <span
+      className={className}
+      style={{ display: "inline-flex", alignItems: "center", gap: 5, whiteSpace: "nowrap", ...style }}
+    >
       {children}
     </span>
   );

@@ -149,13 +149,13 @@ interface WorkspaceContextValue {
   setShowControls: (v: boolean) => void;
   zoom: number;
   setZoom: (zoom: number) => void;
-  setZoomDisplay: (zoom: number) => void;
+  setZoomDisplay: React.Dispatch<React.SetStateAction<number>>;
   zoomMode: "manual" | "fit-width" | "fit-page";
-  setZoomMode: (mode: "manual" | "fit-width" | "fit-page") => void;
+  setZoomMode: React.Dispatch<React.SetStateAction<"manual" | "fit-width" | "fit-page">>;
   page: number;
-  setPage: (page: number) => void;
+  setPage: React.Dispatch<React.SetStateAction<number>>;
   pageCount: number;
-  setPageCount: (count: number) => void;
+  setPageCount: React.Dispatch<React.SetStateAction<number>>;
 }
 
 const WorkspaceContext = React.createContext<WorkspaceContextValue | null>(null);

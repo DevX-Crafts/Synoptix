@@ -33,7 +33,7 @@ function SynoptixMark({ size = 24 }: { size?: number }) {
 const NAV: ReadonlyArray<{
   id: WorkspaceView;
   label: string;
-  icon: React.ComponentType<{ size?: number }>;
+  icon: (props: { size?: number; style?: React.CSSProperties }) => React.ReactNode;
 }> = [
   { id: "workspace", label: "Workspace", icon: LayoutGrid },
   { id: "recent", label: "Recent documents", icon: FileStack },

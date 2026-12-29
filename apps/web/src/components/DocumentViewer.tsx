@@ -1,14 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { AlertCircle, ChevronLeft, ChevronRight, FileWarning, Layers } from "lucide-react";
+import { ChevronLeft, ChevronRight, FileWarning, Layers } from "lucide-react";
+import type * as PdfJs from "pdfjs-dist";
 import { boxToPixels } from "@synoptix/api-client";
 import type { BoundingBox, SelectionTarget } from "@synoptix/api-client";
 import { Badge, Button, EmptyState, ErrorState, Tooltip } from "@synoptix/ui";
 import { useWorkspace } from "@/lib/workspace-store";
 import { UploadPanel } from "./UploadPanel";
 
-type PdfModule = typeof import("pdfjs-dist");
+type PdfModule = typeof PdfJs;
 
 interface OverlayItem {
   key: string;
@@ -48,14 +49,14 @@ export function DocumentViewer() {
   const stageRef = React.useRef<HTMLDivElement>(null);
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
   const thumbRefs = React.useRef<Map<number, HTMLCanvasElement>>(new Map());
-  const pdfDocRef = React.useRef<import("pdfjs-dist").PDFDocumentProxy | null>(null);
+  const pdfDocRef = React.useRef<PdfJs.PDFDocumentProxy | null>(null);
   const pdfModuleRef = React.useRef<PdfModule | null>(null);
 
   const [stageSize, setStageSize] = React.useState({ width: 800, height: 600 });
   const [baseSize, setBaseSize] = React.useState({ width: 0, height: 0 });
   const [pdfError, setPdfError] = React.useState<string | null>(null);
-  const [loadingDoc, setLoadingDoc] = React.useState(false);
   const [draggingFiles, setDraggingFiles] = React.useState(false);
+  const [panning, setPanning] = React.useState(false);
   const [pan, setPan] = React.useState({ x: 0, y: 0 });
   const panStart = React.useRef<{ x: number; y: number; panX: number; panY: number } | null>(null);
 
@@ -78,16 +79,17 @@ export function DocumentViewer() {
   React.useEffect(() => {
     if (!isPdf || !activeDocument?.objectUrl) return;
     let cancelled = false;
-    setLoadingDoc(true);
-    setPdfError(null);
     pdfDocRef.current?.destroy().catch(() => undefined);
     pdfDocRef.current = null;
 
     (async () => {
       try {
         const pdfjs = await import("pdfjs-dist");
+        if (cancelled) return;
         pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
         pdfModuleRef.current = pdfjs;
+        setPdfError(null);
+        setPageCount(0);
         const source = activeDocument.localFile
           ? new Uint8Array(await activeDocument.localFile.arrayBuffer())
           : activeDocument.objectUrl!;
@@ -105,8 +107,6 @@ export function DocumentViewer() {
           setPdfError(error instanceof Error ? error.message : "Could not render this PDF.");
           setPageCount(0);
         }
-      } finally {
-        if (!cancelled) setLoadingDoc(false);
       }
     })();
 

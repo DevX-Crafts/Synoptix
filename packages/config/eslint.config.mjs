@@ -22,7 +22,7 @@ const config = tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ["**/*.{ts,tsx,mts,cts}"],
+    files: ["**/*.{ts,tsx,mts,cts,js,mjs,cjs}"],
     languageOptions: {
       globals: { ...globals.browser, ...globals.node },
     },

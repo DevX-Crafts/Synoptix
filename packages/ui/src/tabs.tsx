@@ -74,10 +74,12 @@ export function TabPanel({
   id,
   children,
   className = "",
+  style,
 }: {
   id: string;
   children: React.ReactNode;
   className?: string;
+  style?: React.CSSProperties;
 }) {
   return (
     <div
@@ -85,6 +87,7 @@ export function TabPanel({
       id={`panel-${id}`}
       aria-labelledby={`tab-${id}`}
       className={className}
+      style={style}
       tabIndex={0}
     >
       {children}
