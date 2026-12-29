@@ -94,6 +94,9 @@ importers:
       '@synoptix/config':
         specifier: workspace:*
         version: link:../config
+      '@types/node':
+        specifier: ^22.19.0
+        version: 22.20.8
       typescript:
         specifier: ~5.9.3
         version: 5.9.3
