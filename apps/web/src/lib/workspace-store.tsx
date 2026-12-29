@@ -623,6 +623,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     refreshEngine,
     view,
     setView,
+    newExtraction,
     activeDocument,
     recentDocuments,
     uploads,
