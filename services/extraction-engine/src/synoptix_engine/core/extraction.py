@@ -13,11 +13,9 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 from PIL import Image
 
-from ...core.models import (
+from synoptix_engine.core.models import (
     ElementId,
-    ElementType,
     BoundingBox,
-    Provenance,
     ExtractionRequest,
     ExtractionResult,
     ExtractionJobManager,
@@ -81,84 +79,6 @@ class ImagePreprocessor:
         return cv2.fastNlDenoise(image, h=10)
 
 
-class PyMuPDFWrapper:
-    """Wrapper for PDF text extraction using available PDF libraries.
-
-    Falls back to PIL-based rendering when PyMuPDF is not available.
-    """
-
-    @staticmethod
-    def extract_text_native(pdf_path: str, page_num: int = 1) -> Optional[str]:
-        """Extract text from a specific PDF page using native methods."""
-        try:
-            import fitz  # Try PyMuPDF alternative
-            doc = fitz.open(pdf_path)
-            if page_num > len(doc):
-                return None
-            page = doc[page_num - 1]
-            text = page.get_text("text")
-            doc.close()
-            return text.strip() if text else None
-        except ImportError:
-            pass
-
-        try:
-            import pymupdf
-            doc = pymupdf.open(pdf_path)
-            if page_num > len(doc):
-                return None
-            page = doc[page_num - 1]
-            text = page.get_text("text")
-            doc.close()
-            return text.strip() if text else None
-        except ImportError:
-            pass
-
-        # Fallback: render page as image and use OCR later
-        return None
-
-    @staticmethod
-    def render_page_as_image(
-        pdf_path: str,
-        page_num: int = 1,
-        scale: float = 2.0,
-    ) -> Optional[np.ndarray]:
-        """Render a PDF page as a numpy array image."""
-        try:
-            import fitz
-            doc = fitz.open(pdf_path)
-            if page_num > len(doc):
-                doc.close()
-                return None
-            page = doc[page_num - 1]
-            mat = fitz.Matrix(scale, scale)  # zoom factor
-            pix = page.get_pixmap(matrix=mat)
-            img_data = pix.tobytes("png")
-            doc.close()
-            img = Image.open(io.BytesIO(img_data))
-            return np.array(img)
-        except ImportError:
-            pass
-
-        try:
-            import pymupdf
-            doc = pymupdf.open(pdf_path)
-            if page_num > len(doc):
-                doc.close()
-                return None
-            page = doc[page_num - 1]
-            mat = pymupdf.Matrix(scale, scale)
-            pix = page.get_pixmap(matrix=mat)
-            img_data = pix.tobytes("png")
-            doc.close()
-            img = Image.open(io.BytesIO(img_data))
-            return np.array(img)
-        except ImportError:
-            pass
-
-        return None
-
-
 class OCREngine:
     """OCR engine using PaddleOCR (lazy-loaded)."""
 
@@ -177,7 +97,7 @@ class OCREngine:
                 self._initialized = True
             except ImportError:
                 self._model = None
-                self._initialized = True  # Mark as initialized but unavailable
+                self._initialized = True
 
     async def extract_text(
         self,
@@ -210,7 +130,10 @@ class OCREngine:
                 ys = [p[1] for p in bbox]
                 x_min, x_max = min(xs), max(xs)
                 y_min, y_max = min(ys), max(ys)
-                bbox_obj = BoundingBox(x=round(x_min, 2), y=round(y_min, 2), width=round(x_max - x_min, 2), height=round(y_max - y_min, 2))
+                bbox_obj = BoundingBox(
+                    x=round(x_min, 2), y=round(y_min, 2),
+                    width=round(x_max - x_min, 2), height=round(y_max - y_min, 2)
+                )
 
                 elements.append({
                     "text": text,
@@ -251,7 +174,10 @@ class OCREngine:
                 x_min, x_max = min(xs), max(xs)
                 y_min, y_max = min(ys), max(ys)
 
-                bbox_obj = BoundingBox(x=round(x_min, 2), y=round(y_min, 2), width=round(x_max - x_min, 2), height=round(y_max - y_min, 2))
+                bbox_obj = BoundingBox(
+                    x=round(x_min, 2), y=round(y_min, 2),
+                    width=round(x_max - x_min, 2), height=round(y_max - y_min, 2)
+                )
 
                 formatted_text += text + " "
                 all_elements.append({
@@ -304,7 +230,7 @@ class ExtractionPipeline:
             pil_image = Image.open(image_path)
             image_array = np.array(pil_image)
 
-            # Convert RGBA to RGB if needed
+            # Convert RGBA to BGR if needed
             if image_array.shape[2] == 4:
                 image_array = cv2.cvtColor(image_array, cv2.COLOR_RGBA2BGR)
             elif image_array.shape[2] == 1:
@@ -408,8 +334,7 @@ class ExtractionPipeline:
 
                     if native_text:
                         # Extract blocks from native text
-                        # Simple extraction: just the full page text as one element
-                        bbox = BoundingBox(x=0, y=0, width=1, height=1)  # placeholder
+                        bbox = BoundingBox(x=0, y=0, width=1, height=1)
                         element = ElementId(
                             id=f"native_page{page_num}",
                             element_type="text",
@@ -429,7 +354,8 @@ class ExtractionPipeline:
                     if not native_text or len(native_text) < 20:
                         # Render page to image at high DPI
                         try:
-                            mat = fitz.Matrix(2.0, 2.0) if 'fitz' in dir() else pymupdf.Matrix(2.0, 2.0)
+                            import fitz as fitz2
+                            mat = fitz2.Matrix(2.0, 2.0)
                             pix = page.get_pixmap(matrix=mat)
                             pix_data = pix.tobytes("png")
 
