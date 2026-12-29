@@ -252,13 +252,53 @@ export class SynoptixClient {
     );
   }
 
+  /** Negotiates JSON-body and query-parameter FastAPI signatures via 422 fallback. */
+  private async postWithQueryFallback<T>(
+    path: string,
+    payload: Record<string, unknown>,
+    query: Record<string, string | undefined>,
+    signal?: AbortSignal,
+  ): Promise<T> {
+    try {
+      return await this.request<T>(
+        path,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        },
+        signal,
+      );
+    } catch (error) {
+      if (!(error instanceof ApiError) || error.status !== 422) throw error;
+      const detail = String(error.details ?? error.message);
+      if (!/query|field required|missing/i.test(detail)) throw error;
+      const params = new URLSearchParams();
+      for (const [key, value] of Object.entries(query)) {
+        if (value !== undefined && value !== "") params.set(key, value);
+      }
+      return this.request<T>(`${path}?${params.toString()}`, { method: "POST" }, signal);
+    }
+  }
+
   async createExtraction(payload: CreateExtractionRequest, signal?: AbortSignal): Promise<ExtractionJob> {
-    const raw = await this.request<ExtractionJobResponse>(
+    const options = payload.options ?? {};
+    const preprocessing = options.preprocessing ?? {};
+    const raw = await this.postWithQueryFallback<ExtractionJobResponse>(
       "/api/v1/extractions",
+      payload as unknown as Record<string, unknown>,
       {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        document_id: payload.document_id,
+        extraction_type: payload.extraction_type,
+        languages: options.languages?.join(","),
+        pages: options.pages?.join(","),
+        extract_text: options.extract_text === undefined ? undefined : String(options.extract_text),
+        extract_tables: options.extract_tables === undefined ? undefined : String(options.extract_tables),
+        extract_charts: options.extract_charts === undefined ? undefined : String(options.extract_charts),
+        deskew: preprocessing.deskew === undefined ? undefined : String(preprocessing.deskew),
+        denoise: preprocessing.denoise === undefined ? undefined : String(preprocessing.denoise),
+        contrast_enhance:
+          preprocessing.contrast_enhance === undefined ? undefined : String(preprocessing.contrast_enhance),
       },
       signal,
     );

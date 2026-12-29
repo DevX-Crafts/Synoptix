@@ -406,9 +406,16 @@ export function boxToPixels(
   sourcePageWidth?: number | null,
   sourcePageHeight?: number | null,
 ): { left: number; top: number; width: number; height: number } {
-  if (coordinateSpace === "pixels" && sourcePageWidth && sourcePageHeight) {
-    const sx = renderedWidth / sourcePageWidth;
-    const sy = renderedHeight / sourcePageHeight;
+  const pixelCoordinates =
+    coordinateSpace === "pixels" ||
+    box.x > 1 ||
+    box.y > 1 ||
+    box.x + box.width > 1 ||
+    box.y + box.height > 1;
+
+  if (pixelCoordinates) {
+    const sx = sourcePageWidth && sourcePageWidth > 0 ? renderedWidth / sourcePageWidth : 1;
+    const sy = sourcePageHeight && sourcePageHeight > 0 ? renderedHeight / sourcePageHeight : 1;
     return {
       left: box.x * sx,
       top: box.y * sy,
