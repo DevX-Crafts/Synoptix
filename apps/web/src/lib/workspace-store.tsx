@@ -109,6 +109,7 @@ interface WorkspaceContextValue {
 
   view: WorkspaceView;
   setView: (view: WorkspaceView) => void;
+  newExtraction: () => void;
 
   activeDocument: DocumentSession | null;
   recentDocuments: DocumentRecord[];
