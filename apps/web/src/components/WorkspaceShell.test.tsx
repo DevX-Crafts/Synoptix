@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { ThemeProvider } from "next-themes";
 import { ToastProvider } from "@synoptix/ui";
 import { WorkspaceShell } from "./WorkspaceShell";
@@ -184,7 +184,6 @@ describe("WorkspaceShell", () => {
 
     fireEvent.click(screen.getByRole("tab", { name: /json/i }));
     const jsonPanel = screen.getByRole("tabpanel", { name: /json/i });
-    fireEvent.click(within(jsonPanel).getByRole("button", { name: /table/i }));
     expect(jsonPanel).toHaveTextContent("999");
   });
 });
