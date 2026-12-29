@@ -149,6 +149,7 @@ interface WorkspaceContextValue {
   setShowControls: (v: boolean) => void;
   zoom: number;
   setZoom: (zoom: number) => void;
+  setZoomDisplay: (zoom: number) => void;
   zoomMode: "manual" | "fit-width" | "fit-page";
   setZoomMode: (mode: "manual" | "fit-width" | "fit-page") => void;
   page: number;
