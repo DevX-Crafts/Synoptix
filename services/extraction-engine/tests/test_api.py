@@ -8,16 +8,15 @@ import pytest
 from fastapi.testclient import TestClient
 from jsonschema import Draft202012Validator
 
-from synoptix_engine.config import Settings
-from synoptix_engine.core.errors import JobCancelledError
-from synoptix_engine.api import create_app
-from synoptix_engine.ocr.tesseract import get_default_ocr_engine
 from packages.contracts.schemas import (
     ElementIdSchema,
     ExportSchema,
     ExtractionRequestSchema,
     ExtractionResultSchema,
 )
+from synoptix_engine.api import create_app
+from synoptix_engine.config import Settings
+from synoptix_engine.core.errors import JobCancelledError
 
 
 @pytest.fixture
@@ -52,8 +51,8 @@ def _wait_for_job(client: TestClient, job_id: str) -> dict:
 def test_document_extraction_result_and_export_match_contracts(
     api_client: TestClient, ocr_image: Path
 ) -> None:
-    ocr = get_default_ocr_engine()
-    if not ocr.availability().available or "eng" not in ocr.availability().languages:
+    ocr = api_client.app.state.runtime.pipeline.ocr.availability()
+    if not ocr.available or "eng" not in ocr.languages:
         pytest.skip("Tesseract with English language data is required for API extraction integration.")
 
     document = _upload(api_client, ocr_image)
