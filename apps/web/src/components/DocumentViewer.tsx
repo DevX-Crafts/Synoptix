@@ -338,6 +338,7 @@ export function DocumentViewer() {
           onPointerDown={(event) => {
             if (event.button !== 0 || (event.target as HTMLElement).closest(".syn-bbox")) return;
             panStart.current = { x: event.clientX, y: event.clientY, panX: pan.x, panY: pan.y };
+            setPanning(true);
             event.currentTarget.setPointerCapture(event.pointerId);
           }}
           onPointerMove={(event) => {
