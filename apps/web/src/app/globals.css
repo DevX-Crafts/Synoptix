@@ -1,0 +1,228 @@
+@import "tailwindcss";
+@import "@synoptix/ui/styles.css";
+
+@theme inline {
+  --color-syn-bg: var(--syn-bg);
+  --color-syn-bg-subtle: var(--syn-bg-subtle);
+  --color-syn-bg-muted: var(--syn-bg-muted);
+  --color-syn-bg-elevated: var(--syn-bg-elevated);
+  --color-syn-bg-inset: var(--syn-bg-inset);
+  --color-syn-sidebar: var(--syn-sidebar);
+  --color-syn-toolbar: var(--syn-toolbar);
+  --color-syn-canvas: var(--syn-canvas);
+  --color-syn-text: var(--syn-text);
+  --color-syn-text-secondary: var(--syn-text-secondary);
+  --color-syn-text-muted: var(--syn-text-muted);
+  --color-syn-text-faint: var(--syn-text-faint);
+  --color-syn-border: var(--syn-border);
+  --color-syn-border-strong: var(--syn-border-strong);
+  --color-syn-border-subtle: var(--syn-border-subtle);
+  --color-syn-accent: var(--syn-accent);
+  --color-syn-accent-hover: var(--syn-accent-hover);
+  --color-syn-accent-subtle: var(--syn-accent-subtle);
+  --color-syn-accent-border: var(--syn-accent-border);
+  --color-syn-accent-text: var(--syn-accent-text);
+  --color-syn-success: var(--syn-success);
+  --color-syn-success-subtle: var(--syn-success-subtle);
+  --color-syn-success-border: var(--syn-success-border);
+  --color-syn-warning: var(--syn-warning);
+  --color-syn-warning-subtle: var(--syn-warning-subtle);
+  --color-syn-warning-border: var(--syn-warning-border);
+  --color-syn-danger: var(--syn-danger);
+  --color-syn-danger-subtle: var(--syn-danger-subtle);
+  --color-syn-danger-border: var(--syn-danger-border);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--syn-bg);
+  color: var(--syn-text);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+.syn-app {
+  display: grid;
+  grid-template-columns: 228px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: 100dvh;
+  width: 100vw;
+}
+
+.syn-main-column {
+  display: grid;
+  grid-template-rows: 48px minmax(0, 1fr) 28px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.syn-workspace-split {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.syn-split-pane {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.syn-split-handle {
+  width: 5px;
+  flex: 0 0 5px;
+  cursor: col-resize;
+  background: var(--syn-border);
+  transition: background var(--syn-transition-fast);
+  position: relative;
+}
+.syn-split-handle:hover,
+.syn-split-handle[data-dragging="true"] {
+  background: var(--syn-accent);
+}
+
+.syn-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--syn-radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--syn-text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--syn-transition-fast), color var(--syn-transition-fast);
+}
+.syn-sidebar-item:hover {
+  background: var(--syn-bg-muted);
+  color: var(--syn-text);
+}
+.syn-sidebar-item[data-active="true"] {
+  background: var(--syn-accent-subtle);
+  color: var(--syn-accent-text);
+  border-color: var(--syn-accent-border);
+}
+.syn-sidebar-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.syn-viewer-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--syn-canvas);
+  background-image: radial-gradient(var(--syn-border) 0.75px, transparent 0.75px);
+  background-size: 18px 18px;
+  cursor: grab;
+  touch-action: none;
+}
+.syn-viewer-stage[data-panning="true"] {
+  cursor: grabbing;
+}
+
+.syn-page-surface {
+  position: relative;
+  transform-origin: center center;
+  box-shadow: var(--syn-shadow-md);
+  background: #ffffff;
+  line-height: 0;
+}
+
+.syn-bbox {
+  position: absolute;
+  border: 1.5px solid var(--syn-overlay-stroke);
+  background: var(--syn-overlay-fill);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 100ms ease, border-color 100ms ease;
+  pointer-events: auto;
+}
+.syn-bbox:hover {
+  background: var(--syn-overlay-active-fill);
+}
+.syn-bbox[data-selected="true"] {
+  background: var(--syn-overlay-active-fill);
+  border-width: 2px;
+  box-shadow: 0 0 0 1px #fff inset;
+}
+.syn-bbox--table { border-color: var(--syn-overlay-table); background: color-mix(in srgb, var(--syn-overlay-table) 14%, transparent); }
+.syn-bbox--chart { border-color: var(--syn-overlay-chart); background: color-mix(in srgb, var(--syn-overlay-chart) 14%, transparent); }
+.syn-bbox--text { border-color: var(--syn-overlay-text); background: var(--syn-overlay-fill); }
+
+.syn-dropzone {
+  border: 1.5px dashed var(--syn-border-strong);
+  border-radius: var(--syn-radius-lg);
+  background: var(--syn-bg-subtle);
+  transition: border-color var(--syn-transition-fast), background var(--syn-transition-fast);
+}
+.syn-dropzone[data-dragging="true"] {
+  border-color: var(--syn-accent);
+  background: var(--syn-accent-subtle);
+}
+
+.syn-grid-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.syn-grid-table th,
+.syn-grid-table td {
+  border: 1px solid var(--syn-border);
+  padding: 0;
+  min-width: 78px;
+  height: 28px;
+}
+.syn-grid-table th {
+  background: var(--syn-bg-muted);
+  font-weight: 600;
+  color: var(--syn-text-secondary);
+  text-align: left;
+  padding: 0 8px;
+  position: sticky;
+  top: 0;
+}
+.syn-grid-table td input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--syn-text);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  padding: 0 8px;
+}
+.syn-grid-table td input:focus {
+  background: var(--syn-accent-subtle);
+  box-shadow: inset 0 0 0 1px var(--syn-accent);
+}
+.syn-grid-table td[data-selected="true"] {
+  background: var(--syn-accent-subtle);
+  box-shadow: inset 0 0 0 1px var(--syn-accent);
+}
+
+@media (max-width: 1024px) {
+  .syn-app { grid-template-columns: 60px minmax(0, 1fr); }
+  .syn-sidebar-label,
+  .syn-sidebar-section-title,
+  .syn-sidebar-brand-text { display: none; }
+  .syn-sidebar-item { justify-content: center; padding: 0; }
+}
