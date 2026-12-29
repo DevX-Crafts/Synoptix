@@ -28,8 +28,8 @@ The client normalizes real backend responses without fabricating values:
 - Job IDs: `job_id` or `id`; statuses: `queued`, `running`/`processing`, `completed`, `failed`, `cancelled`.
 - Results: either explicit `text`, `tables`, `charts`, `evidence` arrays or an `elements` array with
   `type`, `page`, `bbox`, `original_value`, `normalized_value`, `confidence`, `provenance`, `method`.
-- Bounding boxes: `{x, y, width, height}` or `[x, y, width, height]`. Values greater than 1 are
-  treated as page pixel coordinates; normalized coordinates use `[0, 1]` fractions.
+- Bounding boxes: `{x, y, width, height}` or `[x, y, width, height]` (also `x1/y1/x2/y2` objects).
+  Values greater than 1 are treated as page pixel coordinates; normalized coordinates use `[0, 1]` fractions.
 - Request signatures: JSON body first, with automatic retry using query parameters on FastAPI
   `422 Field required` validation errors (for `/extractions` and `/exports`).
 - Exports: `download_url`, text `content`, base64 `content`, or structured JSON `content`.

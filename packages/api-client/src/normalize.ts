@@ -85,12 +85,12 @@ function asStatus(value: unknown): JobStatus {
 }
 
 export function parseBoundingBox(value: unknown): BoundingBox | null {
-  // Support [x, y, width, height] / [x1, y1, x2, y2] arrays and object forms.
+  // Support canonical [x, y, width, height] arrays and {x, y, width, height} objects.
   if (Array.isArray(value)) {
     const nums = value.map(asNumber);
     if (nums.length === 4 && nums.every((n) => n !== null)) {
-      const [a, b, c, d] = nums as [number, number, number, number];
-      return { x: a, y: b, width: Math.max(0, c - a), height: Math.max(0, d - b) };
+      const [x, y, width, height] = nums as [number, number, number, number];
+      return { x, y, width: Math.max(0, width), height: Math.max(0, height) };
     }
     return null;
   }
