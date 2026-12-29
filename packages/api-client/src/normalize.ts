@@ -185,7 +185,12 @@ export function normalizeJob(raw: ExtractionJobResponse): ExtractionJob {
     progress: asProgress(raw.progress),
     stage: asString(raw.stage) ?? asString(raw.current_stage),
     message: asString(raw.message),
-    error: asString(raw.error) ?? asString(raw.error_message),
+    error:
+      asString(raw.error) ??
+      asString(raw.error_message) ??
+      (Array.isArray(raw.errors) && raw.errors.length > 0
+        ? asStringArray(raw.errors).join("; ") || null
+        : null),
     createdAt: asString(raw.created_at),
     updatedAt: asString(raw.updated_at),
     completedAt: asString(raw.completed_at),
@@ -208,7 +213,12 @@ function pickText(item: unknown, index: number): TextElement | null {
       : null;
   }
   if (!isRecord(item)) return null;
-  const text = asString(item.text) ?? asString(item.content) ?? asString(item.value);
+  const text =
+    asString(item.text) ??
+    asString(item.content) ??
+    asString(item.value) ??
+    asString(item.normalized_value) ??
+    asString(item.original_value);
   if (text === null) return null;
   return {
     id: asString(item.id) ?? `text-${index}`,
