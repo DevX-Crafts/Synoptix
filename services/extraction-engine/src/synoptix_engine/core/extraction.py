@@ -10,6 +10,7 @@ from typing import Any, Callable, Optional
 import numpy as np
 
 from synoptix_engine import ENGINE_VERSION
+from synoptix_engine.charts import detect_charts
 from synoptix_engine.config import Settings
 from synoptix_engine.core.errors import (
     ExtractionError,
@@ -123,6 +124,7 @@ class ExtractionPipeline:
         evidence: list[EvidenceRecord] = []
         page_results: list[PageResult] = []
         table_results = []
+        chart_results = []
         warnings = list(inspection.get("warnings", []))
         metadata = dict(inspection.get("metadata", {}))
         metadata.update(
@@ -162,6 +164,13 @@ class ExtractionPipeline:
                         raw_tables, document_id, page.width, page.height
                     )
                     table_results.extend(built_tables)
+                if extract_charts:
+                    page_charts = detect_charts(
+                        image, page_lines, page=page_number, document_id=document_id
+                    )
+                    chart_results.extend(page_charts)
+                    page.chart_count = len(page_charts)
+                    evidence.extend(self._evidence_from_chart(chart) for chart in page_charts)
                 if progress:
                     progress(len(page_results) / total * 100, f"Processed page {page_number}")
         else:
@@ -213,17 +222,30 @@ class ExtractionPipeline:
                         if extract_tables:
                             raw_tables = self._detect_image_tables(raster, lines, page_number)
                             table_results.extend(self._build_tables(raw_tables, document_id, page_w, page_h))
+                        if extract_charts:
+                            page_charts = detect_charts(
+                                raster, lines, page=page_number, document_id=document_id
+                            )
+                            chart_results.extend(page_charts)
+                            page.chart_count = len(page_charts)
+                            evidence.extend(self._evidence_from_chart(chart) for chart in page_charts)
                         warnings.extend(page_warnings)
                         if progress:
                             progress(ordinal / total * 100, f"Processed page {page_number}")
                         continue
 
+                    page_lines = [self._line_result(line, document_id, page_w, page_h) for line in lines]
+                    page_charts = []
+                    if extract_charts:
+                        raster = render_pdf_page_bgr(pdf_page, self.settings.pdf_dpi)
+                        page_charts = detect_charts(
+                            raster, page_lines, page=page_number, document_id=document_id
+                        )
+                        chart_results.extend(page_charts)
+                        evidence.extend(self._evidence_from_chart(chart) for chart in page_charts)
                     if extract_text:
-                        page_lines = [self._line_result(line, document_id, page_w, page_h) for line in lines]
                         text_results.extend(page_lines)
                         evidence.extend(self._evidence_from_lines(page_lines, document_id))
-                    else:
-                        page_lines = []
                     page_results.append(
                         PageResult(
                             page=page_number,
@@ -237,8 +259,9 @@ class ExtractionPipeline:
                             text_source=text_source if extract_text else "none",
                             native_text_chars=native.alnum_chars if use_native else 0,
                             word_count=sum(len(line.words) for line in lines),
-                            line_count=len(page_lines),
+                            line_count=len(page_lines) if extract_text else 0,
                             table_count=sum(1 for table in table_results if table.page == page_number),
+                            chart_count=len(page_charts),
                             warnings=page_warnings,
                         )
                     )
@@ -274,6 +297,7 @@ class ExtractionPipeline:
             metadata=metadata,
             text=text_results,
             tables=table_results,
+            charts=chart_results,
             evidence=evidence,
             elements=evidence,
         )
@@ -489,5 +513,26 @@ class ExtractionPipeline:
             provenance=table.provenance,
             warnings=table.warnings,
             supporting_evidence=table.supporting_evidence,
+        )
+
+    @staticmethod
+    def _evidence_from_chart(chart) -> EvidenceRecord:
+        return EvidenceRecord(
+            id=chart.id,
+            element_id=chart.id,
+            element_type="chart",
+            type="chart",
+            source_document_id=chart.source_document_id,
+            page=chart.page,
+            bbox=chart.bbox,
+            bbox_pixels=chart.bbox_pixels,
+            original_value=chart.original_value,
+            normalized_value=chart.normalized_value,
+            method=chart.method,
+            extraction_method=chart.extraction_method,
+            confidence=chart.confidence,
+            provenance=chart.provenance,
+            warnings=chart.warnings,
+            supporting_evidence=chart.supporting_evidence,
         )
 
