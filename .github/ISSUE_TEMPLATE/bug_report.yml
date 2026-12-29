@@ -1,0 +1,35 @@
+name: Bug report
+description: Report reproducible incorrect behavior in Synoptix.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Please remove document contents, personal data, credentials, and other sensitive details before submitting.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the behavior and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Start the local engine…"
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: App, engine, and operating system versions
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized error or logs
+      description: Remove URLs containing tokens and any private document data.
+    validations:
+      required: false

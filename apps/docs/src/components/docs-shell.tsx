@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BookOpen, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
@@ -44,6 +44,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
   const [query, setQuery] = useState("");
+  const [headings, setHeadings] = useState<Array<{ id: string; title: string }>>([]);
   const pages = useMemo(() => groups.flatMap((group) => group.pages), []);
   const matching = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -54,6 +55,19 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
         .map((page) => page.slug),
     );
   }, [pages, query]);
+
+  useEffect(() => {
+    const content = document.querySelector(".docs-content");
+    if (!content) return;
+    const items = Array.from(content.querySelectorAll("h2, h3")).map((heading) => {
+      const title = heading.textContent?.trim() ?? "";
+      const baseId = title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+      const id = baseId || "section";
+      heading.id = id;
+      return { id, title };
+    });
+    setHeadings(items);
+  }, [pathname]);
 
   return (
     <div className="docs-shell">
@@ -111,10 +125,14 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
           <article className="docs-content">{children}</article>
         </main>
         <aside className="docs-toc" aria-label="On this page">
-          <strong style={{ color: "var(--syn-text-secondary)", fontSize: 11 }}>On this page</strong>
-          <a href="#overview">Overview</a>
-          <a href="#workflow">Workflow</a>
-          <a href="#next-steps">Next steps</a>
+          {headings.length > 0 && (
+            <>
+              <strong style={{ color: "var(--syn-text-secondary)", fontSize: 11 }}>On this page</strong>
+              {headings.map((heading) => (
+                <a href={`#${heading.id}`} key={heading.id}>{heading.title}</a>
+              ))}
+            </>
+          )}
         </aside>
       </div>
     </div>
