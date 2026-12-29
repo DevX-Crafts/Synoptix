@@ -157,14 +157,14 @@ describe("WorkspaceShell", () => {
     const startButton = await screen.findByRole("button", { name: /start extraction/i });
     fireEvent.click(startButton);
 
-    expect(await screen.findByText("Net revenue rose 12%")).toBeInTheDocument();
+    const textArea = await screen.findByRole("textbox", { name: /edit text element el-1/i });
+    expect(textArea).toHaveValue("Net revenue rose 12%");
     expect(screen.getByText("Document overview")).toBeInTheDocument();
 
     const requests = fetchMock.mock.calls.map(([input]) => String(input));
     expect(requests).toContain(`${ENGINE}/api/v1/extractions/job-real-1/result`);
 
     // Bidirectional selection: click a recognized text element to highlight its bbox overlay.
-    const textArea = screen.getByRole("textbox", { name: /edit text element el-1/i });
     fireEvent.click(textArea);
     expect(await screen.findByTitle("text · el-1")).toBeInTheDocument();
 
