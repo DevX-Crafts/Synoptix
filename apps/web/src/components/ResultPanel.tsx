@@ -391,7 +391,11 @@ export function ResultPanel({ onExport }: { onExport: () => void }) {
                               value={edits.text[item.id] ?? item.text}
                               onChange={(e) => setTextEdit(item.id, e.target.value)}
                               rows={Math.min(5, Math.max(1, (edits.text[item.id] ?? item.text).split("\n").length))}
-                              onClick={(e) => e.stopPropagation()}
+                              onFocus={() => item.bbox && select({ kind: "text", id: item.id, page: item.page, bbox: item.bbox })}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                if (item.bbox) select({ kind: "text", id: item.id, page: item.page, bbox: item.bbox });
+                              }}
                               style={{
                                 width: "100%",
                                 border: "1px solid transparent",
@@ -498,7 +502,15 @@ export function ResultPanel({ onExport }: { onExport: () => void }) {
                                       <input
                                         aria-label={`Row ${rowIndex + 1} column ${col + 1}`}
                                         value={row[col] ?? ""}
-                                        onFocus={() => setSelectedCell({ row: rowIndex, col })}
+                                        onFocus={() => {
+                                          setSelectedCell({ row: rowIndex, col });
+                                          const cell = currentTable.cells.find((c) => c.row === rowIndex && c.col === col);
+                                          if (cell?.bbox) {
+                                            select({ kind: "table", id: currentTable.id, page: currentTable.page, bbox: cell.bbox });
+                                          } else if (currentTable.bbox) {
+                                            select({ kind: "table", id: currentTable.id, page: currentTable.page, bbox: currentTable.bbox });
+                                          }
+                                        }}
                                         onChange={(e) => setTableCell(currentTable.id, rowIndex, col, e.target.value)}
                                       />
                                     </td>
