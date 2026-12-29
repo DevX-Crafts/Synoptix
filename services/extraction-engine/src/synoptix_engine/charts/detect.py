@@ -43,14 +43,17 @@ def _plot_box(segments: list[tuple[int, int, int, int]], width: int, height: int
         and abs(line[3] - line[1]) >= minimum_axis
     ]
     candidates: list[Box] = []
+    tolerance = max(6.0, min(width, height) * 0.02)
     for hline in horizontal:
         hy = (hline[1] + hline[3]) / 2
         hx1, hx2 = sorted((hline[0], hline[2]))
         for vline in vertical:
             vx = (vline[0] + vline[2]) / 2
             vy1, vy2 = sorted((vline[1], vline[3]))
-            if hx1 <= vx <= hx2 and vy1 <= hy <= vy2:
-                plot = Box.from_xyxy(vx, vy1, hx2, hy).clamp(width, height)
+            if hx1 - tolerance <= vx <= hx2 + tolerance and vy1 - tolerance <= hy <= vy2 + tolerance:
+                plot = Box.from_xyxy(
+                    max(0.0, vx), max(0.0, vy1), min(float(width), hx2), min(float(height), hy)
+                ).clamp(width, height)
                 if plot.width >= width * 0.12 and plot.height >= height * 0.12:
                     candidates.append(plot)
     return max(candidates, key=lambda box: box.area, default=None)
