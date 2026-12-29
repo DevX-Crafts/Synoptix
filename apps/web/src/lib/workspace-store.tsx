@@ -236,7 +236,6 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const objectUrls = React.useRef<Set<string>>(new Set());
 
   // Hydrate persisted workspace preferences from browser local storage.
-  // eslint-disable-next-line react-hooks/set-state-in-effect
   React.useEffect(() => {
     const stored = readStorage<Partial<WorkspaceSettings>>(SETTINGS_KEY, {});
     setSettings((prev) => ({ ...prev, ...stored }));
@@ -298,7 +297,6 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   }, [client]);
 
   // Kick off the initial async engine health/capabilities check.
-  // eslint-disable-next-line react-hooks/set-state-in-effect
   React.useEffect(() => {
     if (hydrated) void refreshEngine();
   }, [hydrated, refreshEngine]);
