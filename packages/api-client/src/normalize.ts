@@ -320,7 +320,7 @@ export function normalizeResult(raw: ExtractionResultResponse): ExtractionResult
   const documentId = asString(raw.document_id) ?? "";
   const coordinateSpace: CoordinateSpace = raw.coordinate_space === "pixels" ? "pixels" : "normalized";
   const pages: PageDescriptor[] = Array.isArray(raw.pages)
-    ? raw.pages
+    ? (raw.pages as unknown[])
         .filter(isRecord)
         .map((p, i) => ({
           page: asNumber(p.page) ?? asNumber(p.page_number) ?? i + 1,
