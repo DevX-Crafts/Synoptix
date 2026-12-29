@@ -3,10 +3,7 @@ packages:
   - "packages/*"
 
 allowBuilds:
+  "@tailwindcss/oxide": true
   esbuild: true
-
-onlyBuiltDependencies:
-  - "@tailwindcss/oxide"
-  - "esbuild"
-  - "sharp"
-  - "unrs-resolver"
+  sharp: true
+  unrs-resolver: true
