@@ -226,7 +226,9 @@ export interface ExtractionResultResponse {
   pages?: PageDescriptor[];
   duration_ms?: number;
   warnings?: string[];
+  errors?: string[];
   metadata?: Record<string, unknown>;
+  elements?: unknown[];
   text?: unknown[];
   blocks?: unknown[];
   paragraphs?: unknown[];
@@ -246,6 +248,7 @@ export interface ExtractionResult {
   pages: PageDescriptor[];
   durationMs: number | null;
   warnings: string[];
+  errors: string[];
   metadata: Record<string, unknown>;
   text: TextElement[];
   tables: ExtractedTable[];
@@ -266,7 +269,10 @@ export interface CreateExportRequest {
 export interface ExportResponse {
   filename?: string;
   content_type?: string;
-  content?: string;
+  mime_type?: string;
+  format?: string;
+  export_format?: string;
+  content?: unknown;
   encoding?: string;
   download_url?: string;
   [key: string]: unknown;
