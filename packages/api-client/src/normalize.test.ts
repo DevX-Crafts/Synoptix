@@ -165,13 +165,13 @@ describe("normalizeResult", () => {
       method: "ocr",
     });
     expect(result.tables).toHaveLength(1);
-    expect(result.tables[0].rows).toEqual([["Item", "Total"], ["A", "10"]]);
+    expect(result.tables[0]?.rows).toEqual([["Item", "Total"], ["A", "10"]]);
     expect(result.charts).toHaveLength(1);
     expect(result.charts[0]).toMatchObject({ chartType: "bar", title: null });
-    expect(result.charts[0].series[0]).toEqual({ name: "Sales", values: [10, 20], estimated: [false, true] });
+    expect(result.charts[0]?.series[0]).toEqual({ name: "Sales", values: [10, 20], estimated: [false, true] });
     expect(result.evidence).toHaveLength(3);
-    expect(result.evidence[2].elementId).toBe("el-chart");
-    expect(result.evidence[2].warnings).toEqual(["axis estimated"]);
+    expect(result.evidence[2]?.elementId).toBe("el-chart");
+    expect(result.evidence[2]?.warnings).toEqual(["axis estimated"]);
   });
 });
 

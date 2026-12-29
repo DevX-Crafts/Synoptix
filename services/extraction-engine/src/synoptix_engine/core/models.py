@@ -58,6 +58,8 @@ class RawCell:
     confidence: Optional[float] = None
     text_source: str = "native"
     word_ids: list[int] = field(default_factory=list)
+    style_bold: Optional[float] = None  # fraction of bold words in the cell (native PDFs only)
+    font_size: Optional[float] = None  # median font size in reference px (native PDFs only)
 
 
 @dataclass

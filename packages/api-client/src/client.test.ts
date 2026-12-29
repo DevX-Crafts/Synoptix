@@ -35,13 +35,13 @@ describe("SynoptixClient", () => {
       .mockResolvedValueOnce(jsonResponse({ job_id: "job-1", status: "queued", progress: 0 }));
     const client = new SynoptixClient({ baseUrl: "http://127.0.0.1:8000", fetchImpl });
 
-    const job = await client.createExtraction({ document_id: "doc-9", extraction_type: "image_ocr" });
+    const job = await client.createExtraction({ document_id: "doc-9", extraction_type: "auto" });
     expect(job.jobId).toBe("job-1");
     expect(fetchImpl.mock.calls).toHaveLength(2);
-    const secondUrl = String(fetchImpl.mock.calls[1][0]);
+    const secondUrl = String(fetchImpl.mock.calls[1]?.[0]);
     expect(secondUrl).toContain("/api/v1/extractions?");
     expect(new URL(secondUrl).searchParams.get("document_id")).toBe("doc-9");
-    expect(new URL(secondUrl).searchParams.get("extraction_type")).toBe("image_ocr");
+    expect(new URL(secondUrl).searchParams.get("extraction_type")).toBe("auto");
   });
 
   it("does not retry 422 validation errors unrelated to missing query fields", async () => {
@@ -50,7 +50,7 @@ describe("SynoptixClient", () => {
     );
     const client = new SynoptixClient({ baseUrl: "http://127.0.0.1:8000", fetchImpl });
     await expect(
-      client.createExtraction({ document_id: "doc-9", extraction_type: "image_ocr" }),
+      client.createExtraction({ document_id: "doc-9", extraction_type: "auto" }),
     ).rejects.toMatchObject({ code: "VALIDATION_ERROR", status: 422, message: "Unsupported format" });
     expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
