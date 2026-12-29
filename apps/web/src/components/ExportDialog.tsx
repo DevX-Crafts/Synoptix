@@ -11,7 +11,7 @@ function csvEscape(value: string): string {
   return /[",\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
 }
 
-function buildCsv(data: ReturnType<useWorkspace>["getCorrectedResult"]): string {
+function buildCsv(data: ExtractionResult | null): string {
   if (!data) return "";
   const lines: string[] = [];
   for (const table of data.tables) {
@@ -28,7 +28,7 @@ function buildCsv(data: ReturnType<useWorkspace>["getCorrectedResult"]): string 
   return lines.join("\n");
 }
 
-function buildMarkdown(data: ReturnType<useWorkspace>["getCorrectedResult"]): string {
+function buildMarkdown(data: ExtractionResult | null): string {
   if (!data) return "";
   const lines: string[] = [`# Extraction results — ${data.documentId}`, ""];
   if (data.text.length > 0) {
