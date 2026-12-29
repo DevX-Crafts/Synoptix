@@ -3,6 +3,10 @@
   "compilerOptions": {
     "jsx": "preserve",
     "plugins": [{ "name": "next" }],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
     "types": ["node"]
   },
   "include": ["next-env.d.ts", "src", "mdx-components.tsx", "next.config.ts"]
