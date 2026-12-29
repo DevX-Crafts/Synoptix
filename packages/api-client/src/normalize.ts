@@ -321,9 +321,9 @@ function pickChart(item: unknown, index: number): ExtractedChart | null {
     id: asString(item.id) ?? `chart-${index}`,
     page: asNumber(item.page) ?? asNumber(item.page_number) ?? 1,
     bbox: parseBoundingBox(item.bbox ?? item.box ?? item.bounding_box),
-    chartType: asString(item.chart_type) ?? asString(item.type),
-    title: asString(item.title),
-    labels: asStringArray(item.labels ?? item.categories),
+    chartType: asString(payload.chart_type) ?? asString(item.chart_type) ?? asString(item.type),
+    title: asString(payload.title) ?? asString(item.title),
+    labels: asStringArray(payload.labels ?? payload.categories ?? item.labels ?? item.categories),
     series,
     confidence: asConfidence(item.confidence),
   };
@@ -334,7 +334,7 @@ function pickEvidence(item: unknown, index: number): EvidenceRecord | null {
   return {
     id: asString(item.id) ?? `evidence-${index}`,
     elementType: asString(item.element_type) ?? asString(item.type),
-    elementId: asString(item.element_id) ?? asString(item.target_id),
+    elementId: asString(item.id) ?? asString(item.element_id) ?? asString(item.target_id),
     page: asNumber(item.page) ?? asNumber(item.page_number) ?? 1,
     bbox: parseBoundingBox(item.bbox ?? item.box ?? item.bounding_box),
     method: asString(item.method) ?? asString(item.extraction_method),
