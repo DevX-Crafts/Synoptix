@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Download, Server } from "lucide-react";
-import type { ExportFormat } from "@synoptix/api-client";
+import type { ExportFormat, ExtractionResult } from "@synoptix/api-client";
 import { Button, Checkbox, Dialog, Field, Select } from "@synoptix/ui";
 import { useWorkspace } from "@/lib/workspace-store";
 import { useToast } from "@synoptix/ui";
