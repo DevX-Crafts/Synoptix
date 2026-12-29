@@ -235,6 +235,8 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const engineCheckController = React.useRef<AbortController | null>(null);
   const objectUrls = React.useRef<Set<string>>(new Set());
 
+  // Hydrate persisted workspace preferences from browser local storage.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   React.useEffect(() => {
     const stored = readStorage<Partial<WorkspaceSettings>>(SETTINGS_KEY, {});
     setSettings((prev) => ({ ...prev, ...stored }));
