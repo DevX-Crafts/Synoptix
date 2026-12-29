@@ -18,12 +18,43 @@
     "warnings": {"type": "array", "items": {"type": "string"}},
     "errors": {"type": "array", "items": {"type": "string"}},
     "metadata": {"type": "object"},
-    "text": {"type": "array", "items": {"$ref": "element.schema.json"}},
-    "blocks": {"type": "array", "items": {"$ref": "element.schema.json"}},
-    "tables": {"type": "array", "items": {"$ref": "element.schema.json"}},
-    "charts": {"type": "array", "items": {"$ref": "element.schema.json"}},
+    "text": {"type": "array", "items": {"$ref": "#/$defs/element"}},
+    "blocks": {"type": "array", "items": {"$ref": "#/$defs/element"}},
+    "tables": {"type": "array", "items": {"$ref": "#/$defs/element"}},
+    "charts": {"type": "array", "items": {"$ref": "#/$defs/element"}},
     "evidence": {"type": "array", "items": {"type": "object"}},
     "elements": {"type": "array", "items": {"type": "object"}}
   },
-  "additionalProperties": true
+  "additionalProperties": true,
+  "$defs": {
+    "element": {
+      "type": "object",
+      "required": ["id", "element_type", "type", "source_document_id", "page", "bbox", "bbox_pixels", "extraction_method", "method", "provenance"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "element_type": {"type": "string", "minLength": 1},
+        "type": {"type": "string", "minLength": 1},
+        "source_document_id": {"type": "string", "minLength": 1},
+        "page": {"type": "integer", "minimum": 1},
+        "bbox": {"$ref": "#/$defs/bbox"},
+        "bbox_pixels": {"$ref": "#/$defs/bbox"},
+        "extraction_method": {"type": "string"},
+        "method": {"type": "string"},
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "provenance": {"enum": ["measured", "extracted", "estimated", "hypothesis", "unknown"]}
+      },
+      "additionalProperties": true
+    },
+    "bbox": {
+      "type": "object",
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": {"type": "number"},
+        "y": {"type": "number"},
+        "width": {"type": "number", "minimum": 0},
+        "height": {"type": "number", "minimum": 0}
+      },
+      "additionalProperties": false
+    }
+  }
 }
