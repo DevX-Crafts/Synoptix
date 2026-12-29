@@ -322,7 +322,7 @@ export function DocumentViewer() {
         <div
           ref={stageRef}
           className="syn-viewer-stage syn-scroll"
-          data-panning={panStart.current !== null}
+          data-panning={panning}
           onDragOver={(event) => {
             event.preventDefault();
             setDraggingFiles(true);
