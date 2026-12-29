@@ -132,6 +132,7 @@ class JobRecord:
     document_id: str
     status: str = "queued"
     created_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    updated_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
     started_at: Optional[datetime] = None
     completed_at: Optional[datetime] = None
     progress: float = 0.0
@@ -174,6 +175,7 @@ class ExtractionJobManager:
             if job is None or job.status in self._FINAL:
                 return False
             job.status = status
+            job.updated_at = datetime.now(timezone.utc)
             for key, value in updates.items():
                 if hasattr(job, key):
                     setattr(job, key, value)
