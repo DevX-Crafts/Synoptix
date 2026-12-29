@@ -157,20 +157,22 @@ describe("WorkspaceShell", () => {
     const startButton = await screen.findByRole("button", { name: /start extraction/i });
     fireEvent.click(startButton);
 
-    await waitFor(() => expect(fetchMock.mock.calls.length).toBeGreaterThan(2));
-    console.log("FETCH:", fetchMock.mock.calls.map(([i]) => String(i)).join(" | "));
-    console.log("STATUS:", document.body.textContent?.slice(-700));
-
-    const textArea = await screen.findByRole("textbox", { name: /edit text element el-1/i });
-    expect(textArea).toHaveValue("Net revenue rose 12%");
-    expect(screen.getByText("Document overview")).toBeInTheDocument();
-
+    expect(await screen.findByText("Document overview")).toBeInTheDocument();
     const requests = fetchMock.mock.calls.map(([input]) => String(input));
     expect(requests).toContain(`${ENGINE}/api/v1/extractions/job-real-1/result`);
 
+    // Establish real image dimensions so bbox overlays are rendered in the viewer.
+    const preview = screen.getByRole("img", { name: "quarterly.png" });
+    fireEvent.load(preview, { target: { naturalWidth: 1000, naturalHeight: 1000 } });
+
+    fireEvent.click(screen.getByRole("tab", { name: /text/i }));
+    const textArea = await screen.findByRole("textbox", { name: /edit text element el-1/i });
+    expect(textArea).toHaveValue("Net revenue rose 12%");
+
     // Bidirectional selection: click a recognized text element to highlight its bbox overlay.
     fireEvent.click(textArea);
-    expect(await screen.findByTitle("text · el-1")).toBeInTheDocument();
+    const overlay = await screen.findByRole("button", { name: /Text: Net revenue rose 12%/i });
+    expect(overlay).toHaveAttribute("data-selected", "true");
 
     // Cell edits flow into the corrected JSON view.
     fireEvent.click(screen.getByRole("tab", { name: /tables/i }));
