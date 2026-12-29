@@ -286,6 +286,22 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     setSettings((prev) => ({ ...prev, ...patch }));
   }, []);
 
+  const newExtraction = React.useCallback(() => {
+    setActiveDocument((prev) => {
+      if (prev?.objectUrl) {
+        URL.revokeObjectURL(prev.objectUrl);
+        objectUrls.current.delete(prev.objectUrl);
+      }
+      return null;
+    });
+    setResult(null);
+    setJob(null);
+    setSelection(null);
+    setEdits({ text: {}, tables: {} });
+    setActiveTab("overview");
+    setView("workspace");
+  }, []);
+
   const addRecent = React.useCallback((record: DocumentRecord) => {
     setRecentDocuments((prev) => [record, ...prev.filter((d) => d.id !== record.id)].slice(0, 25));
   }, []);
