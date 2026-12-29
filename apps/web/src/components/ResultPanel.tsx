@@ -278,6 +278,25 @@ export function ResultPanel({ onExport }: { onExport: () => void }) {
                   </div>
                 )}
 
+                {result.errors.length > 0 && (
+                  <div
+                    role="alert"
+                    style={{
+                      padding: 11,
+                      border: "1px solid var(--syn-danger-border)",
+                      background: "var(--syn-danger-subtle)",
+                      borderRadius: "var(--syn-radius-md)",
+                      fontSize: 12,
+                      color: "var(--syn-danger)",
+                    }}
+                  >
+                    <div style={{ fontWeight: 650, marginBottom: 5 }}>Engine reported errors</div>
+                    <ul style={{ margin: 0, paddingLeft: 18, lineHeight: 1.55 }}>
+                      {result.errors.map((e, i) => <li key={i}>{e}</li>)}
+                    </ul>
+                  </div>
+                )}
+
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                   <Button variant="secondary" size="sm" onClick={onExport} leadingIcon={<Download size={14} />}>
                     Export corrected data
