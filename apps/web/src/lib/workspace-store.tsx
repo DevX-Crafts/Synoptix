@@ -333,6 +333,9 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
       setJob(null);
       setSelection(null);
       setActiveTab("overview");
+      setPage(1);
+      setPageCount(0);
+      setZoomMode("fit-page");
       addRecent(record);
       setView("workspace");
     },
@@ -681,6 +684,14 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     setActiveTab,
     showControls,
     setShowControls,
+    zoom,
+    setZoom,
+    zoomMode,
+    setZoomMode,
+    page,
+    setPage,
+    pageCount,
+    setPageCount,
   };
 
   return <WorkspaceContext.Provider value={value}>{children}</WorkspaceContext.Provider>;
