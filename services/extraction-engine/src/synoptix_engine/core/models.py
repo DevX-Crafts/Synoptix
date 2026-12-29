@@ -1,94 +1,74 @@
-"""Pydantic models for extraction pipeline."""
+"""Pydantic-free models for extraction pipeline using dataclasses."""
 
 from __future__ import annotations
 
-from pydantic import Field, BaseModel
-from typing import Optional, List, Dict, Any, Literal
+from dataclasses import dataclass, field
+from typing import Dict, List, Optional, Any
 from datetime import datetime
 
 
-class BoundingBox(BaseModel):
+@dataclass
+class BoundingBox:
     """A 2D bounding box [x, y, width, height] in document coordinates."""
-    x: float = Field(..., ge=0, description="Left coordinate")
-    y: float = Field(_, ge=0, description="Top coordinate")
-    width: float = Field(_, gt=0, description="Width")
-    height: float = Field(_, gt=0, description="Height")
+    x: float = 0.0
+    y: float = 0.0
+    width: float = 1.0
+    height: float = 1.0
+
+    def to_dict(self) -> Dict[str, float]:
+        return {"x": self.x, "y": self.y, "width": self.width, "height": self.height}
 
 
-class ElementId(BaseModel):
+@dataclass
+class ElementId:
     """Unique identifier for an extracted element."""
-    id: str = Field(..., description="Unique element ID")
-    element_type: str = Field(..., description="Type of element")
-    source_document_id: str = Field(..., description="Source document identifier")
-    page_number: int = Field(..., description="Page number (1-indexed)")
-    bounding_box: BoundingBox = Field(..., description="Bounding box in document coords")
-    original_value: str = Field(..., description="Original extracted value")
-    normalized_value: Optional[str] = Field(
-        None, description="Normalized value, if applicable"
-    )
-    extraction_method: str = Field(
-        ..., description="Method used for extraction"
-    )
-    confidence: Optional[float] = Field(
-        None, description="Confidence score, when available"
-    )
-    provenance: Literal[
-        "measured", "extracted", "estimated", "hypothesis", "unknown"
-    ] = Field(
-        "extracted", description="Provenance classification"
-    )
-    warnings: List[str] = Field(
-        default_factory=list, description="Extraction warnings"
-    )
-    supporting_evidence: List[Dict[str, Any]] = Field(
-        default_factory=list, description="Supporting evidence artifacts"
-    )
+    id: str
+    element_type: str
+    source_document_id: str
+    page_number: int
+    bounding_box: BoundingBox
+    original_value: str
+    normalized_value: Optional[str] = None
+    extraction_method: str = ""
+    confidence: Optional[float] = None
+    provenance: str = "extracted"
+    warnings: List[str] = field(default_factory=list)
+    supporting_evidence: List[Dict[str, Any]] = field(default_factory=list)
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "id": self.id,
+            "type": self.element_type,
+            "source_document_id": self.source_document_id,
+            "page": self.page_number,
+            "bbox": self.bounding_box.to_dict(),
+            "original_value": self.original_value,
+            "normalized_value": self.normalized_value,
+            "extraction_method": self.extraction_method,
+            "confidence": self.confidence,
+            "provenance": self.provenance,
+            "warnings": self.warnings,
+            "supporting_evidence": self.supporting_evidence,
+        }
 
 
-class ExtractionRequest(BaseModel):
+@dataclass
+class ExtractionRequest:
     """Request to extract data from a document."""
-    document_id: str = Field(..., description="Unique document identifier")
-    file_path: str = Field(..., description="Path to the document file")
-    extraction_config: Optional[Dict[str, Any]] = Field(
-        None, description="Optional extraction configuration"
-    )
+    document_id: str
+    file_path: str
+    extraction_config: Optional[Dict[str, Any]] = None
 
 
-class ExtractionResult(BaseModel):
+@dataclass
+class ExtractionResult:
     """Result of a document extraction job."""
-    request_id: str = Field(..., description="Original request ID")
-    document_id: str = Field(..., description="Document identifier")
-    status: Literal["queued", "processing", "completed", "failed", "cancelled"] = Field(
-        "queued", description="Job status"
-    )
-    created_at: datetime = Field(
-        default_factory=datetime.utcnow, description="Creation timestamp"
-    )
-    completed_at: Optional[datetime] = Field(
-        None, description="Completion timestamp"
-    )
-    elements: List[ElementId] = Field(
-        default_factory=list, description="Extracted elements"
-    )
-    errors: List[str] = Field(
-        default_factory=list, description="Error messages"
-    )
-    warnings: List[str] = Field(
-        default_factory=list, description="Job warnings"
-    )
-    job_metrics: Optional[Dict[str, Any]] = Field(
-        None, description="Processing metrics (time, memory, etc.)"
-    )
-
-
-class ElementType(str, Literal[
-    "text", "table", "chart", "heading", "paragraph", "list",
-    "caption", "image", "figure"
-]):
-    """Supported element types for extraction."""
-
-
-class Provenance(str, Literal[
-    "measured", "extracted", "estimated", "hypothesis", "unknown"
-]):
-    """Provenance classification for extracted values."""
+    request_id: str
+    document_id: str
+    status: str = "queued"
+    created_at: datetime = field(default_factory=datetime.utcnow)
+    completed_at: Optional[datetime] = None
+    elements: List[ElementId] = field(default_factory=list)
+    errors: List[str] = field(default_factory=list)
+    warnings: List[str] = field(default_factory=list)
+    job_metrics: Optional[Dict[str, Any]] = None
