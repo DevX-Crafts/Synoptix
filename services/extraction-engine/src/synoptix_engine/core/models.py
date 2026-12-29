@@ -14,8 +14,6 @@ class BoundingBox(BaseModel):
     width: float = Field(_, gt=0, description="Width")
     height: float = Field(_, gt=0, description="Height")
 
-    model_config = {"use_enum_values": True}
-
 
 class ElementId(BaseModel):
     """Unique identifier for an extracted element."""
@@ -94,49 +92,3 @@ class Provenance(str, Literal[
     "measured", "extracted", "estimated", "hypothesis", "unknown"
 ]):
     """Provenance classification for extracted values."""
-
-
-class ExtractionJobManager:
-    """Simple local job manager for tracking extraction jobs."""
-
-    def __init__(self):
-        self._jobs: Dict[str, ExtractionResult] = {}
-
-    def create_job(self, request: ExtractionRequest) -> str:
-        """Create a new extraction job. Returns job_id."""
-        import uuid
-        job_id = str(uuid.uuid4())
-        result = ExtractionResult(
-            request_id=job_id,
-            document_id=request.document_id,
-            status="queued",
-        )
-        self._jobs[job_id] = result
-        return job_id
-
-    def get_job(self, job_id: str) -> Optional[ExtractionResult]:
-        """Get job status by ID."""
-        return self._jobs.get(job_id)
-
-    def update_job(
-        self,
-        job_id: str,
-        status: Literal[
-            "queued", "processing", "completed", "failed", "cancelled"
-        ],
-        **updates: Any,
-    ) -> None:
-        """Update job status and metadata."""
-        job = self._jobs.get(job_id)
-        if job:
-            job.status = status
-            for key, value in updates.items():
-                setattr(job, key, value)
-
-    def cancel_job(self, job_id: str) -> bool:
-        """Cancel a running job."""
-        job = self._jobs.get(job_id)
-        if job and job.status not in ("completed", "failed", "cancelled"):
-            job.status = "cancelled"
-            return True
-        return False
