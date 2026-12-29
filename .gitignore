@@ -1,0 +1,264 @@
+# ==================================================
+# Synoptix - Devx-Crafts
+# Global Git Ignore
+# ==================================================
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+.Spotlight-V100/
+.Trashes/
+
+# IDE & Editors
+.vscode/
+.idea/
+*.iml
+*.swp
+*.swo
+*.sublime-workspace
+.history/
+*.code-workspace
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+*.provisionprofile
+secrets/
+credentials/
+service-account*.json
+
+# Node.js & Package Managers
+node_modules/
+.pnpm-store/
+.npm/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/install-state.gz
+.pnp.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Next.js & React
+.next/
+out/
+dist/
+build/
+.turbo/
+.vercel/
+.netlify/
+*.tsbuildinfo
+next-env.d.ts
+
+# Documentation Website
+.docusaurus/
+.cache/
+.vite/
+.vitepress/cache/
+.vitepress/dist/
+.vuepress/.cache/
+.vuepress/dist/
+storybook-static/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.tox/
+.nox/
+.hypothesis/
+.ipynb_checkpoints/
+*.egg-info/
+.eggs/
+wheels/
+pip-log.txt
+
+# Rust
+target/
+Cargo.lock.bak
+**/*.rs.bk
+*.pdb
+*.rlib
+*.rmeta
+
+# Tauri
+src-tauri/gen/
+src-tauri/target/
+*.msi
+*.dmg
+*.app/
+*.AppImage
+*.deb
+*.rpm
+*.sig
+
+# Android & Kotlin
+.gradle/
+.kotlin/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.hprof
+
+# iOS & Xcode
+DerivedData/
+Pods/
+Carthage/Build/
+*.xcuserstate
+xcuserdata/
+*.ipa
+*.dSYM/
+*.xcarchive/
+.swiftpm/
+.build/
+
+# Flutter (Future Cross-Platform Support)
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+.flutter_build/
+.flutter-plugins-dependencies
+
+# OCR & Machine Learning Models
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.tflite
+*.gguf
+*.ggml
+*.h5
+*.hdf5
+*.pkl
+*.joblib
+*.traineddata
+models/checkpoints/
+models/weights/
+models/downloads/
+.model-cache/
+.huggingface/
+.hf_cache/
+
+# User Uploads & Extraction Outputs
+uploads/
+user-data/
+extraction-results/
+exported-files/
+processing/
+tmp/
+temp/
+scratch/
+workspaces/
+
+# Datasets & Generated Samples
+datasets/raw/
+datasets/processed/
+datasets/generated/
+data/raw/
+data/processed/
+data/generated/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Testing & Coverage
+coverage/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+junit.xml
+.nyc_output/
+test-results/
+playwright-report/
+playwright/.cache/
+blob-report/
+allure-results/
+allure-report/
+
+# Docker
+.docker/
+docker-data/
+docker-volumes/
+*.pid
+
+# Logs
+logs/
+*.log
+*.log.*
+*.pid.lock
+
+# Build & Release Artifacts
+artifacts/
+release-artifacts/
+releases/
+packaged/
+*.exe
+*.dll
+*.so
+*.dylib
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.rar
+
+# Temporary Files
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+*.cache
+*.lock.tmp
+
+# AI Coding Tools - Local Configuration
+.claude/
+.cursor/
+.opencode/
+.aider*
+AGENTS.local.md
+CLAUDE.local.md
+
+# Miscellaneous
+.cache-loader/
+.eslintcache
+.stylelintcache
+.parcel-cache/
