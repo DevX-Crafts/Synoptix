@@ -223,6 +223,10 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const [selection, setSelection] = React.useState<SelectionTarget | null>(null);
   const [activeTab, setActiveTab] = React.useState("overview");
   const [showControls, setShowControls] = React.useState(false);
+  const [zoom, setZoomRaw] = React.useState(1);
+  const [zoomMode, setZoomMode] = React.useState<"manual" | "fit-width" | "fit-page">("fit-page");
+  const [page, setPage] = React.useState(1);
+  const [pageCount, setPageCount] = React.useState(0);
 
   const client = React.useMemo(() => new SynoptixClient({ baseUrl: settings.engineUrl }), [settings.engineUrl]);
   const uploadControllers = React.useRef<Map<string, AbortController>>(new Map());
@@ -619,6 +623,11 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
       }),
     };
   }, [edits, result]);
+
+  const setZoom = React.useCallback((value: number) => {
+    setZoomRaw(Math.max(0.25, Math.min(5, value)));
+    setZoomMode("manual");
+  }, []);
 
   const value: WorkspaceContextValue = {
     client,
