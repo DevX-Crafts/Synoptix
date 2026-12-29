@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://synoptix.dev/schemas/export.schema.json",
+  "title": "Synoptix export API payload",
+  "oneOf": [
+    {"$ref": "#/$defs/request"},
+    {"$ref": "#/$defs/response"}
+  ],
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "job_id": {"type": ["string", "null"]},
+        "document_id": {"type": ["string", "null"]},
+        "format": {"enum": ["json", "csv", "xlsx", "markdown"]},
+        "include_evidence": {"type": "boolean"},
+        "data": {"type": ["object", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "response": {
+      "type": "object",
+      "required": ["export_id", "format", "export_format", "filename", "mime_type", "content_type", "content", "encoding", "size_bytes", "download_url", "created_at"],
+      "properties": {
+        "export_id": {"type": "string", "format": "uuid"},
+        "format": {"enum": ["json", "csv", "xlsx"]},
+        "export_format": {"enum": ["json", "csv", "xlsx"]},
+        "filename": {"type": "string"},
+        "mime_type": {"type": "string"},
+        "content_type": {"type": "string"},
+        "content": {"type": "string"},
+        "encoding": {"enum": ["utf-8", "base64"]},
+        "size_bytes": {"type": "integer", "minimum": 0},
+        "download_url": {"type": "string"},
+        "created_at": {"type": "string", "format": "date-time"}
+      },
+      "additionalProperties": true
+    }
+  }
+}

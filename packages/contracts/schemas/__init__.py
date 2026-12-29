@@ -1,8 +1,8 @@
-"""JSON schemas for Synoptix extraction engine."""
+"""Canonical JSON Schema documents for the Synoptix API."""
 
-from .element import *
-from .extraction import *
-from .export import *
+from .element import ElementIdSchema
+from .extraction import ExtractionRequestSchema, ExtractionResultSchema
+from .export import ExportSchema
 
 __all__ = [
     "ElementIdSchema",

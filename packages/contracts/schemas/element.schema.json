@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://synoptix.dev/schemas/element.schema.json",
+  "title": "Synoptix extraction element",
+  "type": "object",
+  "required": ["id", "element_type", "type", "source_document_id", "page", "bbox", "bbox_pixels", "extraction_method", "method", "provenance"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "element_type": {"type": "string", "minLength": 1},
+    "type": {"type": "string", "minLength": 1},
+    "source_document_id": {"type": "string", "minLength": 1},
+    "page": {"type": "integer", "minimum": 1},
+    "bbox": {"$ref": "#/$defs/bbox"},
+    "bbox_pixels": {"$ref": "#/$defs/bbox"},
+    "original_value": {"type": ["string", "null"]},
+    "normalized_value": {"type": ["string", "null"]},
+    "extraction_method": {"type": "string", "minLength": 1},
+    "method": {"type": "string", "minLength": 1},
+    "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "provenance": {"enum": ["measured", "extracted", "estimated", "hypothesis", "unknown"]},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "supporting_evidence": {"type": "array", "items": {"type": "object"}},
+    "reading_order": {"type": "integer", "minimum": 0}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "bbox": {
+      "type": "object",
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": {"type": "number"},
+        "y": {"type": "number"},
+        "width": {"type": "number", "minimum": 0},
+        "height": {"type": "number", "minimum": 0}
+      },
+      "additionalProperties": false
+    }
+  }
+}
