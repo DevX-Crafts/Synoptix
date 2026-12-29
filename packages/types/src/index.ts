@@ -235,7 +235,6 @@ export interface ExtractionResultResponse {
   tables?: unknown[];
   charts?: unknown[];
   evidence?: unknown[];
-  elements?: unknown[];
   [key: string]: unknown;
 }
 

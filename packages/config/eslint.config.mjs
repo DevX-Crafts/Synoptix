@@ -17,6 +17,7 @@ const config = tseslint.config(
       "**/out/**",
       "**/coverage/**",
       "**/*.d.ts",
+      "**/public/*.worker.min.mjs",
     ],
   },
   js.configs.recommended,
