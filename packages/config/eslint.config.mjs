@@ -37,6 +37,9 @@ const config = tseslint.config(
         "error",
         { prefer: "type-imports" },
       ],
+      // Browser-storage hydration and external engine/pdf.js synchronization legitimately
+      // update React state from effects after mount.
+      "react-hooks/set-state-in-effect": "off",
     },
   },
 );
