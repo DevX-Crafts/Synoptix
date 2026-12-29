@@ -226,7 +226,7 @@ export function Toolbar({ onExport }: { onExport: () => void }) {
               color: "var(--syn-text-secondary)",
             }}
           >
-            {!mounted || theme === "system" ? (
+            {!theme || theme === "system" ? (
               <Monitor size={14} />
             ) : theme === "light" ? (
               <Sun size={14} />

@@ -234,14 +234,14 @@ export function SettingsView() {
     refreshEngine,
   } = useWorkspace();
   const { theme, setTheme } = useTheme();
-  const [engineUrl, setEngineUrl] = React.useState(settings.engineUrl);
+  const [draftEngineUrl, setDraftEngineUrl] = React.useState<string | null>(null);
   const [saved, setSaved] = React.useState(false);
-
-  React.useEffect(() => setEngineUrl(settings.engineUrl), [settings.engineUrl]);
+  const engineUrl = draftEngineUrl ?? settings.engineUrl;
 
   function saveEngineUrl() {
     const trimmed = engineUrl.trim().replace(/\/+$/, "");
     if (!trimmed) return;
+    setDraftEngineUrl(null);
     updateSettings({ engineUrl: trimmed });
     setSaved(true);
     setTimeout(() => setSaved(false), 1500);
