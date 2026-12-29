@@ -157,6 +157,10 @@ describe("WorkspaceShell", () => {
     const startButton = await screen.findByRole("button", { name: /start extraction/i });
     fireEvent.click(startButton);
 
+    await waitFor(() => expect(fetchMock.mock.calls.length).toBeGreaterThan(2));
+    console.log("FETCH:", fetchMock.mock.calls.map(([i]) => String(i)).join(" | "));
+    console.log("STATUS:", document.body.textContent?.slice(-700));
+
     const textArea = await screen.findByRole("textbox", { name: /edit text element el-1/i });
     expect(textArea).toHaveValue("Net revenue rose 12%");
     expect(screen.getByText("Document overview")).toBeInTheDocument();
