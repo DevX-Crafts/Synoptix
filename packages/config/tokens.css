@@ -1,0 +1,141 @@
+/* Synoptix design tokens — Devx-Crafts
+ * Semantic tokens switch with [data-theme="dark"] or .dark.
+ * Values are deliberately restrained: high contrast, subtle borders, flat surfaces.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "Cascadia Code", Consolas, monospace;
+
+  /* Surfaces */
+  --syn-bg: #ffffff;
+  --syn-bg-subtle: #f8f9fb;
+  --syn-bg-muted: #f1f3f6;
+  --syn-bg-elevated: #ffffff;
+  --syn-bg-inset: #f4f6f9;
+  --syn-sidebar: #fafbfc;
+  --syn-toolbar: #ffffff;
+  --syn-canvas: #eef0f4;
+
+  /* Text */
+  --syn-text: #111827;
+  --syn-text-secondary: #4b5563;
+  --syn-text-muted: #6b7280;
+  --syn-text-faint: #9ca3af;
+  --syn-text-inverse: #ffffff;
+
+  /* Borders */
+  --syn-border: #e3e6ec;
+  --syn-border-strong: #cdd2dc;
+  --syn-border-subtle: #eef0f4;
+
+  /* Accent */
+  --syn-accent: #2563eb;
+  --syn-accent-hover: #1d4ed8;
+  --syn-accent-subtle: #eff6ff;
+  --syn-accent-border: #bfdbfe;
+  --syn-accent-text: #1d4ed8;
+
+  /* Status */
+  --syn-success: #059669;
+  --syn-success-subtle: #ecfdf5;
+  --syn-success-border: #a7f3d0;
+  --syn-warning: #d97706;
+  --syn-warning-subtle: #fffbeb;
+  --syn-warning-border: #fde68a;
+  --syn-danger: #dc2626;
+  --syn-danger-subtle: #fef2f2;
+  --syn-danger-border: #fecaca;
+  --syn-info: #2563eb;
+  --syn-info-subtle: #eff6ff;
+
+  /* Highlight / overlays */
+  --syn-overlay-fill: rgba(37, 99, 235, 0.12);
+  --syn-overlay-stroke: #2563eb;
+  --syn-overlay-active-fill: rgba(37, 99, 235, 0.24);
+  --syn-overlay-table: #0d9488;
+  --syn-overlay-chart: #d97706;
+  --syn-overlay-text: #2563eb;
+
+  /* Radii */
+  --syn-radius-sm: 4px;
+  --syn-radius-md: 6px;
+  --syn-radius-lg: 10px;
+  --syn-radius-xl: 14px;
+
+  /* Shadows */
+  --syn-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --syn-shadow-md: 0 4px 12px rgba(16, 24, 40, 0.08), 0 1px 3px rgba(16, 24, 40, 0.05);
+  --syn-shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.12), 0 2px 6px rgba(16, 24, 40, 0.05);
+
+  /* Spacing scale (4px base) */
+  --syn-space-1: 4px;
+  --syn-space-2: 8px;
+  --syn-space-3: 12px;
+  --syn-space-4: 16px;
+  --syn-space-5: 20px;
+  --syn-space-6: 24px;
+  --syn-space-8: 32px;
+  --syn-space-10: 40px;
+  --syn-space-12: 48px;
+
+  /* Transitions */
+  --syn-transition-fast: 120ms cubic-bezier(0.2, 0, 0, 1);
+  --syn-transition-base: 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --syn-bg: #0d1017;
+  --syn-bg-subtle: #121620;
+  --syn-bg-muted: #191f2b;
+  --syn-bg-elevated: #171c26;
+  --syn-bg-inset: #0a0d13;
+  --syn-sidebar: #10141c;
+  --syn-toolbar: #121620;
+  --syn-canvas: #090b10;
+
+  --syn-text: #f3f5f9;
+  --syn-text-secondary: #b6bfce;
+  --syn-text-muted: #8b95a7;
+  --syn-text-faint: #616b7d;
+  --syn-text-inverse: #0d1017;
+
+  --syn-border: #262d3a;
+  --syn-border-strong: #374152;
+  --syn-border-subtle: #1c222e;
+
+  --syn-accent: #4f8cff;
+  --syn-accent-hover: #6ba0ff;
+  --syn-accent-subtle: #15223b;
+  --syn-accent-border: #2a4575;
+  --syn-accent-text: #93b8ff;
+
+  --syn-success: #34d399;
+  --syn-success-subtle: #0f2620;
+  --syn-success-border: #1b4b3a;
+  --syn-warning: #fbbf24;
+  --syn-warning-subtle: #2a2010;
+  --syn-warning-border: #5a4318;
+  --syn-danger: #f87171;
+  --syn-danger-subtle: #2c1417;
+  --syn-danger-border: #5e272c;
+  --syn-info: #60a5fa;
+  --syn-info-subtle: #15223b;
+
+  --syn-overlay-fill: rgba(79, 140, 255, 0.16);
+  --syn-overlay-stroke: #6ba0ff;
+  --syn-overlay-active-fill: rgba(79, 140, 255, 0.3);
+  --syn-overlay-table: #2dd4bf;
+  --syn-overlay-chart: #fbbf24;
+  --syn-overlay-text: #6ba0ff;
+
+  --syn-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --syn-shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --syn-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
