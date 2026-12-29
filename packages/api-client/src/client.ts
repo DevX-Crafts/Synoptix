@@ -271,7 +271,7 @@ export class SynoptixClient {
       );
     } catch (error) {
       if (!(error instanceof ApiError) || error.status !== 422) throw error;
-      const detail = String(error.details ?? error.message);
+      const detail = parseErrorBody(error.details ?? error.message);
       if (!/query|field required|missing/i.test(detail)) throw error;
       const params = new URLSearchParams();
       for (const [key, value] of Object.entries(query)) {

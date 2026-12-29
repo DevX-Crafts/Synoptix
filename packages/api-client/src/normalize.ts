@@ -95,17 +95,17 @@ export function parseBoundingBox(value: unknown): BoundingBox | null {
     return null;
   }
   if (!isRecord(value)) return null;
-  const x = asNumber(value.x ?? value.left ?? value.x0);
-  const y = asNumber(value.y ?? value.top ?? value.y0);
+  const x = asNumber(value.x ?? value.left ?? value.x0 ?? value.x1);
+  const y = asNumber(value.y ?? value.top ?? value.y0 ?? value.y1);
   const w = asNumber(value.width ?? value.w);
   const h = asNumber(value.height ?? value.h);
   if (x !== null && y !== null && w !== null && h !== null && w >= 0 && h >= 0) {
     return { x, y, width: w, height: h };
   }
-  const x1 = asNumber(value.x1 ?? value.right);
-  const y1 = asNumber(value.y1 ?? value.bottom);
-  if (x !== null && y !== null && x1 !== null && y1 !== null) {
-    return { x, y, width: Math.max(0, x1 - x), height: Math.max(0, y1 - y) };
+  const x2 = asNumber(value.x2 ?? value.right);
+  const y2 = asNumber(value.y2 ?? value.bottom);
+  if (x !== null && y !== null && x2 !== null && y2 !== null) {
+    return { x, y, width: Math.max(0, x2 - x), height: Math.max(0, y2 - y) };
   }
   return null;
 }
