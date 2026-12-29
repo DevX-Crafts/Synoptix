@@ -105,7 +105,8 @@ export function parseBoundingBox(value: unknown): BoundingBox | null {
   const x2 = asNumber(value.x2 ?? value.right);
   const y2 = asNumber(value.y2 ?? value.bottom);
   if (x !== null && y !== null && x2 !== null && y2 !== null) {
-    return { x, y, width: Math.max(0, x2 - x), height: Math.max(0, y2 - y) };
+    const round = (n: number) => Math.round(n * 1e6) / 1e6;
+    return { x, y, width: Math.max(0, round(x2 - x)), height: Math.max(0, round(y2 - y)) };
   }
   return null;
 }
