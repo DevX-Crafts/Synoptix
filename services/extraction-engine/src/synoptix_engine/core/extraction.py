@@ -141,6 +141,12 @@ class ExtractionPipeline:
                 page_results.append(page)
                 warnings.extend(page_warnings)
                 evidence.extend(self._evidence_from_lines(page_lines, document_id))
+                if extract_tables:
+                    raw_tables = self._detect_image_tables(image, page_lines, page_number)
+                    built_tables = self._build_tables(
+                        raw_tables, document_id, page.width, page.height
+                    )
+                    table_results.extend(built_tables)
                 if progress:
                     progress(len(page_results) / total * 100, f"Processed page {page_number}")
         else:
@@ -202,8 +208,6 @@ class ExtractionPipeline:
                         evidence.extend(self._evidence_from_lines(page_lines, document_id))
                     else:
                         page_lines = []
-                    if extract_tables:
-                        evidence.extend(self._evidence_from_tables(table_results, document_id, page_number))
                     page_results.append(
                         PageResult(
                             page=page_number,
@@ -227,9 +231,7 @@ class ExtractionPipeline:
             finally:
                 pdf.close()
 
-        for table in table_results:
-            if table not in evidence:
-                evidence.append(self._evidence_from_table(table))
+        evidence.extend(self._evidence_from_table(table) for table in table_results)
         self._check_cancel(cancel_event)
         duration_ms = (time.perf_counter() - started) * 1000
         after_memory = current_rss_bytes()
@@ -473,9 +475,3 @@ class ExtractionPipeline:
             supporting_evidence=table.supporting_evidence,
         )
 
-    def _evidence_from_tables(self, tables, document_id: str, page_number: int) -> list[EvidenceRecord]:
-        return [
-            self._evidence_from_table(table)
-            for table in tables
-            if table.page == page_number and table.source_document_id == document_id
-        ]
