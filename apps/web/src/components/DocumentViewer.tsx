@@ -350,9 +350,11 @@ export function DocumentViewer() {
           }}
           onPointerUp={() => {
             panStart.current = null;
+            setPanning(false);
           }}
           onPointerCancel={() => {
             panStart.current = null;
+            setPanning(false);
           }}
           onWheel={(event) => {
             if (event.ctrlKey || event.metaKey) {
