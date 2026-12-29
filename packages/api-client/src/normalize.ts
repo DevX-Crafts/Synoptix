@@ -359,8 +359,25 @@ export function normalizeResult(raw: ExtractionResultResponse): ExtractionResult
         }))
     : [];
 
-  const textItems = raw.text ?? raw.blocks ?? raw.paragraphs ?? [];
-  const evidenceItems = raw.evidence ?? raw.elements ?? [];
+  const elements = Array.isArray(raw.elements) ? raw.elements : [];
+  const textItems = Array.isArray(raw.text)
+    ? raw.text
+    : Array.isArray(raw.blocks)
+      ? raw.blocks
+      : Array.isArray(raw.paragraphs)
+        ? raw.paragraphs
+        : elements.filter((item) => {
+            if (!isRecord(item)) return false;
+            const type = asString(item.type)?.toLowerCase();
+            return type === undefined || type === "text" || type === "ocr";
+          });
+  const tableItems = Array.isArray(raw.tables)
+    ? raw.tables
+    : elements.filter((item) => isRecord(item) && asString(item.type)?.toLowerCase() === "table");
+  const chartItems = Array.isArray(raw.charts)
+    ? raw.charts
+    : elements.filter((item) => isRecord(item) && asString(item.type)?.toLowerCase() === "chart");
+  const evidenceItems = Array.isArray(raw.evidence) ? raw.evidence : elements;
 
   return {
     jobId,
@@ -371,19 +388,12 @@ export function normalizeResult(raw: ExtractionResultResponse): ExtractionResult
     pages,
     durationMs: asNumber(raw.duration_ms),
     warnings: asStringArray(raw.warnings),
+    errors: asStringArray(raw.errors),
     metadata: isRecord(raw.metadata) ? raw.metadata : {},
-    text: Array.isArray(textItems)
-      ? textItems.map(pickText).filter((t): t is TextElement => t !== null)
-      : [],
-    tables: Array.isArray(raw.tables)
-      ? raw.tables.map(pickTable).filter((t): t is ExtractedTable => t !== null)
-      : [],
-    charts: Array.isArray(raw.charts)
-      ? raw.charts.map(pickChart).filter((c): c is ExtractedChart => c !== null)
-      : [],
-    evidence: Array.isArray(evidenceItems)
-      ? evidenceItems.map(pickEvidence).filter((e): e is EvidenceRecord => e !== null)
-      : [],
+    text: textItems.map(pickText).filter((t): t is TextElement => t !== null),
+    tables: tableItems.map(pickTable).filter((t): t is ExtractedTable => t !== null),
+    charts: chartItems.map(pickChart).filter((c): c is ExtractedChart => c !== null),
+    evidence: evidenceItems.map(pickEvidence).filter((e): e is EvidenceRecord => e !== null),
   };
 }
 
