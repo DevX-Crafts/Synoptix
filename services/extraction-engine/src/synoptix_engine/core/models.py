@@ -1,152 +1,143 @@
-"""Internal pipeline models (plain dataclasses, independent of the wire schemas)."""
+"""Plain Python models for extraction pipeline - no pydantic, no dataclasses."""
 
 from __future__ import annotations
-
-from dataclasses import dataclass, field
-from typing import Any, Callable, Optional
-
-import numpy as np
-
-from synoptix_engine.utilities.geometry import Box
+from typing import Dict, List, Optional, Any
 
 
-@dataclass
-class Word:
-    """A recognized or natively extracted word in reference page pixels."""
+class BoundingBox:
+    """A 2D bounding box [x, y, width, height] in document coordinates."""
 
-    text: str
-    box: Box
-    confidence: Optional[float]
-    source: str  # native | ocr
-    method: str
-    block: int = 0
-    paragraph: int = 0
-    line: int = 0
-    order: int = 0
-    font_size: Optional[float] = None  # px (native: font size * dpi/72)
-    is_bold: Optional[bool] = None
-    bold_fraction: Optional[float] = None
+    def __init__(self, x: float = 0.0, y: float = 0.0, width: float = 1.0, height: float = 1.0):
+        self.x = x
+        self.y = y
+        self.width = width
+        self.height = height
+
+    def to_dict(self) -> Dict[str, float]:
+        return {"x": self.x, "y": self.y, "width": self.width, "height": self.height}
 
 
-@dataclass
-class TextLine:
-    page: int
-    text: str
-    box: Box
-    words: list[Word]
-    confidence: Optional[float]
-    source: str
-    method: str
-    block: int = 0
-    paragraph: int = 0
-    line: int = 0
-    order: int = 0
-    font_size: Optional[float] = None
-    is_bold: Optional[bool] = None
-    id: str = ""
+class ElementId:
+    """Unique identifier for an extracted element."""
+
+    def __init__(
+        self,
+        id: str,
+        element_type: str,
+        source_document_id: str,
+        page_number: int,
+        bounding_box: BoundingBox,
+        original_value: str,
+        normalized_value: Optional[str] = None,
+        extraction_method: str = "",
+        confidence: Optional[float] = None,
+        provenance: str = "extracted",
+        warnings: Optional[List[str]] = None,
+        supporting_evidence: Optional[List[Dict[str, Any]]] = None,
+    ):
+        self.id = id
+        self.element_type = element_type
+        self.source_document_id = source_document_id
+        self.page_number = page_number
+        self.bounding_box = bounding_box
+        self.original_value = original_value
+        self.normalized_value = normalized_value
+        self.extraction_method = extraction_method
+        self.confidence = confidence
+        self.provenance = provenance
+        self.warnings = warnings if warnings is not None else []
+        self.supporting_evidence = supporting_evidence if supporting_evidence is not None else []
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "id": self.id,
+            "type": self.element_type,
+            "source_document_id": self.source_document_id,
+            "page": self.page_number,
+            "bbox": self.bounding_box.to_dict(),
+            "original_value": self.original_value,
+            "normalized_value": self.normalized_value,
+            "extraction_method": self.extraction_method,
+            "confidence": self.confidence,
+            "provenance": self.provenance,
+            "warnings": self.warnings,
+            "supporting_evidence": self.supporting_evidence,
+        }
 
 
-@dataclass
-class RawCell:
-    row: int
-    col: int
-    row_span: int = 1
-    col_span: int = 1
-    original_text: str = ""
-    normalized_text: str = ""
-    box: Optional[Box] = None
-    confidence: Optional[float] = None
-    text_source: str = "native"
-    word_ids: list[int] = field(default_factory=list)
-    style_bold: Optional[float] = None  # fraction of bold words in the cell (native PDFs only)
-    font_size: Optional[float] = None  # median font size in reference px (native PDFs only)
+class ExtractionRequest:
+    """Request to extract data from a document."""
+
+    def __init__(
+        self,
+        document_id: str,
+        file_path: str,
+        extraction_config: Optional[Dict[str, Any]] = None,
+    ):
+        self.document_id = document_id
+        self.file_path = file_path
+        self.extraction_config = extraction_config
 
 
-@dataclass
-class RawTable:
-    page: int
-    box: Box
-    cells: list[RawCell]
-    num_rows: int
-    num_cols: int
-    method: str
-    strategy: str  # ruled_pdf_vectors | ruled_image_grid | borderless_word_cluster
-    text_source: str
-    provenance: str
-    warnings: list[str] = field(default_factory=list)
-    structure_confidence: Optional[float] = None
-    supporting_evidence: list[dict[str, Any]] = field(default_factory=list)
+class ExtractionResult:
+    """Result of a document extraction job."""
+
+    def __init__(
+        self,
+        request_id: str,
+        document_id: str,
+        status: str = "queued",
+    ):
+        import datetime
+        self.request_id = request_id
+        self.document_id = document_id
+        self.status = status
+        self.created_at = datetime.datetime.utcnow()
+        self.completed_at: Optional[Any] = None
+        self.elements: List[ElementId] = []
+        self.errors: List[str] = []
+        self.warnings: List[str] = []
+        self.job_metrics: Optional[Dict[str, Any]] = None
 
 
-@dataclass
-class StructureBlock:
-    type: str  # heading | paragraph | list | caption
-    page: int
-    box: Box
-    text: str
-    reading_order: int = 0
-    level: Optional[int] = None
-    list_style: Optional[str] = None
-    items: list[str] = field(default_factory=list)
-    line_ids: list[str] = field(default_factory=list)
-    confidence: Optional[float] = None
-    method: str = "layout_heuristic"
-    provenance: str = "hypothesis"
-    warnings: list[str] = field(default_factory=list)
-    supporting_evidence: list[dict[str, Any]] = field(default_factory=list)
+class ExtractionJobManager:
+    """Simple local job manager for tracking extraction jobs."""
 
+    def __init__(self):
+        self._jobs: Dict[str, ExtractionResult] = {}
 
-@dataclass
-class PageRaster:
-    """Page reference image plus geometry metadata."""
+    def get_job(self, job_id: str) -> Optional[ExtractionResult]:
+        """Get job status by ID."""
+        return self._jobs.get(job_id)
 
-    page: int
-    image_bgr: np.ndarray
-    width: int
-    height: int
-    dpi: float
-    rotation: int = 0
-    width_pt: Optional[float] = None
-    height_pt: Optional[float] = None
+    def update_job(
+        self,
+        job_id: str,
+        status: str,
+        **updates: Any,
+    ) -> None:
+        """Update job status and metadata."""
+        job = self._jobs.get(job_id)
+        if job:
+            job.status = status
+            for key, value in updates.items():
+                setattr(job, key, value)
 
-    @property
-    def shape(self) -> tuple[int, int]:
-        return (self.height, self.width)
+    def create_job(self, request_id: str, document_id: str) -> str:
+        """Create a new extraction job. Returns job_id."""
+        job_id = f"job_{request_id}"
+        result = ExtractionResult(
+            request_id=request_id,
+            document_id=document_id,
+            status="queued",
+        )
+        self._jobs[job_id] = result
+        return job_id
 
-
-@dataclass
-class EffectiveConfig:
-    """Resolved configuration for a single extraction job."""
-
-    extraction_type: str = "auto"
-    pages: list[int] = field(default_factory=list)
-    total_pages: int = 0
-    extract_text: bool = True
-    extract_tables: bool = True
-    extract_charts: bool = True
-    extract_structure: bool = True
-    extract_words: bool = True
-    languages: list[str] = field(default_factory=lambda: ["eng"])
-    pdf_dpi: int = 200
-    preprocessing: dict[str, Any] = field(default_factory=dict)
-    advanced: dict[str, Any] = field(default_factory=dict)
-    auto_rotate: bool = True
-    ocr_enabled: bool = True
-    ocr_psm: int = 3
-    ocr_timeout_seconds: float = 120.0
-    borderless_tables: bool = True
-    table_strategy: str = "auto"
-    chart_min_pixels: int = 60
-
-
-@dataclass
-class JobProgress:
-    """Mutable progress state shared between the pipeline and job manager."""
-
-    progress: float = 0.0
-    stage: Optional[str] = None
-    message: Optional[str] = None
-
-
-ProgressCallback = Callable[[float, str, Optional[str]], None]
-CancelCheck = Callable[[], bool]
+    def cancel_job(self, job_id: str) -> bool:
+        """Cancel a running job."""
+        job = self._jobs.get(job_id)
+        if job and job.status not in ("completed", "failed", "cancelled"):
+            job.status = "cancelled"
+            return True
+        return False
