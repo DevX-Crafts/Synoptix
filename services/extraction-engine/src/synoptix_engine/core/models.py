@@ -97,3 +97,46 @@ class ExtractionResult:
         self.errors: List[str] = []
         self.warnings: List[str] = []
         self.job_metrics: Optional[Dict[str, Any]] = None
+
+
+class ExtractionJobManager:
+    """Simple local job manager for tracking extraction jobs."""
+
+    def __init__(self):
+        self._jobs: Dict[str, ExtractionResult] = {}
+
+    def get_job(self, job_id: str) -> Optional[ExtractionResult]:
+        """Get job status by ID."""
+        return self._jobs.get(job_id)
+
+    def update_job(
+        self,
+        job_id: str,
+        status: str,
+        **updates: Any,
+    ) -> None:
+        """Update job status and metadata."""
+        job = self._jobs.get(job_id)
+        if job:
+            job.status = status
+            for key, value in updates.items():
+                setattr(job, key, value)
+
+    def create_job(self, request_id: str, document_id: str) -> str:
+        """Create a new extraction job. Returns job_id."""
+        job_id = f"job_{request_id}"
+        result = ExtractionResult(
+            request_id=request_id,
+            document_id=document_id,
+            status="queued",
+        )
+        self._jobs[job_id] = result
+        return job_id
+
+    def cancel_job(self, job_id: str) -> bool:
+        """Cancel a running job."""
+        job = self._jobs.get(job_id)
+        if job and job.status not in ("completed", "failed", "cancelled"):
+            job.status = "cancelled"
+            return True
+        return False
