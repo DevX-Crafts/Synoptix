@@ -240,9 +240,27 @@ function cellText(value: unknown): string {
   return "";
 }
 
+function parseElementPayload(item: Record<string, unknown>): Record<string, unknown> {
+  for (const key of ["data", "table", "chart", "normalized_value", "original_value"]) {
+    const candidate = item[key];
+    if (isRecord(candidate)) return candidate;
+    if (typeof candidate === "string") {
+      try {
+        const parsed: unknown = JSON.parse(candidate);
+        if (isRecord(parsed)) return parsed;
+        if (Array.isArray(parsed)) return { rows: parsed };
+      } catch {
+        // Not JSON — treat as plain text.
+      }
+    }
+  }
+  return item;
+}
+
 function pickTable(item: unknown, index: number): ExtractedTable | null {
   if (!isRecord(item)) return null;
-  const rawRows = item.rows ?? item.data ?? item.cells;
+  const payload = parseElementPayload(item);
+  const rawRows = payload.rows ?? payload.data ?? payload.cells ?? item.rows ?? item.data ?? item.cells;
   if (!Array.isArray(rawRows)) return null;
   const rows: string[][] = rawRows.map((row) =>
     Array.isArray(row) ? row.map(cellText) : isRecord(row) ? Object.values(row).map(cellText) : [cellText(row)],
@@ -268,8 +286,8 @@ function pickTable(item: unknown, index: number): ExtractedTable | null {
     page: asNumber(item.page) ?? asNumber(item.page_number) ?? 1,
     bbox: parseBoundingBox(item.bbox ?? item.box ?? item.bounding_box),
     rows,
-    rowHeaders: asStringArray(item.row_headers),
-    colHeaders: asStringArray(item.column_headers ?? item.col_headers),
+    rowHeaders: asStringArray(payload.row_headers ?? item.row_headers),
+    colHeaders: asStringArray(payload.column_headers ?? payload.col_headers ?? item.column_headers ?? item.col_headers),
     confidence: asConfidence(item.confidence),
     cells,
   };
@@ -277,7 +295,8 @@ function pickTable(item: unknown, index: number): ExtractedTable | null {
 
 function pickChart(item: unknown, index: number): ExtractedChart | null {
   if (!isRecord(item)) return null;
-  const rawSeries = item.series ?? item.data_series;
+  const payload = parseElementPayload(item);
+  const rawSeries = payload.series ?? payload.data_series ?? item.series ?? item.data_series;
   const series: ChartSeries[] = [];
   if (Array.isArray(rawSeries)) {
     for (const s of rawSeries) {
