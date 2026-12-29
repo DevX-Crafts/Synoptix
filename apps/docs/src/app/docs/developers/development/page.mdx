@@ -1,0 +1,25 @@
+export const metadata = { title: "Local development" };
+
+# Local development
+
+## Workspace commands
+
+```sh
+pnpm install
+pnpm dev
+pnpm dev:docs
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm build
+```
+
+`pnpm dev` starts the web application on port 3000. `pnpm dev:docs` starts the documentation site on port 3001. The engine has its own Python environment and instructions under `services/extraction-engine`.
+
+## Changes and tests
+
+Add focused tests for behavior changes and use the existing workspace scripts. Keep API contract changes synchronized with `packages/types`, `packages/api-client` and the engine schema owner. Do not place generated documents, model binaries, credentials or user data in the repository.
+
+## Privacy and quality
+
+Keep document processing local-first. Never add demo extraction results or silently treat a failed engine request as success. Document new configuration and preserve clear errors for unsupported capabilities.

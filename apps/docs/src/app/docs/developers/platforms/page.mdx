@@ -1,0 +1,17 @@
+export const metadata = { title: "Desktop and mobile" };
+
+# Desktop and mobile platforms
+
+The web workspace is the current user-facing implementation. Native platform targets are separate integrations and must not claim capabilities before they are implemented and verified.
+
+## Desktop
+
+The planned desktop shell uses Tauri 2 and Rust. Production packaging requires a bundled or explicitly configured Python engine, controlled engine lifecycle, native file pickers and save dialogs, persistent settings, and consent plus integrity checks for OCR model downloads.
+
+## Android and iOS
+
+Android uses Kotlin and Jetpack Compose; iOS uses SwiftUI. Mobile clients should integrate with an available engine over an explicitly configured local or trusted network connection. Offline extraction is not available unless a real on-device engine is bundled and verified.
+
+## Release targets
+
+Windows MSI/NSIS, macOS DMG, Linux AppImage/DEB/RPM, Android APK/AAB and iOS Xcode/TestFlight packages require platform-specific build environments and signing. Do not describe an installer as released until its artifacts, signatures and checksums have been produced.

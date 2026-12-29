@@ -1,0 +1,24 @@
+export const metadata = { title: "API client" };
+
+# API client reference
+
+The typed client in `packages/api-client` communicates with the local extraction engine under `/api/v1`. The UI uses health and capability responses to determine availability and supported options.
+
+## Endpoints
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/v1/health` | Check engine availability |
+| `GET` | `/api/v1/capabilities` | Discover formats, extraction types, languages and export formats |
+| `POST` | `/api/v1/documents` | Upload a document with multipart form data |
+| `GET` | `/api/v1/documents/{document_id}` | Read document metadata |
+| `DELETE` | `/api/v1/documents/{document_id}` | Delete a stored document |
+| `POST` | `/api/v1/extractions` | Create an extraction job |
+| `GET` | `/api/v1/extractions/{job_id}` | Read job status |
+| `GET` | `/api/v1/extractions/{job_id}/result` | Read completed result |
+| `POST` | `/api/v1/extractions/{job_id}/cancel` | Request job cancellation |
+| `POST` | `/api/v1/exports` | Request an engine export |
+
+## Compatibility and errors
+
+The client normalizes documented wire-shape aliases while preserving clear errors for missing required identifiers. Requests use JSON bodies first; the client retries with query parameters only when a FastAPI validation response identifies required query fields. See `packages/contracts/README.md` for engine contract notes.

@@ -1,0 +1,19 @@
+export const metadata = { title: "Documents and uploads" };
+
+# Documents and uploads
+
+## Supported formats
+
+The workspace reads accepted formats and maximum upload size from `GET /api/v1/capabilities`. The file picker uses the advertised formats. The engine remains authoritative and may reject a file with a clear error if its content does not match the filename or the server-side limit.
+
+## Add files
+
+Choose files or drop them into the upload area. Each upload shows progress and supports cancellation. Failed uploads can be retried; successful files become available in the recent-document list.
+
+## Local file handling
+
+The browser retains a file handle only for the active session to show the source preview. Recent document names and identifiers are metadata; document bytes are not persisted in local storage. Clearing browser data removes local workspace metadata but does not delete engine-side documents.
+
+## Remove a document
+
+Use the document removal action to ask the connected engine to delete its stored document. Removing an item from the recent list is only a local list operation. Check the confirmation text and engine response to distinguish these actions.

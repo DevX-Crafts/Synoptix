@@ -1,0 +1,19 @@
+export const metadata = { title: "Extraction and review" };
+
+# Extraction and review
+
+## Configure a job
+
+Available extraction types, OCR languages and processing options come from engine capabilities. Choose a page range when the engine supports multi-page input. Advanced options must be a JSON object; invalid JSON is rejected before a request is sent.
+
+## Track a job
+
+The workspace displays the job state and progress returned by the engine. You can cancel an active job. If a request fails or the engine becomes unavailable, the workspace reports the error instead of substituting a result.
+
+## Inspect evidence
+
+Results are grouped into Overview, Text, Tables, Charts, Structured JSON and Evidence. Selecting an element focuses its source page and bounding box; selecting a box highlights the corresponding result. Coordinates are normalized relative to the page unless the result explicitly declares pixel coordinates.
+
+## Assess confidence
+
+Confidence and provenance are engine-provided metadata, not guarantees. Verify values against the original document, especially low-confidence or ambiguous regions.

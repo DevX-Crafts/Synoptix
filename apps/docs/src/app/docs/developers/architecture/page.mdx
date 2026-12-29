@@ -1,0 +1,18 @@
+export const metadata = { title: "Architecture" };
+
+# Architecture
+
+The pnpm workspace separates shared contracts and UI from user-facing applications:
+
+- `apps/web` provides the browser workspace and calls the configured engine through the typed API client.
+- `apps/docs` contains these MDX guides and developer references.
+- `packages/types` contains shared TypeScript domain and wire contracts.
+- `packages/api-client` owns HTTP transport, request cancellation, polling and wire normalization.
+- `packages/ui` provides accessible shared controls and design tokens in `packages/config`.
+- `services/extraction-engine` is a separate Python service that processes documents locally.
+
+Document preview files stay in active browser memory; durable browser storage is limited to workspace metadata and user corrections. Bounding-box overlays share the preview page surface to preserve geometric alignment.
+
+## Native boundaries
+
+Desktop and mobile shells should call a configured local or user-approved engine endpoint. They must not report offline extraction results unless the actual engine returns them. Model downloads require consent and integrity validation.

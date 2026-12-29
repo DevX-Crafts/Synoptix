@@ -1,0 +1,36 @@
+export const metadata = { title: "Quickstart" };
+
+# Quickstart
+
+## Requirements
+
+- Node.js 22 or later and pnpm for the JavaScript workspace.
+- Python and `uv` to install and run the extraction engine.
+
+## Run from a checkout
+
+At the repository root, install JavaScript dependencies and start the web workspace:
+
+```sh
+pnpm install
+pnpm dev
+```
+
+In another terminal, create the engine environment and start its API using the commands documented in `services/extraction-engine/README.md`. The web app defaults to `http://127.0.0.1:8000`. Configure `NEXT_PUBLIC_SYNOPTIX_ENGINE_URL` before starting the web development server if the engine listens elsewhere.
+
+## Process a document
+
+Open `http://localhost:3000`. The application checks the engine health and capabilities endpoints before enabling upload. Choose a supported local image or PDF, select available extraction options, and start extraction. If the engine is offline, the app reports that state and does not display sample results.
+
+## Verify results
+
+Inspect each element in the result tabs and compare it with the highlighted source region. Correct text or table values when needed, then export. Exports are generated from the current corrected result.
+
+## Checks
+
+```sh
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm build
+```

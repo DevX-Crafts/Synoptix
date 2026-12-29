@@ -1,0 +1,25 @@
+export const metadata = { title: "Overview" };
+
+# Synoptix overview
+
+Synoptix is a local-first workspace for extracting and reviewing text, tables and chart data from images and PDF documents. The web interface communicates with an extraction engine at an address you configure; it does not invent results when the engine is unavailable.
+
+## Workflow
+
+1. Start or connect to the local extraction engine.
+2. Upload a document using a format and size limit advertised by the engine.
+3. Choose extraction options, start a job and monitor its progress.
+4. Inspect extracted values alongside their page evidence and bounding boxes.
+5. Correct the data, then export the corrected result.
+
+## Evidence and corrections
+
+Each result belongs to a document and job. Elements may include page number, bounding box, confidence, extraction method and provenance. Review the source before relying on an extracted value. Edits stay in browser-local workspace metadata and are applied to exports; source files are not written to local storage.
+
+## Privacy model
+
+The browser sends documents only to the configured engine endpoint. The default endpoint is loopback (`127.0.0.1`). Do not configure a remote endpoint unless its data handling meets your requirements. See [Settings and privacy](/docs/user-guide/settings).
+
+## Next steps
+
+Follow the [Quickstart](/docs/quickstart), then read about [uploads](/docs/user-guide/documents), [review](/docs/user-guide/extraction) and [exports](/docs/user-guide/exports).

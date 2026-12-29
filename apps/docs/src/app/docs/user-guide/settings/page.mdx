@@ -1,0 +1,19 @@
+export const metadata = { title: "Settings and privacy" };
+
+# Settings and privacy
+
+## Engine connection
+
+The engine URL is configurable in workspace settings. The default is the loopback address `http://127.0.0.1:8000`. Health and capability checks are sent to that endpoint so the app can show whether the service is reachable.
+
+## Stored in this browser
+
+Workspace preferences, recent-document metadata, extraction history and correction overlays are stored in browser local storage. Document bytes are not stored there. Use the browser's site-data controls to remove this metadata.
+
+## Network boundary
+
+Document uploads and extraction requests go to the configured engine. The web application has no required account, analytics service or hosted extraction dependency. A non-loopback engine URL changes this boundary; configure only a trusted endpoint.
+
+## OCR models
+
+Desktop model downloads must be consent-based and integrity-verified before use. Do not install model files from untrusted sources.

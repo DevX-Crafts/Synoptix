@@ -1,0 +1,17 @@
+export const metadata = { title: "Result model" };
+
+# Result model
+
+An extraction result identifies its job and document and contains extracted elements, warnings, errors and timing where supplied by the engine. Elements may carry a type, page, value, confidence, extraction method, provenance and bounding box.
+
+## Bounding boxes
+
+The canonical coordinate space is normalized to page width and height, with origin at the top-left. `x`, `y`, `width` and `height` are fractions of page dimensions in the range 0–1. When a result declares pixel coordinates, the client respects that declaration. For compatibility, values greater than one can be interpreted as pixel coordinates.
+
+## Element types
+
+Text, table and chart elements may have different normalized values. Structured values should remain typed data rather than being coerced to strings. The interface can edit text and table cells; edits are separate from the unmodified engine response.
+
+## Provenance
+
+Provenance indicates how an element entered the result, such as extraction or correction, when the engine provides it. It should not be inferred when missing.
