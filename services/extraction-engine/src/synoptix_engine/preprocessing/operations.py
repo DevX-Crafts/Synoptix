@@ -202,7 +202,7 @@ def prepare_for_ocr(
     if metrics.dark_background:
         gray = 255 - gray
         steps.append(
- {
+            {
                 "step": "invert",
                 "applied": True,
                 "reason": f"dark background detected (mean luminance {metrics.luminance_mean:.1f})",
@@ -328,10 +328,11 @@ def prepare_for_ocr(
     if mode == "auto" and request.contrast_enhance is False:
         contrast_allowed = False
     contrast_threshold = REQUESTED_CONTRAST_RANGE if request.contrast_enhance else DEFAULT_CONTRAST_RANGE
+    is_uniform = metrics.luminance_std < 2.5
     low_contrast = metrics.contrast_range < contrast_threshold
     uneven = metrics.illumination_range > ILLUMINATION_UNEVEN_RANGE
     contrast_applied = False
-    if contrast_allowed and (low_contrast or uneven):
+    if contrast_allowed and not is_uniform and (low_contrast or uneven):
         params: dict[str, Any] = {}
         reason_parts: list[str] = []
         if metrics.illumination_range > ILLUMINATION_BINARIZE_RANGE:
@@ -365,6 +366,8 @@ def prepare_for_ocr(
                 "reason": (
                     "disabled"
                     if not contrast_allowed
+                    else "image is uniform (blank)"
+                    if is_uniform
                     else f"contrast range {metrics.contrast_range:.1f} and illumination range "
                     f"{metrics.illumination_range:.1f} are within normal bounds"
                 ),
@@ -376,8 +379,9 @@ def prepare_for_ocr(
     binarize_allowed = _op_allowed(mode, request.binarize)
     if mode == "auto" and request.binarize is False:
         binarize_allowed = False
-    need_binarize = metrics.illumination_range > ILLUMINATION_BINARIZE_RANGE or (
-        bool(request.binarize) and metrics.contrast_range < DEFAULT_CONTRAST_RANGE
+    need_binarize = not is_uniform and (
+        metrics.illumination_range > ILLUMINATION_BINARIZE_RANGE
+        or (bool(request.binarize) and metrics.contrast_range < DEFAULT_CONTRAST_RANGE)
     )
     if binarize_allowed and need_binarize:
         text_h = metrics.median_text_height or 16.0
