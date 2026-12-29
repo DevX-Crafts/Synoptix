@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import logging
+import os
 import threading
+import time
 from concurrent.futures import Future, ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -51,6 +53,7 @@ class EngineRuntime:
     def __init__(self, settings: Optional[Settings] = None) -> None:
         self.settings = settings or Settings.from_env()
         self.settings.ensure_dirs()
+        self.started_at = time.monotonic()
         self.pipeline = ExtractionPipeline(self.settings)
         self.store = LocalStore(self.settings)
         self.jobs = ExtractionJobManager()
@@ -77,7 +80,17 @@ class EngineRuntime:
         )
         with self._lock:
             self._events[job_id] = event
-            future = self.executor.submit(self._run_job, job_id, path, request, event)
+            try:
+                future = self.executor.submit(self._run_job, job_id, path, request, event)
+            except Exception:
+                self._events.pop(job_id, None)
+                self.jobs.update_job(
+                    job_id,
+                    "failed",
+                    error="The extraction worker could not be started.",
+                    errors=["The extraction worker could not be started."],
+                )
+                raise
             self._futures[job_id] = future
         record = self.jobs.get_job(job_id)
         if record is None:
@@ -167,7 +180,10 @@ class EngineRuntime:
             raise JobNotCancellableError()
         event.set()
         if future is not None:
-            future.cancel()
+            if future.cancel():
+                with self._lock:
+                    self._events.pop(job_id, None)
+                    self._futures.pop(job_id, None)
         if not self.jobs.cancel_job(job_id):
             raise JobNotCancellableError()
         updated = self.jobs.get_job(job_id)
@@ -188,10 +204,10 @@ def _job_response(job: JobRecord, filename: Optional[str] = None) -> ExtractionJ
             "extraction_type": effective.get("extraction_type", "auto"),
             "pages": options.get("pages") or [],
             "total_pages": len(options.get("pages") or []),
-            "extract_text": options.get("extract_text", True),
-            "extract_tables": options.get("extract_tables", True),
-            "extract_charts": options.get("extract_charts", True),
-            "extract_structure": options.get("extract_structure", False),
+            "extract_text": options.get("extract_text") is not False,
+            "extract_tables": options.get("extract_tables") is not False,
+            "extract_charts": options.get("extract_charts") is not False,
+            "extract_structure": options.get("extract_structure") is True,
             "languages": options.get("languages") or [],
             "pdf_dpi": 200,
             "preprocessing": options.get("preprocessing") or {},
@@ -267,16 +283,16 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
         return HealthResponse(
             status="healthy",
             version=ENGINE_VERSION,
-            uptime_seconds=0,
+            uptime_seconds=round(time.monotonic() - runtime.started_at, 3),
             ocr_available=availability.available,
             ocr_engine=availability.engine,
             ocr_languages=availability.languages,
-            data_dir_writable=writable,
+            data_dir_writable=writable and os.access(runtime.settings.data_dir, os.W_OK),
         )
 
     @app.get("/api/v1/capabilities", response_model=CapabilitiesResponse)
     async def capabilities() -> CapabilitiesResponse:
-        availability = runtime.pipeline.ocr.availability()
+        availability = runtime.pipeline.availability()
         return CapabilitiesResponse(
             version=ENGINE_VERSION,
             supported_formats=sorted(SUPPORTED_MIME_TYPES),

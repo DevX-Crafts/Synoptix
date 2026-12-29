@@ -11,7 +11,12 @@ import numpy as np
 
 from synoptix_engine import ENGINE_VERSION
 from synoptix_engine.config import Settings
-from synoptix_engine.core.errors import CorruptedFileError, ExtractionError, JobCancelledError, UnsupportedFormatError
+from synoptix_engine.core.errors import (
+    ExtractionError,
+    JobCancelledError,
+    OCRUnavailableError,
+    UnsupportedFormatError,
+)
 from synoptix_engine.core.models import TextLine, Word
 from synoptix_engine.extractors.images import inspect_image_file, iter_reference_images
 from synoptix_engine.extractors.lines import group_words_into_lines, sort_lines_reading_order
@@ -22,7 +27,7 @@ from synoptix_engine.extractors.pdf import (
     open_pdf,
     render_pdf_page_bgr,
 )
-from synoptix_engine.ocr.base import OcrEngine
+from synoptix_engine.ocr.base import OcrAvailability, OcrEngine
 from synoptix_engine.ocr.tesseract import get_default_ocr_engine
 from synoptix_engine.preprocessing.operations import (
     AffineTransform,
@@ -78,6 +83,15 @@ class ExtractionPipeline:
                 "warnings": info.warnings,
             }
         raise UnsupportedFormatError(f"Unsupported document format: {suffix or 'unknown'}.")
+
+    def availability(self) -> OcrAvailability:
+        if not self.settings.ocr_enabled:
+            return OcrAvailability(
+                available=False,
+                error="OCR is disabled by SYNOPTIX_OCR_ENABLED.",
+                executable=self.settings.tesseract_cmd,
+            )
+        return self.ocr.availability()
 
     def extract(
         self,
@@ -239,10 +253,11 @@ class ExtractionPipeline:
         after_memory = current_rss_bytes()
         metadata["memory_rss_before_bytes"] = before_memory
         metadata["memory_rss_after_bytes"] = after_memory
+        availability = self.availability()
         metadata["ocr"] = {
-            "available": self.ocr.availability().available,
-            "engine": self.ocr.availability().engine,
-            "version": self.ocr.availability().version,
+            "available": availability.available,
+            "engine": availability.engine,
+            "version": availability.version,
         }
         widths = [page.width for page in page_results]
         heights = [page.height for page in page_results]
@@ -290,6 +305,9 @@ class ExtractionPipeline:
         source: str,
         extract_text: bool,
     ) -> tuple[list[TextLineResult], PageResult, list[str]]:
+        availability = self.availability()
+        if not availability.available:
+            raise OCRUnavailableError(availability.error or OCRUnavailableError.default_message)
         preprocessing = options.get("preprocessing", {})
         if not isinstance(preprocessing, dict):
             raise ExtractionError("Preprocessing options must be a JSON object.")
