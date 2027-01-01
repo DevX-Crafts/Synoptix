@@ -6,7 +6,7 @@
     "beforeDevCommand": "pnpm --filter @synoptix/web dev",
     "devUrl": "http://localhost:3000",
     "beforeBuildCommand": "node ../../../scripts/desktop-build-web.mjs",
-    "frontendDist": "../../../apps/web/out"
+    "frontendDist": "../../web/out"
   },
   "app": {
     "windows": [
