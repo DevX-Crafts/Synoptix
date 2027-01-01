@@ -1,4 +1,4 @@
-﻿import { execFileSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { ROOT, assertSemver, tryRun, versionInfo } from "./lib.mjs";
 

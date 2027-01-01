@@ -9,5 +9,5 @@ from __future__ import annotations
 __all__ = ["ENGINE_NAME", "ENGINE_VERSION", "__version__"]
 
 ENGINE_NAME = "synoptix-engine"
-ENGINE_VERSION = "0.1.0"
+ENGINE_VERSION = "0.1.0-alpha.1"
 __version__ = ENGINE_VERSION
