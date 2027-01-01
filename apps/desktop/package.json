@@ -1,0 +1,17 @@
+﻿{
+  "name": "@synoptix/desktop",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "typecheck": "echo Desktop shell has no TypeScript typecheck step",
+    "lint": "echo Desktop shell has no lint step",
+    "test": "echo Desktop shell has no automated tests"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}

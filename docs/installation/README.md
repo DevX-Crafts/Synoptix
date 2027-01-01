@@ -17,7 +17,7 @@ See the root [README](../../README.md) and [docs/quickstart](../../apps/docs/src
 No verified desktop/mobile installer artifacts are published in this repository state.
 
 When published, official downloads will be attached to GitHub Releases:
-https://github.com/Devx-Crafts/Synoptix/releases
+https://github.com/DevX-Crafts/Synoptix/releases
 
 Rules:
 - Only download assets from official GitHub Releases.
