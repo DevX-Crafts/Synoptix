@@ -87,7 +87,7 @@ No public desktop or mobile installer binaries are published yet. Available plat
 - [Latest stable release](https://github.com/DevX-Crafts/Synoptix/releases/latest)
 - [Current prerelease tag](https://github.com/DevX-Crafts/Synoptix/releases/tag/v0.1.0-alpha.1)
 
-> Prereleases such follow the `/releases/latest` rule? They are not stable releases. Use the specific tag or prerelease page.
+> Alpha, beta and release-candidate prereleases are not selected by `/releases/latest`. Use the specific tag or prerelease page.
 
 ## Quick Start
 
