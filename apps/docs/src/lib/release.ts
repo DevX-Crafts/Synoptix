@@ -4,10 +4,10 @@
   tag: "v0.1.0-alpha.1",
   channel: "alpha" as const,
   releaseDate: null as string | null,
-  repo: "Devx-Crafts/Synoptix",
-  repoUrl: "https://github.com/Devx-Crafts/Synoptix",
-  releasesUrl: "https://github.com/Devx-Crafts/Synoptix/releases",
-  latestUrl: "https://github.com/Devx-Crafts/Synoptix/releases/latest",
+  repo: "DevX-Crafts/Synoptix",
+  repoUrl: "https://github.com/DevX-Crafts/Synoptix",
+  releasesUrl: "https://github.com/DevX-Crafts/Synoptix/releases",
+  latestUrl: "https://github.com/DevX-Crafts/Synoptix/releases/latest",
 };
 
 export type ReleaseChannel = "alpha" | "beta" | "rc" | "stable";

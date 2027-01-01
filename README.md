@@ -12,7 +12,7 @@
 
 [![CI](https://github.com/Devx-Crafts/Synoptix/actions/workflows/ci.yml/badge.svg)](https://github.com/Devx-Crafts/Synoptix/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.1.0-4f79df.svg)](https://github.com/Devx-Crafts/Synoptix/releases)
+[![Version](https://img.shields.io/badge/version-0.1.0--alpha.1-4f79df.svg)](https://github.com/DevX-Crafts/Synoptix/releases)
 
 </div>
 
