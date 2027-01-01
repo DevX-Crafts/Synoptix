@@ -6,6 +6,8 @@ export const metadata = { title: "Extraction and review" };
 
 Available extraction types, OCR languages and processing options come from engine capabilities. Choose a page range when the engine supports multi-page input. Advanced options must be a JSON object; invalid JSON is rejected before a request is sent.
 
+<img className="doc-diagram" src="../../../diagrams/extraction-pipeline.svg" alt="Synoptix source upload, page analysis, extraction, evidence review and export workflow" />
+
 ## Track a job
 
 The workspace displays the job state and progress returned by the engine. You can cancel an active job. If a request fails or the engine becomes unavailable, the workspace reports the error instead of substituting a result.

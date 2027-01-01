@@ -223,6 +223,16 @@ input {
   line-height: 1.65;
 }
 
+.docs-content .doc-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 22px 0 30px;
+  border: 1px solid var(--syn-border);
+  border-radius: 10px;
+  background: #f7f9fd;
+}
+
 .doc-code-block {
   position: relative;
   margin: 18px 0 26px;

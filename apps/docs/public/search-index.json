@@ -5,6 +5,7 @@
   {"title":"Documents","href":"/docs/user-guide/documents","summary":"Supported uploads and document metadata"},
   {"title":"Extraction and review","href":"/docs/user-guide/extraction","summary":"Configure jobs and inspect evidence"},
   {"title":"Exports","href":"/docs/user-guide/exports","summary":"Correct and export JSON CSV or XLSX"},
+  {"title":"Settings and privacy","href":"/docs/user-guide/settings","summary":"Local preferences and data boundaries"},
   {"title":"API client","href":"/docs/reference/api","summary":"REST endpoints and compatibility behavior"},
   {"title":"Result model","href":"/docs/reference/result-model","summary":"Elements boxes provenance confidence"},
   {"title":"Supported formats","href":"/docs/reference/formats","summary":"Verified input and export formats"},
@@ -12,5 +13,8 @@
   {"title":"Local development","href":"/docs/developers/development","summary":"Build and test the repository"},
   {"title":"Desktop and mobile","href":"/docs/developers/platforms","summary":"Native integration status"},
   {"title":"Roadmap","href":"/docs/project/roadmap","summary":"Implemented and planned capabilities"},
+  {"title":"Changelog","href":"/docs/project/changelog","summary":"Versioned source changes"},
+  {"title":"Versioning and releases","href":"/docs/project/releases","summary":"Release automation and version policy"},
+  {"title":"FAQ","href":"/docs/project/faq","summary":"Installation, engine and privacy questions"},
   {"title":"Benchmark methodology","href":"/docs/benchmarks/methodology","summary":"Reproducible real-fixture measurements"}
 ]

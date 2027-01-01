@@ -11,6 +11,8 @@ The pnpm workspace separates shared contracts and UI from user-facing applicatio
 - `packages/ui` provides accessible shared controls and design tokens in `packages/config`.
 - `services/extraction-engine` is a separate Python service that processes documents locally.
 
+<img className="doc-diagram" src="../../../diagrams/architecture.svg" alt="Synoptix local-first application and extraction-engine architecture" />
+
 Document preview files stay in active browser memory; durable browser storage is limited to workspace metadata and user corrections. Bounding-box overlays share the preview page surface to preserve geometric alignment.
 
 ## Native boundaries
