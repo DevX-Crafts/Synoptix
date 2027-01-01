@@ -3,7 +3,7 @@ import { ThemeProvider } from "next-themes";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://devx-crafts.github.io/Synoptix/"),
+  metadataBase: new URL("https://devx-crafts.github.io/"),
   title: {
     default: "Synoptix — Open-Source Visual Data Intelligence",
     template: "%s · Synoptix",
@@ -15,12 +15,22 @@ export const metadata: Metadata = {
     title: "Synoptix — Open-Source Visual Data Intelligence",
     description: "From pixels to structured, source-linked data.",
     type: "website",
-    images: [{ url: "/assets/brand/synoptix-banner.svg", width: 1600, height: 500, alt: "Synoptix banner" }],
+    images: [
+      {
+        url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/diagrams/Synoptix-logo.png`,
+        width: 3778,
+        height: 1169,
+        alt: "Synoptix logo",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Synoptix — Open-Source Visual Data Intelligence",
     description: "Local-first visual document extraction.",
+  },
+  icons: {
+    icon: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/icon.png`,
   },
 };
 

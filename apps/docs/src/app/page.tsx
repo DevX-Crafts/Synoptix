@@ -10,6 +10,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { LandingDemo } from "@/components/landing-demo";
+import { BrandLogo } from "@/components/brand-logo";
 
 const features = [
   {
@@ -43,13 +44,13 @@ export default function HomePage() {
     <main className="landing">
       <header className="landing-header">
         <Link className="landing-brand" href="/" aria-label="Synoptix home">
-          <span className="brand-mark" aria-hidden="true"><span /></span>
-          <span><b>Synoptix</b><small>Visual Data Intelligence</small></span>
+          <BrandLogo width={132} />
         </Link>
         <nav aria-label="Primary navigation">
           <Link href="/features">Features</Link>
           <Link href="/demo">Demo</Link>
           <Link href="/docs/overview">Docs</Link>
+          <Link href="/showcase">Screenshots</Link>
           <Link href="/benchmarks">Benchmarks</Link>
         </nav>
         <div className="landing-header-actions">
@@ -214,10 +215,10 @@ GET  /api/v1/extractions/{job_id}/result`}</code></pre>
 
       <footer className="landing-footer">
         <div className="footer-brand">
-          <Link className="landing-brand" href="/"><span className="brand-mark" aria-hidden="true"><span /></span><b>Synoptix</b></Link>
+          <Link className="landing-brand" href="/" aria-label="Synoptix home"><BrandLogo width={116} /></Link>
           <p>Visual Data Intelligence</p>
         </div>
-        <div><b>Product</b><Link href="/features">Features</Link><Link href="/demo">Demo</Link><Link href="/downloads">Downloads</Link></div>
+        <div><b>Product</b><Link href="/features">Features</Link><Link href="/demo">Demo</Link><Link href="/showcase">Screenshots</Link><Link href="/downloads">Downloads</Link></div>
         <div><b>Documentation</b><Link href="/docs/quickstart">Quick start</Link><Link href="/docs/reference/api">API</Link><Link href="/docs/developers/architecture">Architecture</Link></div>
         <div><b>Project</b><Link href="/community">Community</Link><Link href="/releases">Releases</Link><Link href="/benchmarks">Benchmarks</Link></div>
         <p className="footer-bottom">© {new Date().getFullYear()} Devx-Crafts · Apache-2.0</p>

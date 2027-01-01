@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { BookOpen, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
+import { BrandLogo } from "@/components/brand-logo";
 
 const groups = [
   {
@@ -102,8 +103,8 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
     <div className="docs-shell">
       <header className="docs-header">
         <Link className="docs-brand" href="/">
-          <span className="docs-brand-mark">S</span>
-          Synoptix <span style={{ color: "var(--syn-text-muted)", fontWeight: 500 }}>Docs</span>
+          <BrandLogo width={110} />
+          <span className="docs-brand-suffix">Docs</span>
         </Link>
         <nav className="docs-header-actions" aria-label="Main navigation">
           <Link href="/docs/overview">Documentation</Link>
