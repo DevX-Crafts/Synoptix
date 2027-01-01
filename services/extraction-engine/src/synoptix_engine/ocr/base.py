@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Optional, Protocol
+from typing import Protocol
 
 import numpy as np
 
@@ -12,10 +12,10 @@ import numpy as np
 class OcrAvailability:
     available: bool
     engine: str = "tesseract"
-    version: Optional[str] = None
+    version: str | None = None
     languages: list[str] = field(default_factory=list)
-    error: Optional[str] = None
-    executable: Optional[str] = None
+    error: str | None = None
+    executable: str | None = None
 
 
 @dataclass
@@ -27,7 +27,7 @@ class OcrWord:
     y: float
     width: float
     height: float
-    confidence: Optional[float]  # 0..1 as reported by the engine
+    confidence: float | None  # 0..1 as reported by the engine
     block: int
     paragraph: int
     line: int
@@ -39,7 +39,7 @@ class OcrPageResult:
     words: list[OcrWord]
     languages: str
     engine: str
-    engine_version: Optional[str] = None
+    engine_version: str | None = None
     psm: int = 3
     width: int = 0
     height: int = 0
@@ -50,8 +50,8 @@ class OcrOrientation:
     rotate_clockwise_degrees: int
     orientation_degrees: int
     confidence: float
-    script: Optional[str] = None
-    script_confidence: Optional[float] = None
+    script: str | None = None
+    script_confidence: float | None = None
 
 
 class OcrEngine(Protocol):
@@ -61,9 +61,9 @@ class OcrEngine(Protocol):
         self,
         image: np.ndarray,
         *,
-        languages: Optional[list[str]] = None,
-        psm: Optional[int] = None,
-        timeout: Optional[float] = None,
+        languages: list[str] | None = None,
+        psm: int | None = None,
+        timeout: float | None = None,
     ) -> OcrPageResult: ...
 
-    def detect_orientation(self, image: np.ndarray, *, timeout: Optional[float] = None) -> Optional[OcrOrientation]: ...
+    def detect_orientation(self, image: np.ndarray, *, timeout: float | None = None) -> OcrOrientation | None: ...

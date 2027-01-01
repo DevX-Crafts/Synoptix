@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import time
+from collections.abc import Callable
 from pathlib import Path
 from threading import Event
-from typing import Any, Callable, Optional
+from typing import Any
 
 import numpy as np
 
@@ -55,7 +56,7 @@ ProgressCallback = Callable[[float, str], None]
 class ExtractionPipeline:
     """Page-at-a-time document processing; all OCR runs through local Tesseract."""
 
-    def __init__(self, settings: Optional[Settings] = None, ocr_engine: Optional[OcrEngine] = None) -> None:
+    def __init__(self, settings: Settings | None = None, ocr_engine: OcrEngine | None = None) -> None:
         self.settings = settings or Settings.from_env()
         self.ocr = ocr_engine or get_default_ocr_engine(
             self.settings.tesseract_cmd,
@@ -100,9 +101,9 @@ class ExtractionPipeline:
         *,
         document_id: str,
         job_id: str,
-        config: Optional[dict[str, Any]] = None,
-        progress: Optional[ProgressCallback] = None,
-        cancel_event: Optional[Event] = None,
+        config: dict[str, Any] | None = None,
+        progress: ProgressCallback | None = None,
+        cancel_event: Event | None = None,
     ) -> ExtractionResult:
         started = time.perf_counter()
         before_memory = current_rss_bytes()
@@ -317,7 +318,7 @@ class ExtractionPipeline:
         return pages
 
     @staticmethod
-    def _check_cancel(cancel_event: Optional[Event]) -> None:
+    def _check_cancel(cancel_event: Event | None) -> None:
         if cancel_event and cancel_event.is_set():
             raise JobCancelledError("Extraction was cancelled.")
 
@@ -327,7 +328,7 @@ class ExtractionPipeline:
         *,
         page_number: int,
         document_id: str,
-        languages: Optional[list[str]],
+        languages: list[str] | None,
         options: dict[str, Any],
         source: str,
         extract_text: bool,

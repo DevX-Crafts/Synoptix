@@ -11,9 +11,10 @@ Coordinates:
 from __future__ import annotations
 
 import statistics
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Optional
+from typing import Any
 
 import numpy as np
 
@@ -188,7 +189,7 @@ def extract_native_text(page, page_number: int, dpi: int, page_w: int, page_h: i
             line_chars: list[str] = []
             word_chars: list[list[tuple[str, tuple[float, float, float, float], bool, float]]] = []
             current: list[tuple[str, tuple[float, float, float, float], bool, float]] = []
-            prev_raw_x1: Optional[float] = None
+            prev_raw_x1: float | None = None
             current_size_pt: float = 0.0
 
             def flush_word() -> None:
@@ -326,11 +327,11 @@ def build_raw_table_from_cells(
     strategy: str,
     text_source: str,
     provenance: str,
-    warnings: Optional[list[str]] = None,
-    words: Optional[list[Word]] = None,
-    structure_confidence: Optional[float] = None,
-    supporting_evidence: Optional[list[dict[str, Any]]] = None,
-) -> Optional[RawTable]:
+    warnings: list[str] | None = None,
+    words: list[Word] | None = None,
+    structure_confidence: float | None = None,
+    supporting_evidence: list[dict[str, Any]] | None = None,
+) -> RawTable | None:
     """Build a RawTable from PyMuPDF/pdfplumber style row-cell matrices.
 
     ``row_cells[r][c]`` is a bbox for the anchor cell at grid position (r, c) or
@@ -343,7 +344,7 @@ def build_raw_table_from_cells(
         return None
     cells: list[RawCell] = []
     seen: dict[tuple[float, ...], RawCell] = {}
-    union_box: Optional[Box] = None
+    union_box: Box | None = None
     for r in range(num_rows):
         row = row_cells[r]
         for c in range(len(row)):

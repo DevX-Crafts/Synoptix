@@ -13,7 +13,6 @@ import re
 import shutil
 import subprocess
 import threading
-from typing import Optional
 
 import numpy as np
 
@@ -39,15 +38,15 @@ class TesseractOcrEngine:
     Tesseract itself is executed on demand; nothing is loaded at import time.
     """
 
-    def __init__(self, executable: Optional[str] = None, *, default_languages: Optional[list[str]] = None) -> None:
+    def __init__(self, executable: str | None = None, *, default_languages: list[str] | None = None) -> None:
         self.executable = executable or shutil.which("tesseract") or self._common_path()
         self.default_languages = list(default_languages or ["eng"])
-        self._availability: Optional[OcrAvailability] = None
+        self._availability: OcrAvailability | None = None
         self._lock = threading.Lock()
         self._pytesseract = None
 
     @staticmethod
-    def _common_path() -> Optional[str]:
+    def _common_path() -> str | None:
         candidates = [
             r"C:\Program Files\Tesseract-OCR\tesseract.exe",
             r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe",
@@ -141,7 +140,7 @@ class TesseractOcrEngine:
         return pytesseract
 
     # -- language helpers ---------------------------------------------------
-    def resolve_languages(self, requested: Optional[list[str]]) -> list[str]:
+    def resolve_languages(self, requested: list[str] | None) -> list[str]:
         avail = self.availability()
         if not avail.available:
             raise OCRUnavailableError(avail.error or OCRUnavailableError.default_message)
@@ -162,9 +161,9 @@ class TesseractOcrEngine:
         self,
         image: np.ndarray,
         *,
-        languages: Optional[list[str]] = None,
-        psm: Optional[int] = None,
-        timeout: Optional[float] = None,
+        languages: list[str] | None = None,
+        psm: int | None = None,
+        timeout: float | None = None,
     ) -> OcrPageResult:
         pytesseract = self._load()
         avail = self.availability()
@@ -233,8 +232,8 @@ class TesseractOcrEngine:
         )
 
     def detect_orientation(
-        self, image: np.ndarray, *, timeout: Optional[float] = None
-    ) -> Optional[OcrOrientation]:
+        self, image: np.ndarray, *, timeout: float | None = None
+    ) -> OcrOrientation | None:
         """Detect 90-degree page orientation using Tesseract OSD.
 
         Returns ``None`` when OSD is unavailable or cannot decide. Callers must
@@ -278,7 +277,7 @@ _DEFAULT_ENGINES: dict[str, TesseractOcrEngine] = {}
 _ENGINE_LOCK = threading.Lock()
 
 
-def get_default_ocr_engine(executable: Optional[str], default_languages: list[str]) -> TesseractOcrEngine:
+def get_default_ocr_engine(executable: str | None, default_languages: list[str]) -> TesseractOcrEngine:
     """Reuse a lazily-probed OCR engine per executable path."""
     key = f"{executable or ''}|{','.join(default_languages)}"
     with _ENGINE_LOCK:

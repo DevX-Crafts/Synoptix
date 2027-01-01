@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -17,7 +17,7 @@ class TextWordResult(BaseModel):
     original_text: str
     bbox: BBox
     bbox_pixels: BBox
-    confidence: Optional[float] = None
+    confidence: float | None = None
     source: str  # native | ocr
     method: str
     provenance: str = "extracted"
@@ -27,14 +27,14 @@ class TextLineResult(ElementBase):
     text: str
     source: str  # native | ocr
     words: list[TextWordResult] = Field(default_factory=list)
-    font_size_px: Optional[float] = None
-    is_bold: Optional[bool] = None
+    font_size_px: float | None = None
+    is_bold: bool | None = None
 
 
 class StructureBlockResult(ElementBase):
     text: str
-    level: Optional[int] = None
-    list_style: Optional[str] = None
+    level: int | None = None
+    list_style: str | None = None
     items: list[str] = Field(default_factory=list)
     line_ids: list[str] = Field(default_factory=list)
 
@@ -49,12 +49,12 @@ class TableCellResult(BaseModel):
     value: str
     original_value: str
     normalized_value: str
-    numeric_value: Optional[float] = None
+    numeric_value: float | None = None
     data_type: str = "empty"  # text | number | percent | currency | empty
     is_header: bool = False
-    bbox: Optional[BBox] = None
-    bbox_pixels: Optional[BBox] = None
-    confidence: Optional[float] = None
+    bbox: BBox | None = None
+    bbox_pixels: BBox | None = None
+    confidence: float | None = None
     provenance: str = "extracted"
     method: str = ""
 
@@ -70,7 +70,7 @@ class TableResult(ElementBase):
     cells: list[TableCellResult] = Field(default_factory=list)
     row_count: int = 0
     column_count: int = 0
-    structure_confidence: Optional[float] = None
+    structure_confidence: float | None = None
     strategy: str = ""  # ruled_pdf_vectors | ruled_image_grid | borderless_word_cluster
     text_source: str = "native"  # native | ocr
 
@@ -78,35 +78,35 @@ class TableResult(ElementBase):
 class ChartPointResult(BaseModel):
     model_config = ConfigDict(extra="allow")
 
-    label: Optional[str] = None
-    x: Optional[float] = None
-    y: Optional[float] = None
-    pixel: Optional[dict[str, float]] = None
-    bbox: Optional[BBox] = None
+    label: str | None = None
+    x: float | None = None
+    y: float | None = None
+    pixel: dict[str, float] | None = None
+    bbox: BBox | None = None
     estimated: bool = True
-    confidence: Optional[float] = None
+    confidence: float | None = None
 
 
 class ChartSeriesResult(BaseModel):
     model_config = ConfigDict(extra="allow")
 
     name: str
-    values: list[Optional[float]] = Field(default_factory=list)
+    values: list[float | None] = Field(default_factory=list)
     estimated: list[bool] = Field(default_factory=list)
     points: list[ChartPointResult] = Field(default_factory=list)
-    color: Optional[list[int]] = None
-    unit: Optional[str] = None
+    color: list[int] | None = None
+    unit: str | None = None
 
 
 class ChartResult(ElementBase):
     chart_type: str = "unsupported"
     extraction_status: str = "uncertain"  # extracted | uncertain | unsupported
-    title: Optional[str] = None
+    title: str | None = None
     labels: list[str] = Field(default_factory=list)
     series: list[ChartSeriesResult] = Field(default_factory=list)
-    axis_labels: dict[str, Optional[str]] = Field(default_factory=lambda: {"x": None, "y": None})
+    axis_labels: dict[str, str | None] = Field(default_factory=lambda: {"x": None, "y": None})
     tick_labels: dict[str, list[dict[str, Any]]] = Field(default_factory=lambda: {"x": [], "y": []})
-    units: dict[str, Optional[str]] = Field(default_factory=lambda: {"x": None, "y": None})
+    units: dict[str, str | None] = Field(default_factory=lambda: {"x": None, "y": None})
     legends: list[dict[str, Any]] = Field(default_factory=list)
     axis_calibration: dict[str, Any] = Field(default_factory=dict)
 
@@ -124,11 +124,11 @@ class EvidenceRecord(BaseModel):
     page: int
     bbox: BBox
     bbox_pixels: BBox
-    original_value: Optional[str] = None
-    normalized_value: Optional[str] = None
+    original_value: str | None = None
+    normalized_value: str | None = None
     method: str
     extraction_method: str
-    confidence: Optional[float] = None
+    confidence: float | None = None
     provenance: str
     warnings: list[str] = Field(default_factory=list)
     supporting_evidence: list[dict] = Field(default_factory=list)
@@ -146,8 +146,8 @@ class PageResult(BaseModel):
     width: int
     height: int
     dpi: float
-    width_pt: Optional[float] = None
-    height_pt: Optional[float] = None
+    width_pt: float | None = None
+    height_pt: float | None = None
     rotation: int = 0
     source: str  # image | digital | scanned | blank
     text_source: str  # native | ocr | none

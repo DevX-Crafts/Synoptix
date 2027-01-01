@@ -29,7 +29,7 @@ from synoptix_engine.core.errors import (
 )
 from synoptix_engine.core.extraction import ExtractionPipeline
 from synoptix_engine.core.models import ExtractionJobManager, JobRecord
-from synoptix_engine.core.storage import LocalStore, SUPPORTED_MIME_TYPES
+from synoptix_engine.core.storage import SUPPORTED_MIME_TYPES, LocalStore
 from synoptix_engine.exporters import build_export
 from synoptix_engine.ocr.tesseract import get_default_ocr_engine
 from synoptix_engine.schemas.api import (
@@ -43,14 +43,14 @@ from synoptix_engine.schemas.api import (
     ExtractionJobResponse,
     HealthResponse,
 )
-from synoptix_engine.schemas.result import ExtractionResult
 from synoptix_engine.schemas.common import PROVENANCE_VALUES
+from synoptix_engine.schemas.result import ExtractionResult
 
 logger = logging.getLogger("synoptix.engine")
 
 
 class EngineRuntime:
-    def __init__(self, settings: Optional[Settings] = None) -> None:
+    def __init__(self, settings: Settings | None = None) -> None:
         self.settings = settings or Settings.from_env()
         self.settings.ensure_dirs()
         self.started_at = time.monotonic()
@@ -195,7 +195,7 @@ class EngineRuntime:
         self.executor.shutdown(wait=False, cancel_futures=True)
 
 
-def _job_response(job: JobRecord, filename: Optional[str] = None) -> ExtractionJobResponse:
+def _job_response(job: JobRecord, filename: str | None = None) -> ExtractionJobResponse:
     effective = (job.job_metrics or {}).get("effective_config")
     config = None
     if isinstance(effective, dict):
@@ -238,7 +238,7 @@ def _request_error(error: SynoptixError) -> HTTPException:
     return HTTPException(status_code=error.http_status, detail=error.to_payload())
 
 
-def create_app(settings: Optional[Settings] = None) -> FastAPI:
+def create_app(settings: Settings | None = None) -> FastAPI:
     runtime = EngineRuntime(settings)
 
     @asynccontextmanager
@@ -357,17 +357,17 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
 
     @app.post("/api/v1/extractions", response_model=ExtractionJobResponse, status_code=202)
     async def start_extraction(
-        payload: Optional[CreateExtractionRequest] = None,
-        document_id: Optional[str] = Query(default=None),
+        payload: CreateExtractionRequest | None = None,
+        document_id: str | None = Query(default=None),
         extraction_type: str = Query(default="auto"),
-        languages: Optional[str] = Query(default=None),
-        pages: Optional[str] = Query(default=None),
-        extract_text: Optional[bool] = Query(default=None),
-        extract_tables: Optional[bool] = Query(default=None),
-        extract_charts: Optional[bool] = Query(default=None),
-        deskew: Optional[bool] = Query(default=None),
-        denoise: Optional[bool] = Query(default=None),
-        contrast_enhance: Optional[bool] = Query(default=None),
+        languages: str | None = Query(default=None),
+        pages: str | None = Query(default=None),
+        extract_text: bool | None = Query(default=None),
+        extract_tables: bool | None = Query(default=None),
+        extract_charts: bool | None = Query(default=None),
+        deskew: bool | None = Query(default=None),
+        denoise: bool | None = Query(default=None),
+        contrast_enhance: bool | None = Query(default=None),
     ) -> ExtractionJobResponse:
         if payload is None:
             if not document_id:
@@ -451,9 +451,9 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
 
     @app.post("/api/v1/exports", response_model=ExportResponse)
     async def export_data(
-        payload: Optional[ExportRequest] = None,
-        job_id: Optional[str] = Query(default=None),
-        document_id: Optional[str] = Query(default=None),
+        payload: ExportRequest | None = None,
+        job_id: str | None = Query(default=None),
+        document_id: str | None = Query(default=None),
         export_format: str = Query(default="json"),
     ) -> ExportResponse:
         if payload is None:

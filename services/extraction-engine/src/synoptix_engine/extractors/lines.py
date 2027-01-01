@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import statistics
-from typing import Iterable, Optional
+from collections.abc import Iterable
 
 from synoptix_engine.core.models import TextLine, Word
 from synoptix_engine.utilities.geometry import Box
@@ -32,7 +32,7 @@ def _is_cjk_token(text: str) -> bool:
 def join_words_smart(words: Iterable[Word]) -> str:
     """Join word texts without inserting spaces between adjacent CJK tokens."""
     parts: list[str] = []
-    previous: Optional[str] = None
+    previous: str | None = None
     for word in words:
         text = normalize_unicode(word.text or "")
         if not text:
@@ -45,7 +45,7 @@ def join_words_smart(words: Iterable[Word]) -> str:
     return collapse_whitespace("".join(parts))
 
 
-def line_confidence(words: Iterable[Word]) -> Optional[float]:
+def line_confidence(words: Iterable[Word]) -> float | None:
     """Mean of available word confidences; None when no word carries a confidence."""
     values = [word.confidence for word in words if word.confidence is not None]
     if not values:
@@ -53,7 +53,7 @@ def line_confidence(words: Iterable[Word]) -> Optional[float]:
     return round(sum(values) / len(values), 4)
 
 
-def make_line_from_words(page: int, words: list[Word], *, line_id: str = "", source: Optional[str] = None) -> TextLine:
+def make_line_from_words(page: int, words: list[Word], *, line_id: str = "", source: str | None = None) -> TextLine:
     ordered = sorted(words, key=lambda w: (w.order, w.box.x, w.box.y))
     text = join_words_smart(ordered)
     box = Box.union_all(w.box for w in ordered)

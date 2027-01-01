@@ -9,7 +9,6 @@ present). Nothing is applied blindly.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from typing import Optional
 
 import cv2
 import numpy as np
@@ -28,7 +27,7 @@ class ImageMetrics:
     blur_score: float  # variance of Laplacian (higher = sharper)
     noise_sigma: float  # robust high-pass noise estimate (8-bit luminance units)
     illumination_range: float  # p95 - p5 of a heavily blurred background estimate
-    median_text_height: Optional[float]
+    median_text_height: float | None
     estimated_text_lines: int
     skew_angle_deg: float  # correction angle; positive = rotate image CCW to straighten
     skew_confidence: float  # relative projection-profile improvement (0..1+)
@@ -67,7 +66,7 @@ def _estimate_text_mask(gray: np.ndarray) -> np.ndarray:
     return mask
 
 
-def _median_text_height(gray: np.ndarray, ink_mask: np.ndarray, scale: float) -> tuple[Optional[float], int]:
+def _median_text_height(gray: np.ndarray, ink_mask: np.ndarray, scale: float) -> tuple[float | None, int]:
     height, width = gray.shape[:2]
     # Work on the (possibly downscaled) sample for speed; scale result back.
     num, labels, stats, _ = cv2.connectedComponentsWithStats(ink_mask, connectivity=8)

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import statistics
-from typing import Any, Optional
+from typing import Any
 
 import cv2
 import numpy as np
@@ -179,10 +179,10 @@ def _borderless_table(words: list[dict[str, Any]], page: int, page_width: int) -
     if len(centers) < 2 or len(centers) > 12:
         return []
 
-    assigned_rows: list[list[Optional[dict[str, Any]]]] = []
+    assigned_rows: list[list[dict[str, Any] | None]] = []
     stable_rows = 0
     for row in row_cells:
-        slots: list[Optional[dict[str, Any]]] = [None] * len(centers)
+        slots: list[dict[str, Any] | None] = [None] * len(centers)
         for cell in row:
             col = min(range(len(centers)), key=lambda index: abs(centers[index] - cell["box"].x))
             if abs(centers[col] - cell["box"].x) > cluster_tolerance:

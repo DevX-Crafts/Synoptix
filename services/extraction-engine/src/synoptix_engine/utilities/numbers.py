@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from typing import Optional
 
 _UNICODE_MINUS = str.maketrans({"\u2212": "-", "\u2013": "-", "\u2014": "-", "\ufe63": "-", "\uff0d": "-"})
 
@@ -63,21 +62,21 @@ _GROUPED_RE = re.compile(r"^\d{1,3}(?:[.,]\d{3})+(?:[.,]\d+)?$")
 class ParsedNumber:
     value: float
     kind: str = "number"  # number | percent | currency
-    currency: Optional[str] = None
+    currency: str | None = None
     raw: str = ""
 
     def as_dict(self) -> dict[str, object]:
         return {"value": self.value, "kind": self.kind, "currency": self.currency}
 
 
-def _strip_affixes(text: str) -> tuple[str, str, Optional[str]]:
+def _strip_affixes(text: str) -> tuple[str, str, str | None]:
     """Strip currency symbols/codes and percentages; return (core, kind, currency)."""
     raw = text.strip().translate(_UNICODE_MINUS)
     if not raw:
         return "", "number", None
 
     kind = "number"
-    currency: Optional[str] = None
+    currency: str | None = None
     working = raw
 
     # Parentheses (accounting negative) — strip outer parens and remember sign.
@@ -130,7 +129,7 @@ def _strip_affixes(text: str) -> tuple[str, str, Optional[str]]:
     return working, kind, currency
 
 
-def _normalize_separators(core: str) -> Optional[str]:
+def _normalize_separators(core: str) -> str | None:
     """Convert localized thousands/decimal separators into a plain float string."""
     if not core:
         return None
@@ -202,7 +201,7 @@ def _normalize_separators(core: str) -> Optional[str]:
     return sign + (integer_part or "0") + "." + fraction_part + exp_part
 
 
-def parse_number(text: object) -> Optional[float]:
+def parse_number(text: object) -> float | None:
     """Parse a strict numeric value from text; return ``None`` when ambiguous."""
     if isinstance(text, bool) or text is None:
         return None
@@ -217,7 +216,7 @@ def parse_number(text: object) -> Optional[float]:
     return parsed.value if parsed else None
 
 
-def parse_number_details(text: str) -> Optional[ParsedNumber]:
+def parse_number_details(text: str) -> ParsedNumber | None:
     """Parse a numeric value and report whether it was a percent/currency value."""
     if not isinstance(text, str):
         return None
@@ -242,12 +241,12 @@ def parse_number_details(text: str) -> Optional[ParsedNumber]:
     return ParsedNumber(value=value, kind=kind, currency=currency, raw=original.strip())
 
 
-def extract_number_and_unit(text: str) -> tuple[Optional[float], Optional[str]]:
+def extract_number_and_unit(text: str) -> tuple[float | None, str | None]:
     """Parse a number and return (value, unit) where unit may be %, currency or a word."""
     parsed = parse_number_details(text)
     if parsed is None:
         return None, None
-    unit: Optional[str] = None
+    unit: str | None = None
     if parsed.kind == "percent":
         unit = "%"
     elif parsed.currency:

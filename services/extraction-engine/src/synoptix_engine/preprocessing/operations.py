@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Any, Optional
+from typing import Any
 
 import cv2
 import numpy as np
@@ -41,14 +41,14 @@ class AffineTransform:
     matrix: np.ndarray = field(default_factory=lambda: np.eye(3, dtype=np.float64))
 
     @classmethod
-    def identity(cls) -> "AffineTransform":
+    def identity(cls) -> AffineTransform:
         return cls(np.eye(3, dtype=np.float64))
 
     @classmethod
-    def from_matrix(cls, matrix: np.ndarray) -> "AffineTransform":
+    def from_matrix(cls, matrix: np.ndarray) -> AffineTransform:
         return cls(np.asarray(matrix, dtype=np.float64).reshape(3, 3))
 
-    def compose(self, operation: np.ndarray) -> "AffineTransform":
+    def compose(self, operation: np.ndarray) -> AffineTransform:
         """Compose with an operation mapping new coordinates -> current coordinates."""
         return AffineTransform(self.matrix @ np.asarray(operation, dtype=np.float64).reshape(3, 3))
 
@@ -132,11 +132,11 @@ class PreprocessRequest:
     * ``off``: no geometric or photometric preprocessing is performed.
     """
 
-    deskew: Optional[bool] = None
-    denoise: Optional[bool] = None
-    contrast_enhance: Optional[bool] = None
-    binarize: Optional[bool] = None
-    upscale: Optional[bool] = None
+    deskew: bool | None = None
+    denoise: bool | None = None
+    contrast_enhance: bool | None = None
+    binarize: bool | None = None
+    upscale: bool | None = None
     mode: str = "auto"
 
 
@@ -158,7 +158,7 @@ def _to_gray(image: np.ndarray) -> np.ndarray:
     return cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
 
-def _op_allowed(mode: str, flag: Optional[bool], *, auto_default: bool = True) -> bool:
+def _op_allowed(mode: str, flag: bool | None, *, auto_default: bool = True) -> bool:
     """Return True when an operation may be considered under the given mode."""
     if mode == "off":
         return False
@@ -171,9 +171,9 @@ def _op_allowed(mode: str, flag: Optional[bool], *, auto_default: bool = True) -
 
 def prepare_for_ocr(
     image_bgr: np.ndarray,
-    request: Optional[PreprocessRequest] = None,
+    request: PreprocessRequest | None = None,
     *,
-    pixel_budget: Optional[int] = None,
+    pixel_budget: int | None = None,
 ) -> PreprocessedImage:
     """Analyze an upright BGR/gray reference image and prepare it for OCR.
 

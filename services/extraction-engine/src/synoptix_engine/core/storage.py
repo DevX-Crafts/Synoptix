@@ -7,7 +7,7 @@ import json
 import os
 import re
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -15,7 +15,6 @@ from fastapi import UploadFile
 
 from synoptix_engine.config import Settings
 from synoptix_engine.core.errors import (
-    CorruptedFileError,
     DocumentNotFoundError,
     EmptyFileError,
     ExportNotFoundError,
@@ -119,7 +118,7 @@ class LocalStore:
                 "page_width": pages[0].get("width") if pages else None,
                 "page_height": pages[0].get("height") if pages else None,
                 "stored_filename": final_path.name,
-                "created_at": datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+                "created_at": datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z"),
                 "status": "ready",
                 "warnings": inspection.get("warnings", []),
             }

@@ -11,7 +11,6 @@ import sys
 import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Optional
 
 
 def _env_bool(name: str, default: bool) -> bool:
@@ -21,7 +20,7 @@ def _env_bool(name: str, default: bool) -> bool:
     return raw.strip().lower() in {"1", "true", "yes", "on"}
 
 
-def _env_int(name: str, default: int, *, minimum: int = 0, maximum: Optional[int] = None) -> int:
+def _env_int(name: str, default: int, *, minimum: int = 0, maximum: int | None = None) -> int:
     raw = os.environ.get(name)
     if raw is None or not raw.strip():
         return default
@@ -46,7 +45,7 @@ def _env_float(name: str, default: float, *, minimum: float = 0.0) -> float:
     return max(minimum, value)
 
 
-def default_tesseract_cmd() -> Optional[str]:
+def default_tesseract_cmd() -> str | None:
     """Locate a local Tesseract binary without downloading anything."""
     env = os.environ.get("SYNOPTIX_TESSERACT_CMD")
     if env and Path(env).exists():
@@ -78,7 +77,7 @@ class Settings:
     max_workers: int = 2
     pdf_dpi: int = 200
     image_analysis_dpi: int = 200
-    tesseract_cmd: Optional[str] = None
+    tesseract_cmd: str | None = None
     ocr_default_languages: tuple[str, ...] = ("eng",)
     ocr_timeout_seconds: float = 120.0
     ocr_psm: int = 3
@@ -104,7 +103,7 @@ class Settings:
         self.ocr_timeout_seconds = max(5.0, float(self.ocr_timeout_seconds))
 
     @classmethod
-    def from_env(cls, **overrides: object) -> "Settings":
+    def from_env(cls, **overrides: object) -> Settings:
         cpu = os.cpu_count() or 2
         default_workers = max(1, min(4, cpu // 2))
         default_languages = tuple(

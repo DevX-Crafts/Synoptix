@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Any
 
 
 class SynoptixError(Exception):
@@ -14,11 +14,11 @@ class SynoptixError(Exception):
 
     def __init__(
         self,
-        message: Optional[str] = None,
+        message: str | None = None,
         *,
-        code: Optional[str] = None,
-        http_status: Optional[int] = None,
-        details: Optional[dict[str, Any]] = None,
+        code: str | None = None,
+        http_status: int | None = None,
+        details: dict[str, Any] | None = None,
     ) -> None:
         self.message = message or self.default_message
         if code is not None:

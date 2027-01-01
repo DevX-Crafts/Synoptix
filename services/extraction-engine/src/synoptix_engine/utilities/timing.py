@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import time
 import tracemalloc
+from collections.abc import Iterator
 from contextlib import contextmanager
-from typing import Iterator, Optional
 
 try:  # psutil is optional at runtime; the engine works without it.
     import psutil  # type: ignore
@@ -13,7 +13,7 @@ except Exception:  # pragma: no cover - optional dependency
     psutil = None
 
 
-def current_rss_bytes() -> Optional[int]:
+def current_rss_bytes() -> int | None:
     """Return current process RSS in bytes when psutil is available."""
     if psutil is None:
         return None
@@ -51,10 +51,10 @@ class MemoryTracker:
 
     def __init__(self) -> None:
         self._started = False
-        self.peak_python_bytes: Optional[int] = None
-        self.start_rss_bytes: Optional[int] = None
-        self.end_rss_bytes: Optional[int] = None
-        self.peak_rss_bytes: Optional[int] = None
+        self.peak_python_bytes: int | None = None
+        self.start_rss_bytes: int | None = None
+        self.end_rss_bytes: int | None = None
+        self.peak_rss_bytes: int | None = None
 
     def start(self) -> None:
         try:
@@ -87,7 +87,7 @@ class MemoryTracker:
             self._started = False
         self.end_rss_bytes = current_rss_bytes()
 
-    def as_dict(self) -> dict[str, Optional[int]]:
+    def as_dict(self) -> dict[str, int | None]:
         return {
             "peak_python_bytes": self.peak_python_bytes,
             "start_rss_bytes": self.start_rss_bytes,

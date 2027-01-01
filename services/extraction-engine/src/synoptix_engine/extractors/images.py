@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import warnings
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Iterator, Optional
 
 import numpy as np
 from PIL import Image, ImageOps, UnidentifiedImageError
@@ -67,7 +67,6 @@ def _exif_orientation(im: Image.Image) -> int:
         if value is None and hasattr(im, "info"):
             exif_bytes = im.info.get("exif")
             if exif_bytes:
-                import io
 
                 loaded = Image.Exif()
                 loaded.load(exif_bytes)

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Literal, Optional
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -17,7 +17,7 @@ class HealthResponse(BaseModel):
     version: str
     uptime_seconds: float
     ocr_available: bool = False
-    ocr_engine: Optional[str] = None
+    ocr_engine: str | None = None
     ocr_languages: list[str] = Field(default_factory=list)
     data_dir_writable: bool = True
 
@@ -49,9 +49,9 @@ class CapabilitiesResponse(BaseModel):
 
 class DocumentPageDescriptor(BaseModel):
     page: int
-    width: Optional[int] = None
-    height: Optional[int] = None
-    rotation: Optional[int] = 0
+    width: int | None = None
+    height: int | None = None
+    rotation: int | None = 0
 
 
 class DocumentResponse(BaseModel):
@@ -67,37 +67,37 @@ class DocumentResponse(BaseModel):
     kind: str  # image | pdf
     page_count: int
     pages: list[DocumentPageDescriptor] = Field(default_factory=list)
-    width: Optional[int] = None
-    height: Optional[int] = None
-    page_width: Optional[int] = None
-    page_height: Optional[int] = None
+    width: int | None = None
+    height: int | None = None
+    page_width: int | None = None
+    page_height: int | None = None
     created_at: str
     status: str = "ready"
-    file_url: Optional[str] = None
-    preview_url: Optional[str] = None
+    file_url: str | None = None
+    preview_url: str | None = None
     warnings: list[str] = Field(default_factory=list)
 
 
 class PreprocessingOptions(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    deskew: Optional[bool] = None
-    denoise: Optional[bool] = None
-    contrast_enhance: Optional[bool] = None
-    binarize: Optional[bool] = None
-    auto_rotate: Optional[bool] = None
-    upscale: Optional[bool] = None
+    deskew: bool | None = None
+    denoise: bool | None = None
+    contrast_enhance: bool | None = None
+    binarize: bool | None = None
+    auto_rotate: bool | None = None
+    upscale: bool | None = None
 
 
 class ExtractionOptions(BaseModel):
     model_config = ConfigDict(extra="allow")
 
-    languages: Optional[list[str]] = None
-    pages: Optional[list[int]] = None
-    extract_text: Optional[bool] = None
-    extract_tables: Optional[bool] = None
-    extract_charts: Optional[bool] = None
-    extract_structure: Optional[bool] = None
+    languages: list[str] | None = None
+    pages: list[int] | None = None
+    extract_text: bool | None = None
+    extract_tables: bool | None = None
+    extract_charts: bool | None = None
+    extract_structure: bool | None = None
     preprocessing: PreprocessingOptions = Field(default_factory=PreprocessingOptions)
     advanced: dict[str, Any] = Field(default_factory=dict)
 
@@ -132,30 +132,30 @@ class ExtractionJobResponse(BaseModel):
     job_id: str
     id: str
     document_id: str
-    document_filename: Optional[str] = None
+    document_filename: str | None = None
     status: JobStatus
     progress: float = 0.0
-    stage: Optional[str] = None
-    message: Optional[str] = None
-    error: Optional[str] = None
+    stage: str | None = None
+    message: str | None = None
+    error: str | None = None
     errors: list[str] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
     created_at: str
     updated_at: str
-    started_at: Optional[str] = None
-    completed_at: Optional[str] = None
-    duration_ms: Optional[float] = None
-    config: Optional[EffectiveExtractionConfig] = None
+    started_at: str | None = None
+    completed_at: str | None = None
+    duration_ms: float | None = None
+    config: EffectiveExtractionConfig | None = None
 
 
 class ExportRequest(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
-    job_id: Optional[str] = None
-    document_id: Optional[str] = None
+    job_id: str | None = None
+    document_id: str | None = None
     format: ExportFormat = "json"
     include_evidence: bool = True
-    data: Optional[dict[str, Any]] = None
+    data: dict[str, Any] | None = None
 
 
 class ExportResponse(BaseModel):
@@ -179,7 +179,7 @@ class ErrorResponse(BaseModel):
     code: str
     message: str
     errors: list[Any] = Field(default_factory=list)
-    details: Optional[dict[str, Any]] = None
+    details: dict[str, Any] | None = None
 
 
 class CancelResponse(BaseModel):

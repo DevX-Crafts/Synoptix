@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
-from typing import Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -55,10 +54,10 @@ class CoordinateSystemDescription(BaseModel):
 
 def utc_now_iso() -> str:
     """ISO-8601 UTC timestamp with a Z suffix."""
-    return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    return datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
 
-def clamp_confidence(value: Optional[float]) -> Optional[float]:
+def clamp_confidence(value: float | None) -> float | None:
     """Clamp confidence to [0, 1]; return None for missing values (never invent one)."""
     if value is None:
         return None
@@ -83,11 +82,11 @@ class ElementBase(BaseModel):
     page: int = Field(ge=1)
     bbox: BBox
     bbox_pixels: BBox
-    original_value: Optional[str] = None
-    normalized_value: Optional[str] = None
+    original_value: str | None = None
+    normalized_value: str | None = None
     extraction_method: str
     method: str
-    confidence: Optional[float] = None
+    confidence: float | None = None
     provenance: str = Provenance.EXTRACTED.value
     warnings: list[str] = Field(default_factory=list)
     supporting_evidence: list[dict] = Field(default_factory=list)

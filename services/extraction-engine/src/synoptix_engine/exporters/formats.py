@@ -7,7 +7,7 @@ import csv
 import io
 import json
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from synoptix_engine.core.errors import ExportError, UnsupportedExportFormatError
@@ -148,6 +148,6 @@ def build_export(data: Any, format_name: str, *, include_evidence: bool = True) 
         encoding=encoding,
         size_bytes=len(content),
         download_url=f"/api/v1/exports/{export_id}/download",
-        created_at=datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+        created_at=datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z"),
     )
     return response, content

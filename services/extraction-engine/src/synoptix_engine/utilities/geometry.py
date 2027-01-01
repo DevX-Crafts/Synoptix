@@ -7,8 +7,8 @@ fractions of the reference page width/height.
 
 from __future__ import annotations
 
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from typing import Iterable, Sequence
 
 
 @dataclass(frozen=True)
@@ -48,17 +48,17 @@ class Box:
         return max(0.0, self.width) * max(0.0, self.height)
 
     # -- transforms ---------------------------------------------------------
-    def scale(self, sx: float, sy: float | None = None) -> "Box":
+    def scale(self, sx: float, sy: float | None = None) -> Box:
         sy = sx if sy is None else sy
         return Box(self.x * sx, self.y * sy, self.width * sx, self.height * sy)
 
-    def translate(self, dx: float, dy: float) -> "Box":
+    def translate(self, dx: float, dy: float) -> Box:
         return Box(self.x + dx, self.y + dy, self.width, self.height)
 
-    def expand(self, pad: float) -> "Box":
+    def expand(self, pad: float) -> Box:
         return Box(self.x - pad, self.y - pad, self.width + 2 * pad, self.height + 2 * pad)
 
-    def clamp(self, width: float, height: float) -> "Box":
+    def clamp(self, width: float, height: float) -> Box:
         x1 = min(max(self.x1, 0.0), width)
         y1 = min(max(self.y1, 0.0), height)
         x2 = min(max(self.x2, 0.0), width)
@@ -69,7 +69,7 @@ class Box:
     def contains_point(self, px: float, py: float) -> bool:
         return self.x1 <= px <= self.x2 and self.y1 <= py <= self.y2
 
-    def contains_box(self, other: "Box", *, fraction: float = 1.0) -> bool:
+    def contains_box(self, other: Box, *, fraction: float = 1.0) -> bool:
         """True when at least ``fraction`` of ``other``'s area lies inside self."""
         other_area = other.area
         if other_area <= 0:
@@ -77,28 +77,28 @@ class Box:
         inter = self.intersection(other)
         return inter.area / other_area >= fraction
 
-    def intersection(self, other: "Box") -> "Box":
+    def intersection(self, other: Box) -> Box:
         x1 = max(self.x1, other.x1)
         y1 = max(self.y1, other.y1)
         x2 = min(self.x2, other.x2)
         y2 = min(self.y2, other.y2)
         return Box(x1, y1, max(0.0, x2 - x1), max(0.0, y2 - y1))
 
-    def union(self, other: "Box") -> "Box":
+    def union(self, other: Box) -> Box:
         x1 = min(self.x1, other.x1)
         y1 = min(self.y1, other.y1)
         x2 = max(self.x2, other.x2)
         y2 = max(self.y2, other.y2)
         return Box(x1, y1, x2 - x1, y2 - y1)
 
-    def overlap_fraction(self, other: "Box") -> float:
+    def overlap_fraction(self, other: Box) -> float:
         """Intersection area divided by the smaller box's area."""
         smaller = min(self.area, other.area)
         if smaller <= 0:
             return 0.0
         return self.intersection(other).area / smaller
 
-    def iou(self, other: "Box") -> float:
+    def iou(self, other: Box) -> float:
         inter = self.intersection(other).area
         if inter <= 0:
             return 0.0
@@ -128,11 +128,11 @@ class Box:
 
     # -- constructors -------------------------------------------------------
     @classmethod
-    def from_xyxy(cls, x1: float, y1: float, x2: float, y2: float) -> "Box":
+    def from_xyxy(cls, x1: float, y1: float, x2: float, y2: float) -> Box:
         return cls(float(x1), float(y1), max(0.0, float(x2) - float(x1)), max(0.0, float(y2) - float(y1)))
 
     @classmethod
-    def from_points(cls, points: Iterable[Sequence[float]]) -> "Box":
+    def from_points(cls, points: Iterable[Sequence[float]]) -> Box:
         xs: list[float] = []
         ys: list[float] = []
         for point in points:
@@ -143,7 +143,7 @@ class Box:
         return cls.from_xyxy(min(xs), min(ys), max(xs), max(ys))
 
     @classmethod
-    def union_all(cls, boxes: Iterable["Box"]) -> "Box":
+    def union_all(cls, boxes: Iterable[Box]) -> Box:
         items = list(boxes)
         if not items:
             return cls(0.0, 0.0, 0.0, 0.0)

@@ -16,11 +16,9 @@ from __future__ import annotations
 
 import statistics
 from dataclasses import dataclass
-from typing import Any, Optional
 
 from synoptix_engine.core.models import RawCell, RawTable
 from synoptix_engine.schemas.result import BBox, TableCellResult, TableResult
-from synoptix_engine.utilities.geometry import Box
 from synoptix_engine.utilities.numbers import parse_number_details
 from synoptix_engine.utilities.text import collapse_whitespace
 
@@ -36,7 +34,7 @@ class TableGrid:
     anchor_by_slot: dict[tuple[int, int], RawCell]
 
     @classmethod
-    def from_raw(cls, raw: RawTable) -> "TableGrid":
+    def from_raw(cls, raw: RawTable) -> TableGrid:
         num_rows = max(1, int(raw.num_rows))
         num_cols = max(1, int(raw.num_cols))
         anchors: dict[tuple[int, int], RawCell] = {}
@@ -90,7 +88,7 @@ class TableGrid:
         return sum(1 for c in range(self.num_cols) if (r, c) in self.anchors and self.value_at(r, c) != "")
 
 
-def trim_table_edges(raw: RawTable) -> Optional[RawTable]:
+def trim_table_edges(raw: RawTable) -> RawTable | None:
     """Remove fully-empty leading/trailing rows and columns; return None if empty."""
     grid = TableGrid.from_raw(raw)
     rows, cols = grid.num_rows, grid.num_cols
@@ -316,7 +314,7 @@ def _detect_header_rows(grid: TableGrid) -> tuple[int, list[str], list[str]]:
     return 0, [], warnings
 
 
-def _cell_bbox(cell: RawCell, page_w: int, page_h: int) -> tuple[Optional[BBox], Optional[BBox]]:
+def _cell_bbox(cell: RawCell, page_w: int, page_h: int) -> tuple[BBox | None, BBox | None]:
     if cell.box is None:
         return None, None
     return (
@@ -333,8 +331,8 @@ def build_table_result(
     page_width: int,
     page_height: int,
     reading_order: int = 0,
-    method_name: Optional[str] = None,
-) -> Optional[TableResult]:
+    method_name: str | None = None,
+) -> TableResult | None:
     """Build the public TableResult from a RawTable. Returns None when empty."""
     trimmed = trim_table_edges(raw)
     if trimmed is None:
@@ -446,7 +444,7 @@ def build_table_result(
     # Table-level confidence: mean of cell OCR word confidences when available,
     # otherwise null (native PDF cells carry no meaningful confidence score).
     confidence_values = [cell.confidence for cell in trimmed.cells if cell.confidence is not None]
-    table_confidence: Optional[float] = None
+    table_confidence: float | None = None
     if confidence_values:
         table_confidence = round(sum(confidence_values) / len(confidence_values), 4)
 
