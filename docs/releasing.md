@@ -4,7 +4,7 @@ This document describes the safe manual + automated release process. It does not
 
 ## Prerequisites
 
-- GitHub repo access to `Devx-Crafts/Synoptix`
+- GitHub repo access to `DevX-Crafts/Synoptix`
 - Node.js 22+, pnpm 11+
 - Python/uv for engine checks
 - Clean working tree on the intended release branch
@@ -90,16 +90,16 @@ After reviewing assets/checksums/notes in GitHub UI:
 
 ```powershell
 gh auth status
-gh release view v0.1.0-alpha.1 --repo Devx-Crafts/Synoptix
+gh release view v0.1.0-alpha.1 --repo DevX-Crafts/Synoptix
 # publish draft after manual review:
-gh release edit v0.1.0-alpha.1 --repo Devx-Crafts/Synoptix --draft=false
+gh release edit v0.1.0-alpha.1 --repo DevX-Crafts/Synoptix --draft=false
 ```
 
 ## Manual gh release (only if CI is not used)
 
 ```powershell
 gh release create v0.1.0-alpha.1 `
-  --repo Devx-Crafts/Synoptix `
+  --repo DevX-Crafts/Synoptix `
   --title "Synoptix v0.1.0-alpha.1" `
   --notes-file RELEASE_NOTES.md `
   --prerelease `

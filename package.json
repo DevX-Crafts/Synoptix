@@ -2,14 +2,14 @@
   "name": "synoptix",
   "version": "0.1.0-alpha.1",
   "private": true,
-  "description": "Synoptix â€” Visual Data Intelligence. Local-first visual data extraction.",
+  "description": "Synoptix - Visual Data Intelligence. Local-first visual data extraction.",
   "license": "Apache-2.0",
   "author": "Devx-Crafts",
   "repository": {
     "type": "git",
     "url": "https://github.com/DevX-Crafts/Synoptix.git"
   },
-  "homepage": "https://github.com/Devx-Crafts/Synoptix",
+  "homepage": "https://github.com/DevX-Crafts/Synoptix",
   "packageManager": "pnpm@11.6.0",
   "engines": {
     "node": ">=22.0.0",
