@@ -119,6 +119,22 @@ body {
   cursor: not-allowed;
 }
 
+.syn-sidebar-logo-frame {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  border-radius: 4px;
+  background: #fff;
+  padding: 3px 5px;
+  line-height: 0;
+}
+
+.syn-sidebar-logo-frame img {
+  display: block;
+  width: 120px;
+  height: auto;
+}
+
 .syn-viewer-stage {
   position: relative;
   flex: 1;
@@ -225,4 +241,5 @@ body {
   .syn-sidebar-section-title,
   .syn-sidebar-brand-text { display: none; }
   .syn-sidebar-item { justify-content: center; padding: 0; }
+  .syn-sidebar-logo-frame img { width: 28px; }
 }

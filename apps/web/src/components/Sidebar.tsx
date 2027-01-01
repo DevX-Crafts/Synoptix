@@ -14,22 +14,6 @@ import { SYNOPTIX_VERSION } from "@synoptix/types";
 import { useWorkspace, type WorkspaceView } from "@/lib/workspace-store";
 import { Tooltip } from "@synoptix/ui";
 
-function SynoptixMark({ size = 24 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 28 28" fill="none" aria-hidden="true">
-      <rect x="1" y="1" width="26" height="26" rx="7" fill="var(--syn-accent)" />
-      <path
-        d="M19.4 9.1c-1.1-1-2.6-1.6-4.3-1.6-3 0-5.1 1.5-5.1 3.7 0 2.1 1.7 3 4.7 3.6l1.6.3c1.6.3 2.3.7 2.3 1.5 0 .9-.9 1.5-2.4 1.5-1.6 0-3-.6-4.1-1.7"
-        stroke="#fff"
-        strokeWidth="2.1"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="20.1" cy="18.9" r="1.4" fill="#fff" opacity="0.85" />
-    </svg>
-  );
-}
-
 const NAV: ReadonlyArray<{
   id: WorkspaceView;
   label: string;
@@ -74,13 +58,10 @@ export function Sidebar() {
           borderBottom: "1px solid var(--syn-border)",
         }}
       >
-        <SynoptixMark />
-        <div className="syn-sidebar-brand-text" style={{ minWidth: 0 }}>
-          <div style={{ fontSize: 14, fontWeight: 700, letterSpacing: "-0.02em" }}>Synoptix</div>
-          <div style={{ fontSize: 9.5, color: "var(--syn-text-faint)", letterSpacing: "0.04em" }}>
-            VISUAL DATA INTELLIGENCE
-          </div>
-        </div>
+        <picture className="syn-sidebar-logo-frame">
+          <source media="(max-width: 1024px)" srcSet="/brand/synoptix-icon.png" />
+          <img src="/brand/synoptix-logo.png" alt="Synoptix" width={120} height={38} />
+        </picture>
       </div>
 
       <div style={{ padding: "12px 10px", display: "flex", flexDirection: "column", gap: 10 }}>
