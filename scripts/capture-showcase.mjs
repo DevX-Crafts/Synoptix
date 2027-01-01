@@ -8,7 +8,8 @@ import { chromium } from "playwright";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PLATFORM = process.env.SYNOPTIX_CAPTURE_PLATFORM ?? os.platform();
 const OUTPUT = process.env.SYNOPTIX_CAPTURE_DIR;
-const BASE_URL = "http://localhost:3000";
+const WEB_PORT = process.env.SYNOPTIX_WEB_PORT ?? "3000";
+const BASE_URL = `http://localhost:${WEB_PORT}`;
 const ENGINE_URL = "http://127.0.0.1:8000";
 const DATA_DIR = process.env.SYNOPTIX_DATA_DIR ?? await mkdtemp(path.join(os.tmpdir(), "synoptix-showcase-engine-"));
 const OUTPUT_DIR = OUTPUT ?? await mkdtemp(path.join(os.tmpdir(), "synoptix-showcase-media-"));
@@ -53,7 +54,7 @@ try {
 
   const web = spawnCommand(
     "pnpm",
-    ["--filter", "@synoptix/web", "dev"],
+    ["--filter", "@synoptix/web", "exec", "next", "start", "-p", WEB_PORT],
     {
       cwd: ROOT,
       env: { ...process.env, NEXT_PUBLIC_SYNOPTIX_ENGINE_URL: ENGINE_URL },

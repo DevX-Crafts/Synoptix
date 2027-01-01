@@ -48,6 +48,8 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Install engine dependencies
         run: uv sync --project services/extraction-engine --locked --extra dev
+      - name: Build production web workspace
+        run: pnpm --filter @synoptix/web build
       - name: Install Chromium and Linux dependencies
         if: runner.os == 'Linux'
         run: pnpm exec playwright install --with-deps chromium
