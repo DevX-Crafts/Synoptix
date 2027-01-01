@@ -283,6 +283,43 @@ input {
   font-size: 12px;
 }
 
+.docs-search-results {
+  display: grid;
+  gap: 4px;
+  margin: -10px 0 16px;
+  border: 1px solid var(--syn-border);
+  border-radius: 7px;
+  background: var(--syn-bg);
+  padding: 5px;
+}
+
+.docs-search-results a {
+  display: grid;
+  gap: 2px;
+  border-radius: 5px;
+  color: var(--syn-text);
+  padding: 7px;
+  text-decoration: none;
+}
+
+.docs-search-results a:hover {
+  background: var(--syn-accent-subtle);
+}
+
+.docs-search-results b {
+  font-size: 11px;
+}
+
+.docs-search-results small,
+.docs-search-results p {
+  color: var(--syn-text-muted);
+  font-size: 9px;
+}
+
+.docs-search-results p {
+  margin: 6px;
+}
+
 .docs-hero {
   padding: clamp(52px, 10vw, 120px) 24px 78px;
   text-align: center;

@@ -54,6 +54,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
   const [query, setQuery] = useState("");
+  const [searchIndex, setSearchIndex] = useState<Array<{ title: string; href: string; summary: string }>>([]);
   const [headings, setHeadings] = useState<Array<{ id: string; title: string }>>([]);
   const pages = useMemo(() => groups.flatMap((group) => group.pages), []);
   const matching = useMemo(() => {
@@ -78,6 +79,22 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
     });
     setHeadings(items);
   }, [pathname]);
+
+  useEffect(() => {
+    const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+    fetch(`${basePath}/search-index.json`)
+      .then((response) => (response.ok ? response.json() : []))
+      .then((items: Array<{ title: string; href: string; summary: string }>) => setSearchIndex(items))
+      .catch(() => setSearchIndex([]));
+  }, []);
+
+  const searchResults = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return [];
+    return searchIndex
+      .filter((item) => `${item.title} ${item.summary} ${item.href}`.toLowerCase().includes(needle))
+      .slice(0, 8);
+  }, [query, searchIndex]);
 
   return (
     <div className="docs-shell">
@@ -109,6 +126,17 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
+          {query.trim() && (
+            <div className="docs-search-results" aria-label="Search results">
+              {searchResults.map((item) => (
+                <Link href={item.href} key={item.href} onClick={() => setQuery("")}>
+                  <b>{item.title}</b>
+                  <small>{item.summary}</small>
+                </Link>
+              ))}
+              {searchResults.length === 0 && <p>No matching documentation.</p>}
+            </div>
+          )}
           {groups.map((group) => {
             const visiblePages = matching ? group.pages.filter((page) => matching.has(page.slug)) : group.pages;
             if (!visiblePages.length) return null;
