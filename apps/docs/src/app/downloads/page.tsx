@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { RELEASE, PLATFORM_STATUS, isPrerelease, releasePageUrl } from "@/lib/release";
 
 export const metadata = { title: "Downloads", description: "Synoptix downloads and verified source-build paths." };

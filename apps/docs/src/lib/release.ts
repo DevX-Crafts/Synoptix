@@ -1,4 +1,4 @@
-﻿export const RELEASE = {
+export const RELEASE = {
   product: "Synoptix",
   version: "0.1.0-alpha.1",
   tag: "v0.1.0-alpha.1",

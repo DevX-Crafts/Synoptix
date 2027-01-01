@@ -1,4 +1,4 @@
-﻿# Changelog
+# Changelog
 
 All notable user-visible changes to Synoptix should be documented in this file.
 

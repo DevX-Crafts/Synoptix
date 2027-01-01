@@ -1,4 +1,4 @@
-﻿# Installation
+# Installation
 
 This folder documents installation paths for Synoptix.
 

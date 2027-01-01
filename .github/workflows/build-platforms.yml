@@ -1,4 +1,4 @@
-﻿name: Platform Builds (verification scaffold)
+name: Platform Builds (verification scaffold)
 
 on:
   workflow_dispatch:

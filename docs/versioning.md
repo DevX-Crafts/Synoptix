@@ -1,4 +1,4 @@
-﻿# Synoptix Versioning
+# Synoptix Versioning
 
 ## Semantic Versioning
 

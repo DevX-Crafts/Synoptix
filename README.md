@@ -1,4 +1,4 @@
-﻿# Synoptix
+# Synoptix
 
 **Visual Data Intelligence.** Synoptix is a local-first workspace for extracting text, tables and charts from images and PDFs, then reviewing results against source evidence before export.
 

@@ -1,4 +1,4 @@
-﻿# Releasing Synoptix
+# Releasing Synoptix
 
 This document describes the safe manual + automated release process. It does not publish anything by itself.
 

@@ -1,4 +1,4 @@
-﻿# Synoptix vX.Y.Z
+# Synoptix vX.Y.Z
 
 Release date: YYYY-MM-DD
 Release type: Alpha / Beta / RC / Stable
