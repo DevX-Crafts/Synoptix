@@ -1,0 +1,59 @@
+﻿{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Synoptix",
+  "version": "0.1.0-alpha.1",
+  "identifier": "com.devxcrafts.synoptix",
+  "build": {
+    "beforeDevCommand": "pnpm --filter @synoptix/web dev",
+    "devUrl": "http://localhost:3000",
+    "beforeBuildCommand": "cmd /c \"set SYNOPTIX_STATIC_EXPORT=1&& pnpm --filter @synoptix/web build\"",
+    "frontendDist": "../web/out"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Synoptix",
+        "width": 1440,
+        "height": 920,
+        "minWidth": 1100,
+        "minHeight": 720,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "resources/engine/": "engine/",
+      "resources/models/": "models/"
+    },
+    "windows": {
+      "wix": {
+        "language": "en-US"
+      },
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "11.0"
+    },
+    "linux": {
+      "appimage": {
+        "bundleMediaFramework": false
+      }
+    }
+  },
+  "plugins": {}
+}
