@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
-from enum import Enum
+from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field
 
 
-class Provenance(str, Enum):
+class Provenance(StrEnum):
     """How a value came to be.
 
     * measured    — a direct measurement of the source artifact (e.g. pixel geometry).

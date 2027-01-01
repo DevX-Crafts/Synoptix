@@ -331,7 +331,6 @@ def prepare_for_ocr(
     is_uniform = metrics.luminance_std < 2.5
     low_contrast = metrics.contrast_range < contrast_threshold
     uneven = metrics.illumination_range > ILLUMINATION_UNEVEN_RANGE
-    contrast_applied = False
     if contrast_allowed and not is_uniform and (low_contrast or uneven):
         params: dict[str, Any] = {}
         reason_parts: list[str] = []

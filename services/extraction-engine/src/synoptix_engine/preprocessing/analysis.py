@@ -210,9 +210,6 @@ def analyze_image(image_bgr: np.ndarray) -> ImageMetrics:
     otsu_threshold, _ = cv2.threshold(sample, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
     low_mask = values <= float(otsu_threshold)
     high_mask = values > float(otsu_threshold)
-    if low_mask.any() and high_mask.any() and low_mask.mean() < 0.9 and high_mask.mean() > 0.05:
-        contrast_range = float(values[high_mask].mean() - values[low_mask].mean())
-
     # Blur: variance of the Laplacian on the full-resolution grayscale image.
     if max(height, width) > 2600:
         metric_gray = cv2.resize(gray, (int(width * 0.5), int(height * 0.5)), interpolation=cv2.INTER_AREA)
