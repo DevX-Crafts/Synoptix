@@ -1,0 +1,18 @@
+{
+  "image": {
+    "fixture": "ocr-4821.png",
+    "text": "SYNOPTIX OCR 4821",
+    "page": 1
+  },
+  "pdf": {
+    "fixture": "native-text.pdf",
+    "text": "Native PDF benchmark",
+    "page": 1
+  },
+  "chart": {
+    "fixture": "bar-chart.png",
+    "chart_type": "bar",
+    "extraction_status": "uncertain",
+    "series_must_be_empty": true
+  }
+}

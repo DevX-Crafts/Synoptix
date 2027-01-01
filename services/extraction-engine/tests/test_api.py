@@ -7,13 +7,13 @@ from threading import Event
 import pytest
 from fastapi.testclient import TestClient
 from jsonschema import Draft202012Validator
-
 from packages.contracts.schemas import (
     ElementIdSchema,
     ExportSchema,
     ExtractionRequestSchema,
     ExtractionResultSchema,
 )
+
 from synoptix_engine.api import create_app
 from synoptix_engine.config import Settings
 from synoptix_engine.core.errors import JobCancelledError
