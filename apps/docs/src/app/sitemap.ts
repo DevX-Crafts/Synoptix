@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://devx-crafts.github.io/Synoptix";
   const routes = [
-    "", "/features", "/demo", "/benchmarks", "/downloads", "/releases", "/community",
+    "", "/features", "/demo", "/showcase", "/benchmarks", "/downloads", "/releases", "/community",
     "/docs/overview", "/docs/quickstart", "/docs/installation",
     "/docs/reference/api", "/docs/reference/result-model", "/docs/reference/formats",
     "/docs/developers/architecture", "/docs/developers/development", "/docs/developers/platforms",

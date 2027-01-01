@@ -1,10 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/synoptix-logo.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/readme/synoptix-logo.svg">
-  <img src="assets/readme/synoptix-logo.svg" alt="Synoptix" width="180">
-</picture>
+<img src="apps/docs/public/diagrams/Synoptix-logo.png" alt="Synoptix" width="360">
 
 # SYNOPTIX
 
@@ -29,8 +25,6 @@
 </div>
 
 # Overview
-
-<img src="assets/readme/synoptix-banner.svg" alt="Synoptix: from pixels to structured, source-linked data" width="100%">
 
 Turn images and PDFs into **structured, source-linked text and table data** with a local-first extraction engine.
 
@@ -85,9 +79,26 @@ No public desktop or mobile installer binaries are published yet. Available plat
 
 - [All releases and tags](https://github.com/DevX-Crafts/Synoptix/releases)
 - [Latest stable release](https://github.com/DevX-Crafts/Synoptix/releases/latest)
-- [Current prerelease tag](https://github.com/DevX-Crafts/Synoptix/releases/tag/v0.1.0-alpha.1)
+- [All repository tags](https://github.com/DevX-Crafts/Synoptix/tags)
+- [Downloads with direct published-asset links](https://devx-crafts.github.io/Synoptix/downloads/)
+- [Current source tag](https://github.com/DevX-Crafts/Synoptix/tree/v0.1.0-alpha.1)
 
 > Alpha, beta and release-candidate prereleases are not selected by `/releases/latest`. Use the specific tag or prerelease page.
+
+## Screenshots and videos
+
+The documentation site publishes real CI captures of the web workspace on Windows, macOS and Linux. Each capture runs
+the application against its local engine health endpoint; none inserts sample extraction results. These are browser
+captures and do not imply native desktop installers are available.
+
+| Windows | macOS | Linux |
+| --- | --- | --- |
+| <img src="https://devx-crafts.github.io/Synoptix/media/showcase/windows.png" alt="Synoptix web workspace on Windows" width="100%"> | <img src="https://devx-crafts.github.io/Synoptix/media/showcase/macos.png" alt="Synoptix web workspace on macOS" width="100%"> | <img src="https://devx-crafts.github.io/Synoptix/media/showcase/linux.png" alt="Synoptix web workspace on Linux" width="100%"> |
+
+Watch: [Windows](https://devx-crafts.github.io/Synoptix/media/showcase/windows.webm) ·
+[macOS](https://devx-crafts.github.io/Synoptix/media/showcase/macos.webm) ·
+[Linux](https://devx-crafts.github.io/Synoptix/media/showcase/linux.webm)
+· [All screenshots and recordings](https://devx-crafts.github.io/Synoptix/showcase/)
 
 ## Quick Start
 
