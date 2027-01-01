@@ -74,7 +74,7 @@ def main() -> int:
         availability = pipeline.ocr.availability()
         process = psutil.Process()
         results: dict[str, object] = {
-            "engine_version": "0.1.0",
+            "engine_version": "0.1.0-alpha.1",
             "platform": platform.platform(),
             "python": platform.python_version(),
             "ocr_available": availability.available,

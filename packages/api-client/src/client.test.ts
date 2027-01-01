@@ -11,7 +11,7 @@ function jsonResponse(body: unknown, status = 200): Response {
 describe("SynoptixClient", () => {
   it("calls health and capabilities endpoints on the configured local engine", async () => {
     const fetchImpl = vi.fn<typeof fetch>()
-      .mockResolvedValueOnce(jsonResponse({ status: "healthy", version: "0.1.0" }))
+      .mockResolvedValueOnce(jsonResponse({ status: "healthy", version: "0.1.0-alpha.1" }))
       .mockResolvedValueOnce(jsonResponse({ supported_formats: [".png", ".pdf"], ocr_languages: ["eng"] }));
     const client = new SynoptixClient({ baseUrl: "http://127.0.0.1:8123/", fetchImpl });
 

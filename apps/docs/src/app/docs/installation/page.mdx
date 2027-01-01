@@ -1,0 +1,87 @@
+﻿export const metadata = { title: "Installation" };
+
+# Installation
+
+Synoptix currently ships as **source-buildable** web/docs/engine components. Desktop/mobile installers are listed only when a GitHub Release contains verified artifacts.
+
+## Source install (current supported path)
+
+### Requirements
+
+- Node.js 22+
+- pnpm 11+
+- Python 3.11+ (3.13 tested in this repo state)
+- `uv` for the extraction engine
+
+### Run
+
+```sh
+pnpm install
+pnpm dev
+```
+
+In a second terminal:
+
+```sh
+uv sync --project services/extraction-engine
+uv run --project services/extraction-engine uvicorn synoptix_engine.api:app --host 127.0.0.1 --port 8000
+```
+
+Open `http://localhost:3000`.
+
+## Desktop installers (when published)
+
+Only download installers from the official GitHub Releases page:
+
+- https://github.com/Devx-Crafts/Synoptix/releases
+
+For prereleases, use the specific tag page (not `/releases/latest`).
+
+### Expected asset names
+
+```text
+Synoptix-vX.Y.Z-windows-x86_64-setup.exe
+Synoptix-vX.Y.Z-windows-x86_64.msi
+Synoptix-vX.Y.Z-macos-arm64.dmg
+Synoptix-vX.Y.Z-macos-x86_64.dmg
+Synoptix-vX.Y.Z-linux-x86_64.AppImage
+Synoptix-vX.Y.Z-linux-amd64.deb
+Synoptix-vX.Y.Z-linux-x86_64.rpm
+Synoptix-vX.Y.Z-android-<abi>.apk
+Synoptix-vX.Y.Z-android.aab
+SHA256SUMS.txt
+```
+
+## Verify checksums
+
+Windows PowerShell:
+
+```powershell
+Get-FileHash .\Synoptix-vX.Y.Z-windows-x86_64-setup.exe -Algorithm SHA256
+Get-Content .\SHA256SUMS.txt
+```
+
+macOS:
+
+```sh
+shasum -a 256 ./Synoptix-vX.Y.Z-macos-arm64.dmg
+grep macos-arm64 SHA256SUMS.txt
+```
+
+Linux:
+
+```sh
+sha256sum -c SHA256SUMS.txt
+```
+
+## Unsigned builds
+
+If a release is marked unsigned:
+
+- Windows SmartScreen / macOS Gatekeeper may show warnings.
+- Verify checksums and source tag before running.
+- Do not bypass OS security settings except through normal OS-provided trust prompts for a verified artifact.
+
+## Engine/runtime note
+
+Desktop packages must bundle the required local extraction engine and runtime. If OCR models are downloaded separately, the app must show model name/size, ask consent, verify checksum, and document storage/offline behavior. The current repository does not yet contain a verified desktop bundling pipeline.

@@ -4,7 +4,7 @@
  * origin at the top-left unless a result explicitly declares "pixels".
  */
 
-export const SYNOPTIX_VERSION = "0.1.0";
+export const SYNOPTIX_VERSION = "0.1.0-alpha.1";
 
 export type JobStatus = "queued" | "running" | "completed" | "failed" | "cancelled";
 export type DocumentStatus = "uploaded" | "processing" | "ready" | "error";

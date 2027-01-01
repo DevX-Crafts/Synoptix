@@ -62,7 +62,7 @@ function stubEngine(options: { healthy: boolean }) {
     const url = String(input);
     if (url.endsWith("/api/v1/health")) {
       return options.healthy
-        ? jsonResponse({ status: "healthy", service: "synoptix-engine", version: "0.1.0" })
+        ? jsonResponse({ status: "healthy", service: "synoptix-engine", version: "0.1.0-alpha.1" })
         : jsonResponse({ detail: "connection refused" }, 503);
     }
     if (url.endsWith("/api/v1/capabilities")) {
