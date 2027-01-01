@@ -83,7 +83,7 @@ jobs:
         run: pnpm version:check
 
       - name: Release preflight checks
-        run: node scripts/release/check.mjs --allow-dirty --json
+        run: node scripts/release/check.mjs --allow-dirty --allow-existing-tag --json
 
   build-web:
     name: Build web/docs workspace
@@ -103,12 +103,11 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm build
-      - name: Package web static export (source artifact)
+      - name: Record web/docs build validation
         shell: bash
         run: |
           mkdir -p dist
-          # Web app is not configured for static export by default; package the built source/docs outputs metadata instead.
-          node -e "require('fs').writeFileSync('dist/BUILD_INFO.txt',`Synoptix ${{ needs.validate.outputs.tag }}\nweb+docs build validated on ubuntu-latest\n`)"
+          printf 'Synoptix %s\nweb+docs build validated on ubuntu-latest\n' "${{ needs.validate.outputs.tag }}" > dist/BUILD_INFO.txt
       - uses: actions/upload-artifact@v4
         with:
           name: synoptix-web-validation
@@ -242,3 +241,5 @@ jobs:
               --notes-file RELEASE_NOTES.md
           fi
           echo "Release created as DRAFT. Review assets/checksums/notes, then publish manually in GitHub UI or via gh release edit --draft=false."
+
+

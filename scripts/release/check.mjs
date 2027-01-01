@@ -1,4 +1,4 @@
-import fs from "node:fs";
+﻿import fs from "node:fs";
 import path from "node:path";
 import {
   ROOT, assertSemver, exists, packageJsonFiles, readText, rel, run, tryRun, versionInfo,
@@ -50,11 +50,19 @@ if (!status.ok) warnings.push(`Could not check git status: ${status.out}`);
 else if (info.dirty && !allowDirty) issues.push("Working tree has uncommitted changes. Commit or stash them before preparing/tagging a release.");
 
 // tag exists
+const allowExistingTag = args.includes("--allow-existing-tag");
 if (info.tag) {
   const localTag = tryRun("git", ["rev-parse", "-q", "--verify", `refs/tags/${info.tag}`]);
-  if (localTag.ok) issues.push(`Git tag ${info.tag} already exists locally.`);
   const remoteTag = tryRun("git", ["ls-remote", "--tags", "origin", `refs/tags/${info.tag}`]);
-  if (remoteTag.ok && remoteTag.out) issues.push(`Git tag ${info.tag} already exists on origin.`);
+  const remoteHasTag = remoteTag.ok && Boolean(remoteTag.out);
+  if (localTag.ok || remoteHasTag) {
+    if (allowExistingTag) {
+      warnings.push(`Git tag ${info.tag} already exists (allowed by --allow-existing-tag).`);
+    } else {
+      if (localTag.ok) issues.push(`Git tag ${info.tag} already exists locally.`);
+      if (remoteHasTag) issues.push(`Git tag ${info.tag} already exists on origin.`);
+    }
+  }
 }
 
 // version consistency
@@ -99,3 +107,4 @@ else {
   for (const i of issues) console.error(`ERROR: ${i}`);
   if (!result.ok) process.exitCode = 1;
 }
+
