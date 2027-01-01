@@ -4,8 +4,6 @@ from __future__ import annotations
 
 import json
 import os
-import subprocess
-import sys
 import tempfile
 import time
 import urllib.error
@@ -14,7 +12,6 @@ from pathlib import Path
 
 import httpx
 from PIL import Image, ImageDraw
-
 
 ENGINE_URL = os.environ.get("SYNOPTIX_ENGINE_URL", "http://127.0.0.1:8000").rstrip("/")
 
@@ -48,7 +45,7 @@ def wait_for_job(job_id: str) -> dict:
         if status != 200:
             raise RuntimeError(f"Status request failed ({status}): {payload}")
         if not isinstance(payload, dict):
-            raise RuntimeError("Status response was not a JSON object.")
+            raise TypeError("Status response was not a JSON object.")
         if payload["status"] in {"completed", "failed", "cancelled"}:
             return payload
         time.sleep(0.1)

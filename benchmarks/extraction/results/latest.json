@@ -1,0 +1,58 @@
+{
+  "engine_version": "0.1.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.2",
+  "ocr_available": true,
+  "ocr_languages": [
+    "eng",
+    "osd"
+  ],
+  "ground_truth": {
+    "image": {
+      "fixture": "ocr-4821.png",
+      "text": "SYNOPTIX OCR 4821",
+      "page": 1
+    },
+    "pdf": {
+      "fixture": "native-text.pdf",
+      "text": "Native PDF benchmark",
+      "page": 1
+    },
+    "chart": {
+      "fixture": "bar-chart.png",
+      "chart_type": "bar",
+      "extraction_status": "uncertain",
+      "series_must_be_empty": true
+    }
+  },
+  "fixtures": {
+    "image_ocr": {
+      "exact_match": false,
+      "character_error": 2,
+      "character_error_rate": 0.11764705882352941,
+      "duration_ms": 477.339,
+      "memory_delta_bytes": 5361664,
+      "recognized_text": "SYNOPTIKOCR 4821"
+    },
+    "native_pdf": {
+      "text_match": true,
+      "duration_ms": 22.955,
+      "page_sources": [
+        "digital"
+      ],
+      "text_sources": [
+        "native"
+      ]
+    },
+    "chart": {
+      "candidate_count": 1,
+      "types": [
+        "bar"
+      ],
+      "statuses": [
+        "uncertain"
+      ],
+      "series_were_fabricated": false
+    }
+  }
+}

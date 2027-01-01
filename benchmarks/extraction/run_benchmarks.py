@@ -18,9 +18,9 @@ ENGINE_SRC = ROOT / "services" / "extraction-engine" / "src"
 if str(ENGINE_SRC) not in sys.path:
     sys.path.insert(0, str(ENGINE_SRC))
 
+from synoptix_engine.charts import detect_charts
 from synoptix_engine.config import Settings
 from synoptix_engine.core.extraction import ExtractionPipeline
-from synoptix_engine.charts import detect_charts
 
 
 def levenshtein(left: str, right: str) -> int:
