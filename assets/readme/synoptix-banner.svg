@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="500" viewBox="0 0 1600 500">
-  <rect width="1600" height="500" fill="#080B14"/>
-  <g stroke="#293449" stroke-width="1" opacity=".55"><path d="M0 100h1600M0 200h1600M0 300h1600M0 400h1600"/><path d="M200 0v500M400 0v500M600 0v500M800 0v500M1000 0v500M1200 0v500M1400 0v500"/></g>
-  <g transform="translate(170 104)"><g transform="rotate(45 146 146)"><rect x="36" y="36" width="220" height="220" rx="42" fill="#111A30" stroke="#668CF2" stroke-width="14"/><path d="M146 64v164M64 146h164" stroke="#79A2FF" stroke-width="14" stroke-linecap="round"/></g></g>
-  <g transform="translate(520 82)" font-family="Arial, sans-serif"><text x="0" y="112" fill="#F7F9FF" font-size="92" font-weight="700" letter-spacing="-4">SYNOPTIX</text><text x="5" y="174" fill="#93A3BF" font-size="26" font-weight="700" letter-spacing="5">VISUAL DATA INTELLIGENCE</text><rect x="5" y="218" width="690" height="86" rx="12" fill="#0D1321" stroke="#293449"/></g>
-</svg>
