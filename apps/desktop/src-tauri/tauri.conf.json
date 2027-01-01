@@ -1,13 +1,12 @@
 {
-  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Synoptix",
   "version": "0.1.0-alpha.1",
   "identifier": "com.devxcrafts.synoptix",
   "build": {
     "beforeDevCommand": "pnpm --filter @synoptix/web dev",
     "devUrl": "http://localhost:3000",
-    "beforeBuildCommand": "cmd /c \"set SYNOPTIX_STATIC_EXPORT=1&& pnpm --filter @synoptix/web build\"",
-    "frontendDist": "../web/out"
+    "beforeBuildCommand": "node ../../../scripts/desktop-build-web.mjs",
+    "frontendDist": "../../../apps/web/out"
   },
   "app": {
     "windows": [
