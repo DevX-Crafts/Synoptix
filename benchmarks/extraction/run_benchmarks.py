@@ -10,7 +10,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 import psutil
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -45,7 +45,12 @@ def main() -> int:
         temporary_path = Path(temporary)
         image_path = temporary_path / "ocr-4821.png"
         image = Image.new("RGB", (1000, 220), "white")
-        ImageDraw.Draw(image).text((35, 60), ground_truth["image"]["text"], fill="black")
+        ImageDraw.Draw(image).text(
+            (35, 60),
+            ground_truth["image"]["text"],
+            fill="black",
+            font=ImageFont.load_default(size=46),
+        )
         image.save(image_path)
 
         pdf_path = temporary_path / "native-text.pdf"
