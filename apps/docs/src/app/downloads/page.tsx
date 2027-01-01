@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { RELEASE, PLATFORM_STATUS, isPrerelease, releasePageUrl } from "@/lib/release";
+import { RELEASE, PLATFORM_STATUS } from "@/lib/release";
+import { BrandLogo } from "@/components/brand-logo";
+import { ReleaseCatalog } from "@/components/release-catalog";
 
 export const metadata = { title: "Downloads", description: "Synoptix downloads and verified source-build paths." };
 
@@ -9,24 +11,19 @@ function StatusBadge({ status }: { status: string }) {
 }
 
 export default function DownloadsPage() {
-  const prerelease = isPrerelease(RELEASE.channel);
   return (
     <main className="subpage">
       <header className="subpage-header">
-        <Link className="landing-brand" href="/"><span className="brand-mark" aria-hidden="true"><span /></span><b>Synoptix</b></Link>
+        <Link className="landing-brand" href="/" aria-label="Synoptix home"><BrandLogo width={120} /></Link>
         <nav><Link href="/releases">Releases</Link><Link href="/docs/quickstart">Quick start</Link><Link href="/docs/installation">Installation</Link></nav>
       </header>
 
       <section className="subpage-hero">
-        <span className="section-kicker">{prerelease ? "Prerelease source version" : "Release status"}</span>
+        <span className="section-kicker">Release downloads</span>
         <h1>Download only what is verified.</h1>
         <p>
-          Current source version: <strong>{RELEASE.tag}</strong>. No public desktop/mobile installer artifacts are published
-          from this repository state yet. When a verified GitHub Release exists, this page will link to its real assets.
-        </p>
-        <p>
-          <a href={RELEASE.releasesUrl}>All releases</a>
-          {prerelease ? <> · <a href={releasePageUrl(RELEASE.tag)}>Planned/current tag page</a></> : <> · <a href={RELEASE.latestUrl}>Latest stable release</a></>}
+          Current source version: <strong>{RELEASE.tag}</strong>. Published release assets are linked directly from GitHub;
+          draft releases and unbuilt platform installers are not shown as downloads.
         </p>
       </section>
 
@@ -39,11 +36,9 @@ export default function DownloadsPage() {
             <p><strong>Architectures:</strong> {p.architectures.join(", ")}</p>
             <p><strong>Formats:</strong> {p.formats.join(", ")}</p>
             <p>{p.note}</p>
-            {p.id === "web" ? (
-              <Link href="/docs/quickstart">Build/run from source →</Link>
-            ) : (
-              <Link href="/docs/developers/platforms">Platform status →</Link>
-            )}
+            <Link href={p.id === "web" ? "/docs/quickstart" : "/docs/developers/platforms"}>
+              {p.id === "web" ? "Build/run from source →" : "Platform status →"}
+            </Link>
           </article>
         ))}
       </section>
@@ -63,6 +58,7 @@ shasum -a 256 ./Synoptix-${RELEASE.tag}-macos-arm64.dmg
 # Linux
 sha256sum -c SHA256SUMS.txt`}</code></pre>
       </section>
+      <ReleaseCatalog />
     </main>
   );
 }

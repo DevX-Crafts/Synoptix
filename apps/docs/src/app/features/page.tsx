@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Braces, FileText, LockKeyhole, ScanLine, Table2 } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
 
 export const metadata = {
   title: "Features",
@@ -18,7 +19,7 @@ export default function FeaturesPage() {
   return (
     <main className="subpage">
       <header className="subpage-header">
-        <Link className="landing-brand" href="/"><span className="brand-mark" aria-hidden="true"><span /></span><b>Synoptix</b></Link>
+        <Link className="landing-brand" href="/" aria-label="Synoptix home"><BrandLogo width={120} /></Link>
         <nav><Link href="/docs/overview">Docs</Link><Link href="https://github.com/DevX-Crafts/Synoptix">GitHub</Link></nav>
       </header>
       <section className="subpage-hero">
