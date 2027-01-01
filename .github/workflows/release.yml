@@ -187,7 +187,9 @@ jobs:
     name: Publish GitHub Release (manual-safe)
     runs-on: ubuntu-latest
     needs: [validate, package]
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    if: |
+      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
+      (github.event_name == 'workflow_dispatch' && inputs.dry_run == false)
     permissions:
       contents: write
     steps:
@@ -232,16 +234,30 @@ jobs:
         run: |
           PRERELEASE_FLAG=""
           if [[ "${{ needs.validate.outputs.prerelease }}" == "true" ]]; then PRERELEASE_FLAG="--prerelease"; fi
+          DRAFT_FLAG="--draft"
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.dry_run }}" == "false" ]]; then
+            DRAFT_FLAG=""
+          fi
           if gh release view "${{ needs.validate.outputs.tag }}" >/dev/null 2>&1; then
             echo "Release already exists; uploading assets (clobber disabled by default)."
             gh release upload "${{ needs.validate.outputs.tag }}" release/* --clobber=false
+            if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.dry_run }}" == "false" ]]; then
+              gh release edit "${{ needs.validate.outputs.tag }}" --draft=false $PRERELEASE_FLAG
+            fi
           else
-            gh release create "${{ needs.validate.outputs.tag }}" release/* \
-              --draft \
-              $PRERELEASE_FLAG \
-              --title "Synoptix ${{ needs.validate.outputs.tag }}" \
-              --notes-file RELEASE_NOTES.md
+            CREATE_ARGS=(release/* --title "Synoptix ${{ needs.validate.outputs.tag }}" --notes-file RELEASE_NOTES.md $PRERELEASE_FLAG)
+            if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+              CREATE_ARGS+=(--target "$GITHUB_SHA")
+            fi
+            if [[ -n "$DRAFT_FLAG" ]]; then
+              CREATE_ARGS+=("$DRAFT_FLAG")
+            fi
+            gh release create "${{ needs.validate.outputs.tag }}" "${CREATE_ARGS[@]}"
           fi
-          echo "Release created as DRAFT. Review assets/checksums/notes, then publish manually in GitHub UI or via gh release edit --draft=false."
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.dry_run }}" == "false" ]]; then
+            echo "Release published or updated from workflow_dispatch."
+          else
+            echo "Release created as DRAFT. Review assets/checksums/notes, then publish manually in GitHub UI or via gh release edit --draft=false."
+          fi
 
 

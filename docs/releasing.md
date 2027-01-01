@@ -84,6 +84,16 @@ The workflow:
 
 It does **not** create fake desktop/mobile installers. Desktop/mobile jobs must only be enabled when real platform projects/builds exist.
 
+## Manual workflow dispatch
+
+Use **Actions → Release → Run workflow**:
+
+- Set `dry_run=true` to build and validate only.
+- Set `dry_run=false` to build, create/update the version tag and publish the GitHub Release.
+- Supply `tag` when rebuilding a specific existing tag. Leave it empty to use `scripts/release/version.json`.
+
+`dry_run=false` creates or updates a real GitHub Release. Review all assets and checksums before using it.
+
 ## 6) Publish draft release
 
 After reviewing assets/checksums/notes in GitHub UI:
