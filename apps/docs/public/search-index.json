@@ -1,6 +1,7 @@
 [
   {"title":"Documentation overview","href":"/docs/overview","summary":"What Synoptix is and how the extraction workflow operates"},
   {"title":"Quick start","href":"/docs/quickstart","summary":"Start the engine and web workspace"},
+  {"title":"Installation","href":"/docs/installation","summary":"Source installation and release verification"},
   {"title":"Documents","href":"/docs/user-guide/documents","summary":"Supported uploads and document metadata"},
   {"title":"Extraction and review","href":"/docs/user-guide/extraction","summary":"Configure jobs and inspect evidence"},
   {"title":"Exports","href":"/docs/user-guide/exports","summary":"Correct and export JSON CSV or XLSX"},

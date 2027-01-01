@@ -19,7 +19,7 @@ Release notes must only describe verified changes and verified limitations.
 ### Security
 - N/A
 
-## [0.1.0-alpha.1] - Unreleased
+## [0.1.0-alpha.1] - 2027-01-01
 
 ### Added
 - Local FastAPI extraction engine with document upload, extraction jobs, results, exports, and health/capabilities endpoints.
