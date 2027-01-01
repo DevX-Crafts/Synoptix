@@ -1,39 +1,39 @@
-{
-  "name": "synoptix",
-  "version": "0.1.0",
-  "private": true,
-  "description": "Synoptix — Visual Data Intelligence. Local-first visual data extraction.",
-  "license": "Apache-2.0",
-  "author": "Devx-Crafts",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/Devx-Crafts/Synoptix.git"
-  },
-  "homepage": "https://github.com/Devx-Crafts/Synoptix",
-  "packageManager": "pnpm@11.6.0",
-  "engines": {
-    "node": ">=22.0.0",
-    "pnpm": ">=10.0.0"
-  },
-  "scripts": {
-    "dev": "pnpm --filter @synoptix/web dev",
-    "dev:docs": "pnpm --filter @synoptix/docs dev",
-    "build": "pnpm --filter @synoptix/web build && pnpm --filter @synoptix/docs build",
-    "build:web": "pnpm --filter @synoptix/web build",
-    "build:docs": "pnpm --filter @synoptix/docs build",
-    "typecheck": "pnpm -r --if-present typecheck",
-    "lint": "pnpm -r --if-present lint",
-    "test": "pnpm -r --if-present test",
-    "test:integration": "pnpm --filter @synoptix/api-client test:integration",
-    "desktop:dev": "pnpm --filter @synoptix/desktop tauri dev",
-    "desktop:build": "pnpm --filter @synoptix/desktop tauri build",
-    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,css,md,mdx}\"",
-    "checksums": "node scripts/checksums.mjs",
-    "release:notes": "node scripts/release-notes.mjs"
-  },
-  "devDependencies": {
-    "eslint": "^9.39.0",
-    "prettier": "^3.7.4",
-    "typescript": "~5.9.3"
-  }
+﻿{
+    "name":  "synoptix",
+    "version":  "0.1.0",
+    "private":  true,
+    "description":  "Synoptix â€” Visual Data Intelligence. Local-first visual data extraction.",
+    "license":  "Apache-2.0",
+    "author":  "Devx-Crafts",
+    "repository":  {
+                       "type":  "git",
+                       "url":  "https://github.com/Devx-Crafts/Synoptix.git"
+                   },
+    "homepage":  "https://github.com/Devx-Crafts/Synoptix",
+    "packageManager":  "pnpm@11.6.0",
+    "engines":  {
+                    "node":  "\u003e=22.0.0",
+                    "pnpm":  "\u003e=10.0.0"
+                },
+    "scripts":  {
+                    "dev":  "pnpm --filter @synoptix/web dev",
+                    "dev:docs":  "pnpm --filter @synoptix/docs dev",
+                    "build":  "pnpm --filter @synoptix/web build \u0026\u0026 pnpm --filter @synoptix/docs build",
+                    "build:web":  "pnpm --filter @synoptix/web build",
+                    "build:docs":  "pnpm --filter @synoptix/docs build",
+                    "typecheck":  "pnpm -r --if-present typecheck",
+                    "lint":  "pnpm -r --if-present lint",
+                    "test":  "pnpm -r --if-present test",
+                    "test:integration":  "pnpm --filter @synoptix/api-client test:integration",
+                    "desktop:dev":  "pnpm --filter @synoptix/desktop tauri dev",
+                    "desktop:build":  "pnpm --filter @synoptix/desktop tauri build",
+                    "format":  "prettier --write \"**/*.{ts,tsx,js,mjs,json,css,md,mdx}\"",
+                    "checksums":  "node scripts/checksums.mjs",
+                    "release:notes":  "node scripts/release-notes.mjs"
+                },
+    "devDependencies":  {
+                            "eslint":  "^9.39.0",
+                            "prettier":  "^3.7.4",
+                            "typescript":  "~5.9.3"
+                        }
 }
