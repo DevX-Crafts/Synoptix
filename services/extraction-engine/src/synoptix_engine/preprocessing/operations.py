@@ -349,7 +349,6 @@ def prepare_for_ocr(
             gray = clahe.apply(gray)
             params["clahe"] = {"clipLimit": 2.0, "tileGridSize": [8, 8]}
             reason_parts.append(f"low contrast range {metrics.contrast_range:.1f}")
-        contrast_applied = True
         steps.append(
             {
                 "step": "contrast_enhance",

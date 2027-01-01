@@ -192,10 +192,12 @@ def extract_native_text(page, page_number: int, dpi: int, page_w: int, page_h: i
             prev_raw_x1: float | None = None
             current_size_pt: float = 0.0
 
-            def flush_word() -> None:
+            def flush_word(
+                bound_word_chars: list[list[tuple[str, tuple[float, float, float, float], bool, float]]] = word_chars,
+            ) -> None:
                 nonlocal current
                 if current:
-                    word_chars.append(current)
+                    bound_word_chars.append(current)
                     current = []
 
             for span in line.get("spans", []):

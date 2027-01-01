@@ -9,7 +9,7 @@ import time
 from concurrent.futures import Future, ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 from uuid import uuid4
 
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
@@ -31,13 +31,11 @@ from synoptix_engine.core.extraction import ExtractionPipeline
 from synoptix_engine.core.models import ExtractionJobManager, JobRecord
 from synoptix_engine.core.storage import SUPPORTED_MIME_TYPES, LocalStore
 from synoptix_engine.exporters import build_export
-from synoptix_engine.ocr.tesseract import get_default_ocr_engine
 from synoptix_engine.schemas.api import (
     CancelResponse,
     CapabilitiesResponse,
     CreateExtractionRequest,
     DocumentResponse,
-    ErrorResponse,
     ExportRequest,
     ExportResponse,
     ExtractionJobResponse,

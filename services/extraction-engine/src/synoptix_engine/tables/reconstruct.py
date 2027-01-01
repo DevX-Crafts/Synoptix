@@ -439,7 +439,7 @@ def build_table_result(
             if non_numeric / len(non_empty) >= 0.7 and (
                 other_filled == 0 or other_numeric / max(1, other_filled) >= 0.3
             ):
-                row_headers = [v for v in first_col]
+                row_headers = list(first_col)
 
     # Table-level confidence: mean of cell OCR word confidences when available,
     # otherwise null (native PDF cells carry no meaningful confidence score).

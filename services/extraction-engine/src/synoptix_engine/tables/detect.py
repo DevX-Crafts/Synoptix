@@ -77,8 +77,8 @@ def _ruled_tables(image: np.ndarray, words: list[dict[str, Any]], page: int) -> 
         if len(ys) < 3 or len(xs) < 3:
             continue
         cells: list[RawCell] = []
-        for row, (y1, y2) in enumerate(zip(ys, ys[1:])):
-            for col, (x1, x2) in enumerate(zip(xs, xs[1:])):
+        for row, (y1, y2) in enumerate(zip(ys, ys[1:], strict=False)):
+            for col, (x1, x2) in enumerate(zip(xs, xs[1:], strict=False)):
                 cell_box = Box.from_xyxy(x1, y1, x2, y2)
                 content = _words_in_box(words, cell_box)
                 confidences = [word["confidence"] for word in content if word["confidence"] is not None]

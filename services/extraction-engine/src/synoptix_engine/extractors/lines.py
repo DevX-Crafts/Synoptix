@@ -89,7 +89,7 @@ def group_words_into_lines(page: int, words: Iterable[Word], *, id_factory=None)
         key = (word.source, word.block, word.paragraph, word.line)
         groups.setdefault(key, []).append(word)
     grouped: list[tuple[int, float, float, TextLine]] = []
-    for key, members in groups.items():
+    for _key, members in groups.items():
         line = make_line_from_words(page, members)
         if not line.text:
             continue
