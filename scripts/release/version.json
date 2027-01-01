@@ -1,0 +1,8 @@
+﻿{
+  "product": "Synoptix",
+  "version": "0.1.0-alpha.1",
+  "tag": "v0.1.0-alpha.1",
+  "channel": "alpha",
+  "releaseDate": null,
+  "notes": "Single source of truth for Synoptix versions. Update with: pnpm version:set <semver>"
+}
