@@ -107,7 +107,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
         </Link>
         <nav className="docs-header-actions" aria-label="Main navigation">
           <Link href="/docs/overview">Documentation</Link>
-          <Link href="https://github.com/Devx-Crafts/Synoptix">GitHub</Link>
+          <Link href="https://github.com/DevX-Crafts/Synoptix">GitHub</Link>
           <button
             type="button"
             aria-label={resolvedTheme === "dark" ? "Switch to light theme" : "Switch to dark theme"}

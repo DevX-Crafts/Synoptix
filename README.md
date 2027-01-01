@@ -4,8 +4,8 @@
 
 > The web interface requires a reachable Synoptix extraction engine for document processing. It shows an explicit unavailable state when the engine cannot be reached; it does not provide mock or offline extraction results.
 
-[![CI](https://github.com/Devx-Crafts/Synoptix/actions/workflows/ci.yml/badge.svg)](https://github.com/Devx-Crafts/Synoptix/actions/workflows/ci.yml)
-[![Release](https://github.com/Devx-Crafts/Synoptix/actions/workflows/release.yml/badge.svg)](https://github.com/Devx-Crafts/Synoptix/actions/workflows/release.yml)
+[![CI](https://github.com/DevX-Crafts/Synoptix/actions/workflows/ci.yml/badge.svg)](https://github.com/DevX-Crafts/Synoptix/actions/workflows/ci.yml)
+[![Release](https://github.com/DevX-Crafts/Synoptix/actions/workflows/release.yml/badge.svg)](https://github.com/DevX-Crafts/Synoptix/actions/workflows/release.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 ## Download Synoptix
@@ -15,16 +15,16 @@ No public desktop/mobile installer binaries are published yet because no verifie
 
 | Platform | Architecture | Status | Download |
 |---|---|---|---|
-| Windows | x86_64 (ARM64 only if verified) | In development | [Releases page](https://github.com/Devx-Crafts/Synoptix/releases) (no verified installer yet) |
-| macOS | Apple Silicon / Intel (if verified) | In development | [Releases page](https://github.com/Devx-Crafts/Synoptix/releases) (no verified installer yet) |
-| Linux | x86_64 (ARM64 only if verified) | In development | [Releases page](https://github.com/Devx-Crafts/Synoptix/releases) (no verified installer yet) |
-| Android | Supported devices (when implemented) | In development | [Releases page](https://github.com/Devx-Crafts/Synoptix/releases) (no verified APK/AAB yet) |
-| iOS | Supported devices (when implemented) | In development | [Releases page](https://github.com/Devx-Crafts/Synoptix/releases) (no verified TestFlight/App Store release yet) |
+| Windows | x86_64 (ARM64 only if verified) | In development | [Releases page](https://github.com/DevX-Crafts/Synoptix/releases) (no verified installer yet) |
+| macOS | Apple Silicon / Intel (if verified) | In development | [Releases page](https://github.com/DevX-Crafts/Synoptix/releases) (no verified installer yet) |
+| Linux | x86_64 (ARM64 only if verified) | In development | [Releases page](https://github.com/DevX-Crafts/Synoptix/releases) (no verified installer yet) |
+| Android | Supported devices (when implemented) | In development | [Releases page](https://github.com/DevX-Crafts/Synoptix/releases) (no verified APK/AAB yet) |
+| iOS | Supported devices (when implemented) | In development | [Releases page](https://github.com/DevX-Crafts/Synoptix/releases) (no verified TestFlight/App Store release yet) |
 | Web workspace / docs | Source build | Available from source | [Quickstart](#get-started) |
 
-- All releases/tags: https://github.com/Devx-Crafts/Synoptix/releases
-- Latest stable release (when published): https://github.com/Devx-Crafts/Synoptix/releases/latest
-- Current prerelease tag (when published): https://github.com/Devx-Crafts/Synoptix/releases/tag/v0.1.0-alpha.1
+- All releases/tags: https://github.com/DevX-Crafts/Synoptix/releases
+- Latest stable release (when published): https://github.com/DevX-Crafts/Synoptix/releases/latest
+- Current prerelease tag (when published): https://github.com/DevX-Crafts/Synoptix/releases/tag/v0.1.0-alpha.1
 
 > Prereleases (alpha/beta/rc) are marked as GitHub prereleases. Do not use `/releases/latest` for prereleases; use the specific tag release URL.
 

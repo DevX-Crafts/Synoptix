@@ -53,7 +53,7 @@ export default function HomePage() {
           <Link href="/benchmarks">Benchmarks</Link>
         </nav>
         <div className="landing-header-actions">
-          <Link className="icon-button" href="https://github.com/Devx-Crafts/Synoptix" aria-label="View Synoptix on GitHub">
+          <Link className="icon-button" href="https://github.com/DevX-Crafts/Synoptix" aria-label="View Synoptix on GitHub">
             <Github size={17} />
           </Link>
           <Link className="landing-button" href="/docs/quickstart">Get started <ArrowRight size={14} /></Link>
@@ -73,7 +73,7 @@ export default function HomePage() {
             <Link className="landing-button landing-button-primary" href="/docs/quickstart">
               Get started <ArrowRight size={15} />
             </Link>
-            <Link className="landing-button" href="https://github.com/Devx-Crafts/Synoptix">
+            <Link className="landing-button" href="https://github.com/DevX-Crafts/Synoptix">
               <Github size={15} /> View on GitHub
             </Link>
           </div>
@@ -203,10 +203,10 @@ GET  /api/v1/extractions/{job_id}/result`}</code></pre>
         <h2>Help make visual extraction evidence-backed.</h2>
         <p>Contribute engine extractors, interface improvements, documentation, tests or reproducible fixtures.</p>
         <div>
-          <Link className="landing-button landing-button-primary" href="https://github.com/Devx-Crafts/Synoptix">
+          <Link className="landing-button landing-button-primary" href="https://github.com/DevX-Crafts/Synoptix">
             View repository
           </Link>
-          <Link className="landing-button" href="https://github.com/Devx-Crafts/Synoptix/issues">
+          <Link className="landing-button" href="https://github.com/DevX-Crafts/Synoptix/issues">
             Open an issue
           </Link>
         </div>

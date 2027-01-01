@@ -32,15 +32,15 @@ Only include artifacts that were actually built and uploaded for this tag.
 
 | Operating System | Architecture | Package | Download | SHA-256 (see SHA256SUMS.txt) |
 |---|---|---|---|---|
-| Windows | x86_64 | NSIS `.exe` | `https://github.com/Devx-Crafts/Synoptix/releases/download/vX.Y.Z/Synoptix-vX.Y.Z-windows-x86_64-setup.exe` | see checksum file |
-| Windows | x86_64 | MSI `.msi` | `https://github.com/Devx-Crafts/Synoptix/releases/download/vX.Y.Z/Synoptix-vX.Y.Z-windows-x86_64.msi` | see checksum file |
-| macOS | ARM64 | DMG | `https://github.com/Devx-Crafts/Synoptix/releases/download/vX.Y.Z/Synoptix-vX.Y.Z-macos-arm64.dmg` | see checksum file |
-| macOS | x86_64 | DMG | `https://github.com/Devx-Crafts/Synoptix/releases/download/vX.Y.Z/Synoptix-vX.Y.Z-macos-x86_64.dmg` | see checksum file |
-| Linux | x86_64 | AppImage | `https://github.com/Devx-Crafts/Synoptix/releases/download/vX.Y.Z/Synoptix-vX.Y.Z-linux-x86_64.AppImage` | see checksum file |
-| Linux | x86_64 | DEB | `https://github.com/Devx-Crafts/Synoptix/releases/download/vX.Y.Z/Synoptix-vX.Y.Z-linux-amd64.deb` | see checksum file |
-| Linux | x86_64 | RPM | `https://github.com/Devx-Crafts/Synoptix/releases/download/vX.Y.Z/Synoptix-vX.Y.Z-linux-x86_64.rpm` | see checksum file |
-| Android | Universal / ABI-specific | APK | `https://github.com/Devx-Crafts/Synoptix/releases/download/vX.Y.Z/Synoptix-vX.Y.Z-android-<abi>.apk` | see checksum file |
-| Android | Universal | AAB | `https://github.com/Devx-Crafts/Synoptix/releases/download/vX.Y.Z/Synoptix-vX.Y.Z-android.aab` | see checksum file |
+| Windows | x86_64 | NSIS `.exe` | `https://github.com/DevX-Crafts/Synoptix/releases/download/vX.Y.Z/Synoptix-vX.Y.Z-windows-x86_64-setup.exe` | see checksum file |
+| Windows | x86_64 | MSI `.msi` | `https://github.com/DevX-Crafts/Synoptix/releases/download/vX.Y.Z/Synoptix-vX.Y.Z-windows-x86_64.msi` | see checksum file |
+| macOS | ARM64 | DMG | `https://github.com/DevX-Crafts/Synoptix/releases/download/vX.Y.Z/Synoptix-vX.Y.Z-macos-arm64.dmg` | see checksum file |
+| macOS | x86_64 | DMG | `https://github.com/DevX-Crafts/Synoptix/releases/download/vX.Y.Z/Synoptix-vX.Y.Z-macos-x86_64.dmg` | see checksum file |
+| Linux | x86_64 | AppImage | `https://github.com/DevX-Crafts/Synoptix/releases/download/vX.Y.Z/Synoptix-vX.Y.Z-linux-x86_64.AppImage` | see checksum file |
+| Linux | x86_64 | DEB | `https://github.com/DevX-Crafts/Synoptix/releases/download/vX.Y.Z/Synoptix-vX.Y.Z-linux-amd64.deb` | see checksum file |
+| Linux | x86_64 | RPM | `https://github.com/DevX-Crafts/Synoptix/releases/download/vX.Y.Z/Synoptix-vX.Y.Z-linux-x86_64.rpm` | see checksum file |
+| Android | Universal / ABI-specific | APK | `https://github.com/DevX-Crafts/Synoptix/releases/download/vX.Y.Z/Synoptix-vX.Y.Z-android-<abi>.apk` | see checksum file |
+| Android | Universal | AAB | `https://github.com/DevX-Crafts/Synoptix/releases/download/vX.Y.Z/Synoptix-vX.Y.Z-android.aab` | see checksum file |
 
 ## Installation
 
@@ -108,5 +108,5 @@ sha256sum -c SHA256SUMS.txt
 
 ## Full Changelog
 
-- Compare: `https://github.com/Devx-Crafts/Synoptix/compare/<previous-tag>...vX.Y.Z`
-- Source: `https://github.com/Devx-Crafts/Synoptix/tree/vX.Y.Z`
+- Compare: `https://github.com/DevX-Crafts/Synoptix/compare/<previous-tag>...vX.Y.Z`
+- Source: `https://github.com/DevX-Crafts/Synoptix/tree/vX.Y.Z`
