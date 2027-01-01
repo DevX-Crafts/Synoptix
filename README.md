@@ -1,75 +1,249 @@
-# Synoptix
+<div align="center">
 
-**Visual Data Intelligence.** Synoptix is a local-first workspace for extracting text, tables and charts from images and PDFs, then reviewing results against source evidence before export.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/synoptix-logo.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme/synoptix-logo.svg">
+  <img src="assets/readme/synoptix-logo.svg" alt="Synoptix" width="180">
+</picture>
 
-> The web interface requires a reachable Synoptix extraction engine for document processing. It shows an explicit unavailable state when the engine cannot be reached; it does not provide mock or offline extraction results.
+# SYNOPTIX
 
-[![CI](https://github.com/DevX-Crafts/Synoptix/actions/workflows/ci.yml/badge.svg)](https://github.com/DevX-Crafts/Synoptix/actions/workflows/ci.yml)
-[![Release](https://github.com/DevX-Crafts/Synoptix/actions/workflows/release.yml/badge.svg)](https://github.com/DevX-Crafts/Synoptix/actions/workflows/release.yml)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+<p><strong>Visual Data Intelligence</strong></p>
+
+<p>
+  <strong>English</strong>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="https://devx-crafts.github.io/Synoptix/">Documentation</a>
+  · <a href="#quick-start">Quick Start</a>
+  · <a href="https://github.com/DevX-Crafts/Synoptix/releases">Releases</a>
+</p>
+
+<p>
+  <a href="https://github.com/DevX-Crafts/Synoptix"><img src="https://img.shields.io/github/stars/DevX-Crafts/Synoptix?style=flat&logo=github&label=Stars&labelColor=555&color=4f79df" alt="GitHub Stars"></a>
+  <a href="https://github.com/DevX-Crafts/Synoptix"><img src="https://img.shields.io/github/forks/DevX-Crafts/Synoptix?style=flat&logo=github&label=Forks&labelColor=555&color=4f79df" alt="GitHub Forks"></a>
+  <a href="https://github.com/DevX-Crafts/Synoptix/actions/workflows/ci.yml"><img src="https://github.com/DevX-Crafts/Synoptix/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/DevX-Crafts/Synoptix/actions/workflows/release.yml"><img src="https://github.com/DevX-Crafts/Synoptix/actions/workflows/release.yml/badge.svg" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg?style=flat&labelColor=555" alt="License"></a>
+</p>
+
+</div>
+
+# Overview
+
+<img src="assets/readme/synoptix-banner.svg" alt="Synoptix: from pixels to structured, source-linked data" width="100%">
+
+Turn images and PDFs into **structured, source-linked text and table data** with a local-first extraction engine.
+
+Synoptix separates source evidence from extracted values, so operators can inspect normalized bounding boxes,
+provenance and confidence alongside recognized content before exporting a result.
+
+The web workspace requires a running compatible engine. It does not provide mock extraction results, hosted OCR,
+offline mobile extraction or fake chart values.
+
+## Current capabilities
+
+- **Image OCR** — local Tesseract OCR for PNG, JPEG, TIFF, WebP and BMP documents.
+- **PDF understanding** — native text extraction for digital PDFs and OCR for insufficient-text or scanned pages.
+- **Table reconstruction** — ruled-grid detection and borderless word-cluster reconstruction.
+- **Chart candidates** — conservative OpenCV chart-region detection with uncertain status and no fabricated series values.
+- **Evidence** — normalized `[0..1]` bounding boxes, pixel-space boxes, methods, warnings and provenance.
+- **Corrections** — browser-local result editing metadata for text and table cells.
+- **Exports** — JSON, CSV and formula-safe XLSX output.
+- **Local storage** — uploaded sources and exports remain in the configured engine data directory.
+
+<img src="assets/readme/extraction-pipeline.svg" alt="Synoptix extraction workflow: upload, analyze, extract, verify, export" width="100%">
+
+## Implemented status
+
+| Area | Status |
+| --- | --- |
+| Web workspace | Implemented |
+| Local FastAPI engine | Implemented |
+| Image OCR | Implemented |
+| Native and scanned PDF text | Implemented |
+| Table detection and reconstruction | Implemented |
+| Chart numeric-series extraction | Experimental / not implemented |
+| JSON / CSV / XLSX exports | Implemented |
+| Desktop Tauri shell | Planned / not yet verified |
+| Android / iOS apps | Planned / no offline extraction |
+| Published installers | Not available yet |
 
 ## Download Synoptix
 
-Current source version: `v0.1.0-alpha.1` (alpha prerelease).  
-No public desktop/mobile installer binaries are published yet because no verified desktop/mobile packaging project exists in this repository state.
+Current source version: `v0.1.0-alpha.1` (alpha prerelease).
 
-| Platform | Architecture | Status | Download |
-|---|---|---|---|
-| Windows | x86_64 (ARM64 only if verified) | In development | [Releases page](https://github.com/DevX-Crafts/Synoptix/releases) (no verified installer yet) |
-| macOS | Apple Silicon / Intel (if verified) | In development | [Releases page](https://github.com/DevX-Crafts/Synoptix/releases) (no verified installer yet) |
-| Linux | x86_64 (ARM64 only if verified) | In development | [Releases page](https://github.com/DevX-Crafts/Synoptix/releases) (no verified installer yet) |
-| Android | Supported devices (when implemented) | In development | [Releases page](https://github.com/DevX-Crafts/Synoptix/releases) (no verified APK/AAB yet) |
-| iOS | Supported devices (when implemented) | In development | [Releases page](https://github.com/DevX-Crafts/Synoptix/releases) (no verified TestFlight/App Store release yet) |
-| Web workspace / docs | Source build | Available from source | [Quickstart](#get-started) |
+No public desktop or mobile installer binaries are published yet. Available platform status:
 
-- All releases/tags: https://github.com/DevX-Crafts/Synoptix/releases
-- Latest stable release (when published): https://github.com/DevX-Crafts/Synoptix/releases/latest
-- Current prerelease tag (when published): https://github.com/DevX-Crafts/Synoptix/releases/tag/v0.1.0-alpha.1
+| Platform | Architecture | Status | Asset |
+| --- | --- | --- | --- |
+| Windows | x86_64 | In development | No verified MSI/NSIS installer yet |
+| macOS | Apple Silicon / Intel | In development | No verified DMG yet |
+| Linux | x86_64 | In development | No verified AppImage/DEB/RPM yet |
+| Android | ABI-specific / universal | In development | No verified APK/AAB yet |
+| iOS | Supported Xcode targets | In development | No verified archive/TestFlight release yet |
+| Web / Docs | Static web assets | Available from source | [Quick Start](#quick-start) |
 
-> Prereleases (alpha/beta/rc) are marked as GitHub prereleases. Do not use `/releases/latest` for prereleases; use the specific tag release URL.
+- [All releases and tags](https://github.com/DevX-Crafts/Synoptix/releases)
+- [Latest stable release](https://github.com/DevX-Crafts/Synoptix/releases/latest)
+- [Current prerelease tag](https://github.com/DevX-Crafts/Synoptix/releases/tag/v0.1.0-alpha.1)
 
-## Workspace
+> Prereleases such follow the `/releases/latest` rule? They are not stable releases. Use the specific tag or prerelease page.
 
-- `apps/web` — Next.js workspace UI.
-- `apps/docs` — Next.js and MDX documentation site.
-- `packages/api-client` — typed HTTP client and wire-shape normalization.
-- `packages/types` — shared TypeScript contracts.
-- `packages/ui` — accessible UI primitives and design tokens.
-- `packages/config` — shared TS/ESLint/tokens config.
-- `services/extraction-engine` — Python extraction service.
-- `packages/contracts` — cross-language API schemas.
-- `scripts/release` — version/release automation.
+## Quick Start
 
-Desktop and mobile applications are separate platform targets. See [docs/developers/platforms](apps/docs/src/app/docs/developers/platforms/page.mdx) for current integration boundaries; packaging is not claimed until real platform builds and artifacts exist.
+> [!TIP]
+> The web app and static documentation do not run extraction by themselves. Start the local Python engine before uploading documents.
 
-## Requirements
+### Requirements
 
 - Node.js 22+
 - pnpm 11+
-- Python 3.11+ and `uv` for the extraction engine
-- Tesseract OCR (local binary) for OCR features (`tesseract --version`)
+- Python 3.11+ and `uv`
+- Tesseract OCR 5 for image/scanned-PDF recognition
 
-## Get started
+### Install the workspace
 
-```sh
+```bash
 pnpm install
+```
+
+### Start the extraction engine
+
+```bash
+uv sync --project services/extraction-engine --locked --extra dev
+uv run --project services/extraction-engine synoptix-engine --host 127.0.0.1 --port 8000
+```
+
+Check engine availability:
+
+```bash
+curl http://127.0.0.1:8000/api/v1/health
+curl http://127.0.0.1:8000/api/v1/capabilities
+```
+
+### Start the web workspace
+
+In a second terminal:
+
+```bash
 pnpm dev
 ```
 
-In a second terminal, set up and start the extraction engine:
+Open `http://localhost:3000`.
 
-```sh
-uv sync --project services/extraction-engine
-uv run --project services/extraction-engine uvicorn synoptix_engine.api:app --host 127.0.0.1 --port 8000
+Configure another engine endpoint with `NEXT_PUBLIC_SYNOPTIX_ENGINE_URL` or the server-side equivalent documented in `.env.example`.
+
+### Start the documentation website
+
+```bash
+pnpm dev:docs
 ```
 
-The web app defaults to `http://127.0.0.1:8000`; configure `NEXT_PUBLIC_SYNOPTIX_ENGINE_URL` to use another endpoint.
+Open `http://localhost:3001`.
 
-Start the documentation site with `pnpm dev:docs` (port 3001).
+## API Overview
+
+The implemented REST interface is available under `/api/v1`:
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/v1/health` | Engine liveness and OCR availability |
+| `GET` | `/api/v1/capabilities` | Advertised formats, options and limits |
+| `POST` | `/api/v1/documents` | Multipart document upload |
+| `GET` | `/api/v1/documents/{document_id}` | Document metadata |
+| `DELETE` | `/api/v1/documents/{document_id}` | Delete a stored document |
+| `POST` | `/api/v1/extractions` | Create an extraction job |
+| `GET` | `/api/v1/extractions/{job_id}` | Job status and progress |
+| `GET` | `/api/v1/extractions/{job_id}/result` | Completed extraction result |
+| `POST` | `/api/v1/extractions/{job_id}/cancel` | Request job cancellation |
+| `POST` | `/api/v1/exports` | Create a JSON, CSV or XLSX export |
+
+Full contract: [API reference](https://devx-crafts.github.io/Synoptix/docs/reference/api/).
+
+## Supported formats
+
+<img src="assets/readme/supported-formats.svg" alt="Supported Synoptix input and output formats" width="100%">
+
+### Inputs
+
+`BMP`, `JPEG`, `PNG`, `TIFF`, `WebP` and `PDF`.
+
+Exact supported formats and limits are read from `GET /api/v1/capabilities`; the UI does not hardcode extraction options.
+
+### Outputs
+
+`JSON`, `CSV` and `XLSX`.
+
+CSV and XLSX serializers protect spreadsheet formula cells. JSON exports preserve the result model, evidence and warnings.
+
+## Architecture
+
+<img src="assets/readme/architecture.svg" alt="Synoptix local-first architecture" width="100%">
+
+```text
+Document
+  -> Next.js workspace
+  -> typed API client
+  -> local FastAPI engine
+  -> OCR / PDF / table / chart analyzers
+  -> normalized evidence result
+  -> JSON / CSV / XLSX export
+```
+
+### Repository layout
+
+```text
+apps/
+  web/                  Next.js extraction workspace
+  docs/                 Static docs and landing website
+  desktop/              Tauri shell and native integration scaffolding
+packages/
+  api-client/           Typed HTTP client
+  types/                Shared TypeScript contracts
+  ui/                   Shared UI primitives
+  config/               Tokens and strict configuration
+services/
+  extraction-engine/    FastAPI Python extraction engine
+benchmarks/
+  extraction/           Reproducible generated fixtures
+assets/
+  readme/               README branding and diagrams
+scripts/
+  release/              Version and release automation
+```
+
+## Benchmarks
+
+Synoptix publishes only reproducible benchmark measurements. The latest generated fixtures report:
+
+| Fixture | Verified result |
+| --- | --- |
+| OCR image | Exact text match: `SYNOPTIX OCR 4821` |
+| Native PDF | Text match and `digital` page source |
+| Chart candidate | One bar candidate, uncertain status, no fabricated series |
+
+Run the benchmark suite:
+
+```bash
+uv sync --project services/extraction-engine --extra benchmark
+uv run --project services/extraction-engine python benchmarks/extraction/run_benchmarks.py
+```
+
+Methodology: [Benchmarks README](benchmarks/extraction/README.md).
+
+## Privacy and data handling
+
+Documents are sent only to the engine endpoint you configure. The default endpoint is loopback (`127.0.0.1`).
+
+The browser stores workspace preferences and corrections in local storage, not document binaries. The engine stores
+uploaded source files and generated exports in the configured local data directory until explicitly deleted or expired.
+
+Review [Settings and privacy](apps/docs/src/app/docs/user-guide/settings/page.mdx) and [SECURITY.md](SECURITY.md).
 
 ## Quality checks
 
-```sh
+```bash
+pnpm install --frozen-lockfile
 pnpm typecheck
 pnpm lint
 pnpm test
@@ -78,52 +252,67 @@ pnpm build
 
 Engine checks:
 
-```sh
-uv run --project services/extraction-engine --extra dev ruff check src tests
-uv run --project services/extraction-engine --extra dev pytest -q
+```bash
+uv sync --project services/extraction-engine --locked --extra dev
+uv run --project services/extraction-engine --locked ruff check src tests
+uv run --project services/extraction-engine --locked pytest -q
 ```
 
-## Versioning and releases
+Live engine integration:
 
-Version source of truth: `scripts/release/version.json`.
+```bash
+uv run --project services/extraction-engine --locked python scripts/check-extraction-engine.py
+```
+
+## Verify releases
+
+Published release assets must include `SHA256SUMS.txt`. Verify before executing or installing anything:
 
 ```powershell
-pnpm version:check
-pnpm version:set 0.1.0-alpha.1
-pnpm release:check
-pnpm release:prepare -- 0.1.0-alpha.1
-pnpm release:tag -- 0.1.0-alpha.1
+# Windows
+Get-FileHash .\Synoptix-v0.1.0-alpha.1-windows-x86_64-setup.exe -Algorithm SHA256
 ```
 
-See [docs/versioning.md](docs/versioning.md) and [docs/releasing.md](docs/releasing.md).
-
-## Verify release checksums
-
-When release assets are published, download `SHA256SUMS.txt` from the same GitHub Release and verify:
-
-```powershell
-# Windows PowerShell
-Get-FileHash .\Synoptix-vX.Y.Z-windows-x86_64-setup.exe -Algorithm SHA256
-```
-
-```sh
+```bash
 # macOS
-shasum -a 256 ./Synoptix-vX.Y.Z-macos-arm64.dmg
-```
+shasum -a 256 ./Synoptix-v0.1.0-alpha.1-macos-arm64.dmg
 
-```sh
 # Linux
 sha256sum -c SHA256SUMS.txt
 ```
 
-## Privacy
+Desktop/mobile signing and installer artifacts will be documented only after real builds produce verified assets.
 
-The browser sends documents only to the configured engine endpoint. The web app does not require an account or hosted extraction service. Workspace preferences, recent-document metadata, history and correction metadata are stored in browser local storage; document bytes are not stored there. Review the [security policy](SECURITY.md) and [privacy guide](apps/docs/src/app/docs/user-guide/settings/page.mdx).
+# Stay Tuned
 
-## Contributing
+Improved OCR quality, table reconstruction, chart calibration, native platform integration and verified benchmark coverage are on the roadmap.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md), and the issue and pull request templates under `.github/`.
+<p align="center">
+  <a href="https://github.com/DevX-Crafts/Synoptix">
+    <img src="https://img.shields.io/badge/Star-Synoptix-4f79df?style=for-the-badge&logo=github" alt="Star Synoptix on GitHub">
+  </a>
+</p>
 
-## License
+# All Thanks To Our Contributors
 
-Apache-2.0. See [LICENSE](LICENSE).
+<a href="https://github.com/DevX-Crafts/Synoptix/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=DevX-Crafts/Synoptix" alt="Synoptix contributors">
+</a>
+
+# Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md), follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and use the repository issue and pull request templates.
+
+# License
+
+This repository is licensed under the [Apache License 2.0](LICENSE).
+
+# Acknowledgments
+
+- [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) — local OCR engine.
+- [PyMuPDF](https://github.com/pymupdf/PyMuPDF) — PDF parsing and page rendering.
+- [pdfplumber](https://github.com/jsvine/pdfplumber) — PDF text and geometry extraction.
+- [OpenCV](https://github.com/opencv/opencv) — image preprocessing and conservative chart-region detection.
+- [FastAPI](https://github.com/fastapi/fastapi) — local extraction API.
+- [Next.js](https://github.com/vercel/next.js) — web workspace and documentation framework.
+- [Tauri](https://github.com/tauri-apps/tauri) — future desktop packaging shell.
