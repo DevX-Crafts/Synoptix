@@ -12,6 +12,7 @@ const groups = [
     pages: [
       { title: "Overview", slug: "overview", summary: "Product concepts and the extraction workflow" },
       { title: "Quickstart", slug: "quickstart", summary: "Install, connect the engine, and process a document" },
+      { title: "Installation", slug: "installation", summary: "Source builds, verified releases, and checksum verification" },
     ],
   },
   {
@@ -44,6 +45,7 @@ const groups = [
     pages: [
       { title: "Roadmap", slug: "project/roadmap", summary: "Implemented and planned capabilities" },
       { title: "Changelog", slug: "project/changelog", summary: "Versioned source changes" },
+      { title: "Versioning and releases", slug: "project/releases", summary: "Release process and version policy" },
       { title: "FAQ", slug: "project/faq", summary: "Installation and privacy questions" },
       { title: "Benchmark methodology", slug: "benchmarks/methodology", summary: "How real benchmark fixtures are run" },
     ],
