@@ -1,4 +1,4 @@
-import fs from "node:fs";
+﻿import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 
@@ -7,7 +7,8 @@ export const VERSION_FILE = path.join(ROOT, "scripts", "release", "version.json"
 export const SEMVER_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(alpha|beta|rc)\.(0|[1-9]\d*))?$/;
 
 export function readJson(file) {
-  return JSON.parse(fs.readFileSync(file, "utf8"));
+  const text = fs.readFileSync(file, "utf8").replace(/^\uFEFF/, "");
+  return JSON.parse(text);
 }
 export function writeJson(file, value) {
   fs.writeFileSync(file, JSON.stringify(value, null, 2) + "\n", "utf8");
@@ -158,3 +159,4 @@ export function setTargetVersion(target, version) {
   }
   throw new Error(`Unknown target kind: ${target.kind}`);
 }
+
