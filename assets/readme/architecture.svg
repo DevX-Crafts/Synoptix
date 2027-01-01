@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="720" viewBox="0 0 1440 720" role="img" aria-labelledby="title desc">
+  <title id="title">Synoptix local-first architecture</title>
+  <desc id="desc">The browser workspace sends documents through a typed API client to a local FastAPI engine. The extraction pipeline returns source-linked evidence and exports. Documents do not leave the configured engine boundary.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f9fd"/>
+      <stop offset="1" stop-color="#eef3fb"/>
+    </linearGradient>
+    <linearGradient id="engine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e5edff"/>
+      <stop offset="1" stop-color="#d5e3ff"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#3265c7"/>
+    </marker>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif}
+      .title{font-size:27px;font-weight:750;fill:#17233a}
+      .subtitle{font-size:14px;fill:#596b87}
+      .heading{font-size:17px;font-weight:700;fill:#17233a}
+      .body{font-size:13px;fill:#536680}
+      .small{font-size:11px;fill:#60718b}
+      .chip{font-size:11px;font-weight:650;fill:#244a91}
+    </style>
+  </defs>
+  <rect width="1440" height="720" rx="24" fill="url(#background)"/>
+  <text x="58" y="66" class="title">A private, inspectable extraction path</text>
+  <text x="58" y="93" class="subtitle">One configured local engine boundary — no cloud upload path in the workspace.</text>
+
+  <rect x="44" y="131" width="284" height="464" rx="18" fill="#fff" stroke="#d8e0ee" stroke-width="2"/>
+  <text x="68" y="169" class="small" font-weight="700" letter-spacing="1.4">USER WORKSPACE</text>
+  <rect x="66" y="190" width="240" height="102" rx="12" fill="#f7f9fd" stroke="#d8e0ee"/>
+  <text x="86" y="221" class="heading">Next.js interface</text>
+  <text x="86" y="245" class="body">Upload · review · correct</text>
+  <text x="86" y="266" class="body">Evidence overlays · export</text>
+  <rect x="66" y="312" width="240" height="111" rx="12" fill="#f7f9fd" stroke="#d8e0ee"/>
+  <text x="86" y="343" class="heading">Browser-local metadata</text>
+  <text x="86" y="367" class="body">Settings · history · edits</text>
+  <text x="86" y="389" class="body">No document binaries persisted</text>
+  <rect x="66" y="443" width="240" height="110" rx="12" fill="#f7f9fd" stroke="#d8e0ee"/>
+  <text x="86" y="474" class="heading">Typed API client</text>
+  <text x="86" y="498" class="body">Capabilities · upload · jobs</text>
+  <text x="86" y="520" class="body">Results · cancel · export</text>
+
+  <rect x="374" y="131" width="1022" height="464" rx="22" fill="#f1f5fc" stroke="#85a4e4" stroke-width="2" stroke-dasharray="8 7"/>
+  <rect x="398" y="148" width="244" height="28" rx="14" fill="#e0eaff"/>
+  <text x="520" y="167" text-anchor="middle" class="chip">LOCAL ENGINE / CONFIGURED HOST</text>
+
+  <rect x="405" y="224" width="230" height="220" rx="14" fill="#fff" stroke="#c8d5ea" stroke-width="2"/>
+  <text x="430" y="260" class="heading">FastAPI service</text>
+  <text x="430" y="286" class="body">Health + capabilities</text>
+  <text x="430" y="310" class="body">Document lifecycle</text>
+  <text x="430" y="334" class="body">Extraction jobs</text>
+  <text x="430" y="358" class="body">Result + export routes</text>
+  <rect x="429" y="384" width="182" height="34" rx="8" fill="#edf3ff"/>
+  <text x="520" y="406" text-anchor="middle" class="small">CORS-scoped API access</text>
+
+  <rect x="686" y="224" width="392" height="220" rx="14" fill="url(#engine)" stroke="#7194db" stroke-width="2"/>
+  <text x="711" y="260" class="heading">Extraction pipeline</text>
+  <rect x="710" y="282" width="158" height="54" rx="9" fill="#fff" stroke="#c8d5ea"/>
+  <text x="789" y="305" text-anchor="middle" class="body">PyMuPDF</text>
+  <text x="789" y="323" text-anchor="middle" class="small">native PDF / render</text>
+  <rect x="888" y="282" width="166" height="54" rx="9" fill="#fff" stroke="#c8d5ea"/>
+  <text x="971" y="305" text-anchor="middle" class="body">Tesseract OCR</text>
+  <text x="971" y="323" text-anchor="middle" class="small">local image text</text>
+  <rect x="710" y="354" width="158" height="54" rx="9" fill="#fff" stroke="#c8d5ea"/>
+  <text x="789" y="377" text-anchor="middle" class="body">Table recovery</text>
+  <text x="789" y="395" text-anchor="middle" class="small">ruled / heuristic</text>
+  <rect x="888" y="354" width="166" height="54" rx="9" fill="#fff" stroke="#c8d5ea"/>
+  <text x="971" y="377" text-anchor="middle" class="body">Chart candidates</text>
+  <text x="971" y="395" text-anchor="middle" class="small">no guessed series</text>
+
+  <rect x="1128" y="224" width="236" height="220" rx="14" fill="#fff" stroke="#c8d5ea" stroke-width="2"/>
+  <text x="1152" y="260" class="heading">Evidence result</text>
+  <text x="1152" y="286" class="body">Text, tables, candidates</text>
+  <text x="1152" y="310" class="body">Bounding boxes + page</text>
+  <text x="1152" y="334" class="body">Methods + provenance</text>
+  <text x="1152" y="358" class="body">Confidence + warnings</text>
+  <rect x="1152" y="384" width="188" height="34" rx="8" fill="#e8f4ed"/>
+  <text x="1246" y="406" text-anchor="middle" class="small">Returned to workspace</text>
+
+  <rect x="405" y="472" width="959" height="87" rx="12" fill="#fff" stroke="#d8e0ee"/>
+  <text x="430" y="506" class="heading">Local document and export storage</text>
+  <text x="430" y="532" class="body">Engine-managed files remain in the configured data directory until explicitly deleted or expired.</text>
+  <rect x="1142" y="495" width="198" height="40" rx="9" fill="#edf3ff"/>
+  <text x="1241" y="520" text-anchor="middle" class="chip">JSON · CSV · XLSX</text>
+
+  <path d="M328 496h52V334h25" fill="none" stroke="#3265c7" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M635 334h44" fill="none" stroke="#3265c7" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M1078 334h43" fill="none" stroke="#3265c7" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M1246 444v22" fill="none" stroke="#3265c7" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="718" y="641" class="small">Documents are sent only to the configured engine address. Localhost is the default.</text>
+</svg>
