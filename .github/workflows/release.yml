@@ -51,6 +51,8 @@ jobs:
         run: |
           if [[ "${{ github.event_name }}" == "workflow_dispatch" && -n "${{ inputs.tag }}" ]]; then
             TAG="${{ inputs.tag }}"
+          elif [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            TAG=$(node -e "const fs=require('fs'); const m=JSON.parse(fs.readFileSync('scripts/release/version.json','utf8').replace(/^\\uFEFF/,'')); process.stdout.write(m.tag)")
           else
             TAG="${GITHUB_REF_NAME}"
           fi
@@ -127,13 +129,13 @@ jobs:
         run: python -m pip install --upgrade pip uv
       - name: Install engine (dev)
         working-directory: services/extraction-engine
-        run: uv sync --extra dev
+        run: uv sync --locked --extra dev
       - name: Ruff
         working-directory: services/extraction-engine
-        run: uv run ruff check src tests
+        run: uv run --locked ruff check src tests
       - name: Pytest
         working-directory: services/extraction-engine
-        run: uv run pytest -q
+        run: uv run --locked pytest -q
       - name: Build sdist/wheel
         working-directory: services/extraction-engine
         run: uv build
