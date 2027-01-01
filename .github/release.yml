@@ -1,0 +1,28 @@
+﻿changelog:
+  exclude:
+    authors:
+      - dependabot
+  categories:
+    - title: Features
+      labels:
+        - feat
+        - feature
+        - enhancement
+    - title: Fixes
+      labels:
+        - fix
+        - bug
+    - title: Documentation
+      labels:
+        - docs
+    - title: Performance
+      labels:
+        - perf
+    - title: Build and CI
+      labels:
+        - build
+        - ci
+        - chore
+    - title: Other Changes
+      labels:
+        - "*"

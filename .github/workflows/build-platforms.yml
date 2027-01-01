@@ -1,0 +1,48 @@
+﻿name: Platform Builds (verification scaffold)
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      has_tauri: ${{ steps.detect.outputs.has_tauri }}
+      has_android: ${{ steps.detect.outputs.has_android }}
+      has_ios: ${{ steps.detect.outputs.has_ios }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: detect
+        shell: bash
+        run: |
+          has_tauri=false
+          has_android=false
+          has_ios=false
+          if [ -f apps/web/src-tauri/tauri.conf.json ] || [ -f apps/desktop/src-tauri/tauri.conf.json ] || [ -f src-tauri/tauri.conf.json ]; then has_tauri=true; fi
+          if [ -f android/build.gradle ] || [ -f android/app/build.gradle ] || [ -f apps/mobile/android/build.gradle ]; then has_android=true; fi
+          if [ -d ios ] || [ -d apps/mobile/ios ] || ls -1 *.xcodeproj >/dev/null 2>&1; then has_ios=true; fi
+          echo "has_tauri=$has_tauri" >> "$GITHUB_OUTPUT"
+          echo "has_android=$has_android" >> "$GITHUB_OUTPUT"
+          echo "has_ios=$has_ios" >> "$GITHUB_OUTPUT"
+          echo "Detected: tauri=$has_tauri android=$has_android ios=$has_ios"
+
+  desktop-note:
+    runs-on: ubuntu-latest
+    needs: detect
+    if: needs.detect.outputs.has_tauri != 'true'
+    steps:
+      - run: |
+          echo "No Tauri desktop project detected. Desktop installers (Windows MSI/NSIS, macOS DMG, Linux AppImage/DEB/RPM) are not built."
+          echo "Add a verified Tauri v2 desktop shell before enabling desktop release builds."
+
+  mobile-note:
+    runs-on: ubuntu-latest
+    needs: detect
+    if: needs.detect.outputs.has_android != 'true' && needs.detect.outputs.has_ios != 'true'
+    steps:
+      - run: |
+          echo "No Android/iOS native project detected. Mobile release artifacts are not built."

@@ -1,0 +1,244 @@
+﻿name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Build/validate only; do not publish a GitHub Release'
+        type: boolean
+        default: true
+      tag:
+        description: 'Existing tag to validate/build (workflow_dispatch only; leave empty to use ref name)'
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate version and tag
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      tag: ${{ steps.meta.outputs.tag }}
+      channel: ${{ steps.meta.outputs.channel }}
+      prerelease: ${{ steps.meta.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.6.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Resolve tag
+        id: tag
+        shell: bash
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && -n "${{ inputs.tag }}" ]]; then
+            TAG="${{ inputs.tag }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-((alpha|beta|rc)\.[0-9]+))?$ ]]; then
+            echo "Invalid release tag: $TAG" >&2
+            exit 1
+          fi
+
+      - name: Install JS dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Read version metadata
+        id: meta
+        shell: bash
+        run: |
+          node scripts/release/metadata.mjs | tee /tmp/release-meta.txt
+          while IFS='=' read -r k v; do echo "$k=$v" >> "$GITHUB_OUTPUT"; done < /tmp/release-meta.txt
+          echo "Resolved tag=${{ steps.tag.outputs.tag }} version=$(grep '^version=' /tmp/release-meta.txt | cut -d= -f2)"
+
+      - name: Ensure tag matches version.json
+        shell: bash
+        run: |
+          if [[ "${{ steps.tag.outputs.tag }}" != "${{ steps.meta.outputs.tag }}" ]]; then
+            echo "Tag (${{ steps.tag.outputs.tag }}) does not match version.json tag (${{ steps.meta.outputs.tag }})." >&2
+            exit 1
+          fi
+
+      - name: Version consistency
+        run: pnpm version:check
+
+      - name: Release preflight checks
+        run: node scripts/release/check.mjs --allow-dirty --json
+
+  build-web:
+    name: Build web/docs workspace
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.6.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+      - name: Package web static export (source artifact)
+        shell: bash
+        run: |
+          mkdir -p dist
+          # Web app is not configured for static export by default; package the built source/docs outputs metadata instead.
+          node -e "require('fs').writeFileSync('dist/BUILD_INFO.txt',`Synoptix ${{ needs.validate.outputs.tag }}\nweb+docs build validated on ubuntu-latest\n`)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synoptix-web-validation
+          path: dist/BUILD_INFO.txt
+          if-no-files-found: error
+
+  build-engine:
+    name: Python engine checks
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install uv
+        run: python -m pip install --upgrade pip uv
+      - name: Install engine (dev)
+        working-directory: services/extraction-engine
+        run: uv sync --extra dev
+      - name: Ruff
+        working-directory: services/extraction-engine
+        run: uv run ruff check src tests
+      - name: Pytest
+        working-directory: services/extraction-engine
+        run: uv run pytest -q
+      - name: Build sdist/wheel
+        working-directory: services/extraction-engine
+        run: uv build
+      - name: Collect engine dist
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp services/extraction-engine/dist/* dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synoptix-engine-dist
+          path: dist/*
+          if-no-files-found: error
+
+  package:
+    name: Collect release assets
+    runs-on: ubuntu-latest
+    needs: [validate, build-web, build-engine]
+    outputs:
+      has_assets: ${{ steps.collect.outputs.has_assets }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Collect assets
+        id: collect
+        shell: bash
+        run: |
+          mkdir -p release
+          # Include only real built artifacts. Python wheels/sdists are real build outputs.
+          find artifacts -type f \( -name '*.whl' -o -name '*.tar.gz' \) -exec cp {} release/ \;
+          # Checksums for real assets only
+          cd release
+          if ls ./* >/dev/null 2>&1; then
+            sha256sum * > SHA256SUMS.txt
+            echo "has_assets=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No release assets were produced." > NO_RELEASE_ASSETS.txt
+            echo "has_assets=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synoptix-release-assets
+          path: release/*
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub Release (manual-safe)
+    runs-on: ubuntu-latest
+    needs: [validate, package]
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: synoptix-release-assets
+          path: release
+      - name: Generate release notes
+        shell: bash
+        run: |
+          PREV_TAG=$(git tag --list 'v*' --sort=-version:refname | grep -v '^${{ needs.validate.outputs.tag }}$' | head -n 1 || true)
+          echo "# Synoptix ${{ needs.validate.outputs.tag }}" > RELEASE_NOTES.md
+          echo "" >> RELEASE_NOTES.md
+          echo "Release type: ${{ needs.validate.outputs.channel }}" >> RELEASE_NOTES.md
+          echo "Git tag: ${{ needs.validate.outputs.tag }}" >> RELEASE_NOTES.md
+          echo "Commit: ${{ github.sha }}" >> RELEASE_NOTES.md
+          echo "" >> RELEASE_NOTES.md
+          echo "## Overview" >> RELEASE_NOTES.md
+          echo "Automated release build for Synoptix. This release includes only artifacts that were built and uploaded by CI." >> RELEASE_NOTES.md
+          echo "" >> RELEASE_NOTES.md
+          if [[ -n "$PREV_TAG" ]]; then
+            echo "## Changes since $PREV_TAG" >> RELEASE_NOTES.md
+            node scripts/release-notes.mjs "$PREV_TAG" HEAD >> RELEASE_NOTES.md || true
+          else
+            echo "## Changes" >> RELEASE_NOTES.md
+            echo "Initial tagged release." >> RELEASE_NOTES.md
+          fi
+          echo "" >> RELEASE_NOTES.md
+          echo "## Platform availability" >> RELEASE_NOTES.md
+          echo "Desktop/mobile installers are published only when real platform build jobs produce verified artifacts. Unavailable platforms are listed as in development in docs." >> RELEASE_NOTES.md
+          echo "" >> RELEASE_NOTES.md
+          echo "## Checksums" >> RELEASE_NOTES.md
+          echo "See attached SHA256SUMS.txt for SHA-256 checksums of every uploaded asset." >> RELEASE_NOTES.md
+
+      - name: Create draft GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          PRERELEASE_FLAG=""
+          if [[ "${{ needs.validate.outputs.prerelease }}" == "true" ]]; then PRERELEASE_FLAG="--prerelease"; fi
+          if gh release view "${{ needs.validate.outputs.tag }}" >/dev/null 2>&1; then
+            echo "Release already exists; uploading assets (clobber disabled by default)."
+            gh release upload "${{ needs.validate.outputs.tag }}" release/* --clobber=false
+          else
+            gh release create "${{ needs.validate.outputs.tag }}" release/* \
+              --draft \
+              $PRERELEASE_FLAG \
+              --title "Synoptix ${{ needs.validate.outputs.tag }}" \
+              --notes-file RELEASE_NOTES.md
+          fi
+          echo "Release created as DRAFT. Review assets/checksums/notes, then publish manually in GitHub UI or via gh release edit --draft=false."
