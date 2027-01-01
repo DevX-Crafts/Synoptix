@@ -1,0 +1,18 @@
+import type { MetadataRoute } from "next";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const base = "https://devx-crafts.github.io/Synoptix";
+  const routes = [
+    "", "/features", "/demo", "/benchmarks", "/downloads", "/releases", "/community",
+    "/docs/overview", "/docs/quickstart",
+    "/docs/reference/api", "/docs/reference/result-model", "/docs/reference/formats",
+    "/docs/developers/architecture", "/docs/developers/development", "/docs/developers/platforms",
+    "/docs/project/roadmap", "/docs/project/changelog", "/docs/project/faq",
+  ];
+  return routes.map((route) => ({
+    url: `${base}${route}/`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: route === "" ? 1 : 0.7,
+  }));
+}
