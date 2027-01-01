@@ -7,8 +7,11 @@ import pytest
 from PIL import Image, ImageDraw, ImageFont
 
 ENGINE_SRC = Path(__file__).parents[1] / "src"
+ROOT = Path(__file__).resolve().parents[3]
 if str(ENGINE_SRC) not in sys.path:
     sys.path.insert(0, str(ENGINE_SRC))
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 
 @pytest.fixture

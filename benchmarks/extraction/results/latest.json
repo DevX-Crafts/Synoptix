@@ -27,16 +27,16 @@
   },
   "fixtures": {
     "image_ocr": {
-      "exact_match": false,
-      "character_error": 2,
-      "character_error_rate": 0.11764705882352941,
-      "duration_ms": 477.339,
-      "memory_delta_bytes": 5361664,
-      "recognized_text": "SYNOPTIKOCR 4821"
+      "exact_match": true,
+      "character_error": 0,
+      "character_error_rate": 0.0,
+      "duration_ms": 422.021,
+      "memory_delta_bytes": 8056832,
+      "recognized_text": "SYNOPTIX OCR 4821"
     },
     "native_pdf": {
       "text_match": true,
-      "duration_ms": 22.955,
+      "duration_ms": 19.508,
       "page_sources": [
         "digital"
       ],
