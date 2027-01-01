@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="500" viewBox="0 0 1440 500" role="img" aria-labelledby="title desc">
+  <title id="title">Synoptix extraction workflow</title>
+  <desc id="desc">Upload a supported image or PDF, analyze its pages, run the available text or table extractors, review returned evidence and export the verified result.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8faff"/>
+      <stop offset="1" stop-color="#eef3fb"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#3265c7"/>
+    </marker>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif}
+      .title{font-size:26px;font-weight:750;fill:#17233a}
+      .step{font-size:11px;font-weight:750;letter-spacing:1.1px;fill:#3265c7}
+      .heading{font-size:17px;font-weight:700;fill:#17233a}
+      .body{font-size:13px;fill:#536680}
+      .small{font-size:11px;fill:#63748d}
+    </style>
+  </defs>
+  <rect width="1440" height="500" rx="24" fill="url(#background)"/>
+  <text x="56" y="60" class="title">From source document to inspectable data</text>
+  <text x="56" y="86" class="body">Options are advertised by the running engine. Uncertain detections stay explicitly uncertain.</text>
+
+  <g>
+    <rect x="48" y="130" width="244" height="252" rx="16" fill="#fff" stroke="#d7e0ee" stroke-width="2"/>
+    <text x="72" y="166" class="step">01 · SOURCE</text>
+    <text x="72" y="204" class="heading">Upload</text>
+    <text x="72" y="232" class="body">Image or PDF</text>
+    <rect x="72" y="256" width="196" height="44" rx="8" fill="#f4f7fc"/>
+    <text x="170" y="283" text-anchor="middle" class="small">PNG · JPEG · TIFF · WebP</text>
+    <rect x="72" y="310" width="196" height="42" rx="8" fill="#f4f7fc"/>
+    <text x="170" y="336" text-anchor="middle" class="small">BMP · PDF</text>
+
+    <rect x="334" y="130" width="244" height="252" rx="16" fill="#fff" stroke="#d7e0ee" stroke-width="2"/>
+    <text x="358" y="166" class="step">02 · ANALYZE</text>
+    <text x="358" y="204" class="heading">Inspect pages</text>
+    <text x="358" y="232" class="body">Read file type and limits</text>
+    <text x="358" y="258" class="body">Render PDF pages as needed</text>
+    <text x="358" y="284" class="body">Preserve page dimensions</text>
+    <rect x="358" y="314" width="196" height="38" rx="8" fill="#edf3ff"/>
+    <text x="456" y="338" text-anchor="middle" class="small">Engine capabilities</text>
+
+    <rect x="620" y="130" width="244" height="252" rx="16" fill="#e8efff" stroke="#8ba9e7" stroke-width="2"/>
+    <text x="644" y="166" class="step">03 · EXTRACT</text>
+    <text x="644" y="204" class="heading">Run real extractors</text>
+    <text x="644" y="232" class="body">Tesseract OCR · native PDF text</text>
+    <text x="644" y="258" class="body">Ruled and heuristic tables</text>
+    <text x="644" y="284" class="body">Conservative chart candidates</text>
+    <rect x="644" y="314" width="196" height="38" rx="8" fill="#fff"/>
+    <text x="742" y="338" text-anchor="middle" class="small">No fabricated chart values</text>
+
+    <rect x="906" y="130" width="244" height="252" rx="16" fill="#fff" stroke="#d7e0ee" stroke-width="2"/>
+    <text x="930" y="166" class="step">04 · REVIEW</text>
+    <text x="930" y="204" class="heading">Verify evidence</text>
+    <text x="930" y="232" class="body">Values linked to page regions</text>
+    <text x="930" y="258" class="body">Bounding boxes and method</text>
+    <text x="930" y="284" class="body">Confidence and warnings</text>
+    <rect x="930" y="314" width="196" height="38" rx="8" fill="#e8f4ed"/>
+    <text x="1028" y="338" text-anchor="middle" class="small">Correct before export</text>
+
+    <rect x="1192" y="130" width="200" height="252" rx="16" fill="#fff" stroke="#d7e0ee" stroke-width="2"/>
+    <text x="1216" y="166" class="step">05 · EXPORT</text>
+    <text x="1216" y="204" class="heading">Save result</text>
+    <text x="1216" y="238" class="body">JSON</text>
+    <text x="1216" y="264" class="body">CSV</text>
+    <text x="1216" y="290" class="body">XLSX</text>
+    <text x="1216" y="336" class="small">Formula-safe output</text>
+  </g>
+  <g fill="none" stroke="#3265c7" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M292 256h32"/>
+    <path d="M578 256h32"/>
+    <path d="M864 256h32"/>
+    <path d="M1150 256h32"/>
+  </g>
+  <text x="56" y="444" class="small">Local-first: the browser sends a file only to the configured engine endpoint (loopback by default).</text>
+</svg>
