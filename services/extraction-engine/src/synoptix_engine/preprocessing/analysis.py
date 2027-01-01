@@ -204,12 +204,6 @@ def analyze_image(image_bgr: np.ndarray) -> ImageMetrics:
     mean = float(values.mean())
     std = float(values.std())
 
-    # Contrast: separation between the Otsu foreground (ink) and background
-    # class means. Whole-image percentiles fail on text pages where ink covers
-    # only a few percent of pixels.
-    otsu_threshold, _ = cv2.threshold(sample, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-    low_mask = values <= float(otsu_threshold)
-    high_mask = values > float(otsu_threshold)
     # Blur: variance of the Laplacian on the full-resolution grayscale image.
     if max(height, width) > 2600:
         metric_gray = cv2.resize(gray, (int(width * 0.5), int(height * 0.5)), interpolation=cv2.INTER_AREA)
