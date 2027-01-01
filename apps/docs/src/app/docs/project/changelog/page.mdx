@@ -1,17 +1,22 @@
-export const metadata = { title: "Changelog" };
+﻿export const metadata = { title: "Changelog" };
 
 # Changelog
 
-## 0.1.0-alpha.1
+The canonical changelog lives in the repository root: [`CHANGELOG.md`](https://github.com/Devx-Crafts/Synoptix/blob/main/CHANGELOG.md).
 
-- Initial local extraction engine API and job lifecycle
-- Image OCR, native PDF text and scanned PDF extraction
-- Ruled and borderless table detection
-- Conservative chart candidate detection
-- JSON, CSV and XLSX exports
+## Current source version
+
+`v0.1.0-alpha.1` (alpha prerelease candidate; no public installer artifacts claimed).
+
+## 0.1.0-alpha.1 (unreleased)
+
+### Added
+- Local extraction engine API and job lifecycle
+- Image/PDF extraction, OCR/table/chart processing, and structured exports
 - Next.js workspace and static documentation
-- Reproducible benchmark fixtures
+- Release/version management scripts and GitHub Actions release validation workflow
 
-## Version policy
-
-Releases and installer artifacts will be documented only after they are produced and verified.
+### Known issues
+- No verified desktop/mobile installer artifacts are published yet.
+- Web workspace requires a reachable local extraction engine.
+- Chart extraction may be uncertain/estimated; see engine limitations.

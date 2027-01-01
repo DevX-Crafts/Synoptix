@@ -15,7 +15,7 @@ describe("SynoptixClient", () => {
       .mockResolvedValueOnce(jsonResponse({ supported_formats: [".png", ".pdf"], ocr_languages: ["eng"] }));
     const client = new SynoptixClient({ baseUrl: "http://127.0.0.1:8123/", fetchImpl });
 
-    expect(await client.getHealth()).toEqual({ status: "healthy", version: "0.1.0" });
+    expect(await client.getHealth()).toEqual({ status: "healthy", version: "0.1.0-alpha.1" });
     const caps = await client.getCapabilities();
     expect(caps.formats).toEqual(["png", "pdf"]);
     expect(fetchImpl.mock.calls.map(([url]) => String(url))).toEqual([
