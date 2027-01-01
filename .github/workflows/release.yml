@@ -188,8 +188,9 @@ jobs:
     runs-on: ubuntu-latest
     needs: [validate, package]
     if: |
-      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
-      (github.event_name == 'workflow_dispatch' && inputs.dry_run == false)
+      needs.package.outputs.has_assets == 'true' &&
+      ((github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
+      (github.event_name == 'workflow_dispatch' && inputs.dry_run == false))
     permissions:
       contents: write
     steps:
@@ -235,9 +236,14 @@ jobs:
           PRERELEASE_FLAG=""
           if [[ "${{ needs.validate.outputs.prerelease }}" == "true" ]]; then PRERELEASE_FLAG="--prerelease"; fi
           if gh release view "${{ needs.validate.outputs.tag }}" >/dev/null 2>&1; then
-            echo "Release already exists; uploading assets and making it public."
-            gh release upload "${{ needs.validate.outputs.tag }}" release/* --clobber=false
-            gh release edit "${{ needs.validate.outputs.tag }}" --draft=false $PRERELEASE_FLAG
+            IS_DRAFT=$(gh release view "${{ needs.validate.outputs.tag }}" --json isDraft --jq '.isDraft')
+            if [[ "$IS_DRAFT" == "true" ]]; then
+              echo "Replacing assets on the existing draft and publishing it."
+              gh release upload "${{ needs.validate.outputs.tag }}" release/* --clobber
+              gh release edit "${{ needs.validate.outputs.tag }}" --draft=false $PRERELEASE_FLAG
+            else
+              echo "Release is already public; leaving its published assets unchanged."
+            fi
           else
             CREATE_ARGS=(release/* --title "Synoptix ${{ needs.validate.outputs.tag }}" --notes-file RELEASE_NOTES.md $PRERELEASE_FLAG)
             if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then

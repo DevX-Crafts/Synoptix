@@ -1,6 +1,6 @@
 # Releasing Synoptix
 
-This document describes the safe manual + automated release process. It does not publish anything by itself.
+This document describes the manual + automated release process.
 
 ## Prerequisites
 
@@ -79,7 +79,7 @@ The workflow:
 - runs JS tests/build and Python engine checks
 - builds Python sdist/wheel artifacts
 - generates SHA256SUMS
-- creates a **draft** GitHub Release and uploads real assets
+- creates or updates a **published** GitHub Release and uploads real assets
 - marks alpha/beta/rc as prerelease
 
 It does **not** create fake desktop/mobile installers. Desktop/mobile jobs must only be enabled when real platform projects/builds exist.
@@ -89,19 +89,20 @@ It does **not** create fake desktop/mobile installers. Desktop/mobile jobs must 
 Use **Actions → Release → Run workflow**:
 
 - Set `dry_run=true` to build and validate only.
-- Set `dry_run=false` to build, create/update the version tag and publish the GitHub Release.
+- Set `dry_run=false` to build, create/update and publish the GitHub Release.
 - Supply `tag` when rebuilding a specific existing tag. Leave it empty to use `scripts/release/version.json`.
 
-`dry_run=false` creates or updates a real GitHub Release. Review all assets and checksums before using it.
+Tag pushes publish a release after validation, tests, engine packaging and checksum generation succeed. A workflow run
+that failed before its publish job creates no release; a tag by itself is not a published release.
 
-## 6) Publish draft release
+## 6) Publish an existing draft release
 
 After reviewing assets/checksums/notes in GitHub UI:
 
 ```powershell
 gh auth status
 gh release view v0.1.0-alpha.1 --repo DevX-Crafts/Synoptix
-# publish draft after manual review:
+# publish draft after reviewing its assets:
 gh release edit v0.1.0-alpha.1 --repo DevX-Crafts/Synoptix --draft=false
 ```
 
@@ -113,7 +114,6 @@ gh release create v0.1.0-alpha.1 `
   --title "Synoptix v0.1.0-alpha.1" `
   --notes-file RELEASE_NOTES.md `
   --prerelease `
-  --draft `
   path\to\real\assets\*
 ```
 
