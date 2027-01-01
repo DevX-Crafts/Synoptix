@@ -10,7 +10,7 @@ export type JobStatus = "queued" | "running" | "completed" | "failed" | "cancell
 export type DocumentStatus = "uploaded" | "processing" | "ready" | "error";
 export type CoordinateSpace = "normalized" | "pixels";
 
-export type ExtractionType = "auto" | "full" | "text" | "table" | "chart";
+export type ExtractionType = "auto" | "full" | "text" | "table" | "chart" | (string & {});
 export type ExportFormat = "json" | "csv" | "xlsx" | "markdown";
 
 export interface BoundingBox {

@@ -8,6 +8,7 @@ import type {
   EngineCapabilities,
   ExtractionJob,
   ExtractionResult,
+  ExtractionType,
   HealthResponse,
   JobStatus,
   SelectionTarget,
@@ -53,7 +54,7 @@ export interface WorkspaceSettings {
 }
 
 export interface ExtractionControlsState {
-  extractionType: "auto" | "text" | "table" | "chart";
+  extractionType: ExtractionType;
   languages: string[];
   pages: string;
   extractText: boolean;
