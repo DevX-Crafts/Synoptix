@@ -1,0 +1,18 @@
+export const metadata = { title: "Benchmark methodology" };
+
+# Benchmark methodology
+
+The benchmark runner generates explicit image, PDF and chart fixtures, then executes the real local engine libraries. It reports OCR text, character error rate, native PDF text behavior and chart candidate behavior.
+
+## Running
+
+```sh
+uv sync --project services/extraction-engine --extra benchmark
+uv run --project services/extraction-engine python benchmarks/extraction/run_benchmarks.py
+```
+
+The latest output is written to `benchmarks/extraction/results/latest.json`.
+
+## Honest reporting
+
+A missing Tesseract executable or language pack is reported as unavailable or skipped. Chart benchmarks report candidate detection only; axis values and series are not measured until calibration exists.

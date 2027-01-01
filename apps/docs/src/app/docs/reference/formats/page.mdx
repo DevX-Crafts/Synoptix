@@ -1,0 +1,28 @@
+export const metadata = { title: "Supported formats" };
+
+# Supported formats
+
+## Document inputs
+
+The engine advertises formats dynamically through `GET /api/v1/capabilities`. The implemented upload extensions are:
+
+| Extension | MIME type | Processing |
+| --- | --- | --- |
+| `.bmp` | `image/bmp` | Image analysis and OCR |
+| `.jpeg`, `.jpg` | `image/jpeg` | Image analysis and OCR |
+| `.png` | `image/png` | Image analysis and OCR |
+| `.tif`, `.tiff` | `image/tiff` | Image analysis and OCR |
+| `.webp` | `image/webp` | Image analysis and OCR |
+| `.pdf` | `application/pdf` | Native text or scanned-page OCR |
+
+Upload limits and maximum page/pixel values are returned by capabilities rather than assumed by the interface.
+
+## Export outputs
+
+| Format | Behavior |
+| --- | --- |
+| JSON | Full structured result payload |
+| CSV | Text and table rows with formula-injection protection |
+| XLSX | Text and table worksheets with formula-injection protection |
+
+Chart numeric values are not exported as measured chart series until axis calibration and series reconstruction are implemented.

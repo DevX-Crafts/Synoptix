@@ -28,6 +28,7 @@ const groups = [
     pages: [
       { title: "API client", slug: "reference/api", summary: "HTTP endpoints and typed client behavior" },
       { title: "Result model", slug: "reference/result-model", summary: "Elements, provenance and bounding boxes" },
+      { title: "Supported formats", slug: "reference/formats", summary: "Verified input and output formats" },
     ],
   },
   {
@@ -36,6 +37,15 @@ const groups = [
       { title: "Architecture", slug: "developers/architecture", summary: "Workspace packages and engine boundaries" },
       { title: "Local development", slug: "developers/development", summary: "Run checks and contribute changes" },
       { title: "Desktop and mobile", slug: "developers/platforms", summary: "Packaging and native integration status" },
+    ],
+  },
+  {
+    title: "Project",
+    pages: [
+      { title: "Roadmap", slug: "project/roadmap", summary: "Implemented and planned capabilities" },
+      { title: "Changelog", slug: "project/changelog", summary: "Versioned source changes" },
+      { title: "FAQ", slug: "project/faq", summary: "Installation and privacy questions" },
+      { title: "Benchmark methodology", slug: "benchmarks/methodology", summary: "How real benchmark fixtures are run" },
     ],
   },
 ];
